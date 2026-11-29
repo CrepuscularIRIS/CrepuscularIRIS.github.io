@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-29-methode-71df8efd",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-29T07:00:25Z",
+  "title": "LiteLLM 网关原生化标准日志负载并落地 s3_v2 回调（#54535）",
+  "summary": "过去两小时最值得看的是 LiteLLM 把网关的标准日志负载改由 Rust 侧直接生成，并让 s3_v2 回调在网关内跑起来（14:21 CST 合入）。",
+  "summary_en": "Over the past two hours, the most notable development was LiteLLM’s shift to generating the gateway’s standard log payloads directly on the Rust side. The s3_v2 callback was also made to execute inside the gateway. The change was merged at 14:21 CST, according to the note, which does not indicate whether it remains a draft or is fully automated.",
+  "body": "过去两小时最值得看的是 LiteLLM 把网关的标准日志负载改由 Rust 侧直接生成，并让 s3_v2 回调在网关内跑起来（14:21 CST 合入）。\n\nGitHub与基建\n- LiteLLM #54535：网关原生生成标准日志负载并跑 s3_v2 — 14:21 CST 合入。网关回调读取的标准日志负载改由 Rust payload host 每次 hook 从调用记录构建一次，按标准日志 crate 的 wire JSON 渲染并由 handle 托管；s3_v2 回调直接在网关内按 config 顺序执行、按 DEFAULT_S3_FLUSH_INTERVAL_SECONDS 刷盘。同时把回调注册统一到一张表并引入 supervisor …\n  https://github.com/BerriAI/litellm/commit/f77bd937f7805486e0a6daa94e880e28de74a33e\n\nSource: https://github.com/BerriAI/litellm/commit/f77bd937f7805486e0a6daa94e880e28de74a33e",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/BerriAI/litellm/commit/f77bd937f7805486e0a6daa94e880e28de74a33e",
+    "verified_at": "2026-11-29T07:00:25Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
