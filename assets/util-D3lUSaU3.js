@@ -1,1 +1,0 @@
-import{h as M,v as f}from"./texlocal-CgBVY6L1.js";import"./index-BERURyqN.js";function c(t,n,o,a,r,m,b,i=1){return f(n-t,a-o,m-r,b,(t+n)/2,(o+a)/2,(r+m)/2,i)}function e(t,n,o,a,r,m,b,i,u){const h=t+n*o,x=t+n*a;return M(Math.min(h,x),Math.max(h,x),r,m,Math.min(b,i),Math.max(b,i),u)}export{e as fb,c as tb};
