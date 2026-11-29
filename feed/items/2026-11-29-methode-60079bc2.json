@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-29-methode-60079bc2",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-29T09:00:48Z",
+  "title": "LiteLLM 网关落地原生 JWT：JWKS/OIDC 校验、密钥轮换与 Credential 准入一次性打通",
+  "summary": "LiteLLM 一次并入 20 个文件的 Rust 网关原生 JWT 支持（JWKS/OIDC 拉取与文档缓存、密钥轮换、Credential::Jwt 准入），把鉴权从外部代理收回网关内部。",
+  "summary_en": "LiteLLM merged a large native JWT implementation into its Rust gateway: JWKS/OIDC fetching with document caching, support for signing keys and credential rotation, and a new Credential::Jwt admission path with dedicated scope-, team- and customer-claim checks. The change touches 20 files with over a thousand added lines, moving token verification and key management inside the gateway instead of relying on an external proxy. Alongside it, vLLM added MI325X (gfx942) single-node TP8 recipes for Kimi-K3.1-Pro and a block-FP8 path for Mistral Large 4, while SGLang shipped an NVIDIA fp8 SM120 dispatch change, an Inkling 2 DSpark verify-attention optimization, and a unified_cache fix for packed draft buffers in linker MLA dedup.",
+  "body": "LiteLLM 一次并入 20 个文件的 Rust 网关原生 JWT 支持（JWKS/OIDC 拉取与文档缓存、密钥轮换、Credential::Jwt 准入），把鉴权从外部代理收回网关内部。\n\nGitHub与基建\n- LiteLLM：Rust 网关原生 JWT（JWKS/OIDC + 文档缓存 + Credential::Jwt 准入） — 11月29日15:44（北京时间）合入，20 文件 +1106 行：网关内置 JWKS/OIDC 密钥拉取与轮换、签名密钥支持，并按 scope/team/customer claim 做凭证准入，鉴权不再依赖外部代理。\n  https://github.com/BerriAI/litellm/commit/1c1295148ddbff00ec8865427f617f19faadd195\n- vLLM：Kimi-K3.1-Pro 新增 MI325X (gfx942) 单机 TP8 + DCP8 配方 — 11月29日16:33（北京时间）合入；配方里 mi325x 标记为 verified，并注明 DSpark 在 gfx942 上仍受 #64261 阻塞。\n  https://github.com/vllm-project/vllm/commit/740a766278f811ef56277e7fb49e080c48060f09\n- vLLM：Mistral Large 4 的 ROCm MI325X block-FP8 路径 — 同为 16:33 合入，与 Kimi 配方一起补齐 AMD MI325X 上的量化部署选项。\n  https://github.com/vllm-project/vllm/commit/5bc1c2599126f63dc5ab8cf2ec0b1376e85fc58a\n- SGLang：Inkling 2 在 Hopper 上跑远端 key 不掩码 + 预取 bias — 16:0x 合入的 decode/verify 注意力内核优化：把被掩码 tile 后移一块取 bias，减少 16-bit cache 下 MTP verify 的冗余计算。\n  https://github.com/sgl-project/sglang/commit/da411a69a0b6e01f9812be93626857f791e630c7\n- SGLang：NVIDIA fp8 小 M 行 GEMM 转由 PyTorch 路由 — SM120 上 rowwise fp8 GEMM 的动态后端选择改为带 fallback 的按形状分发，小 batch 场景不再强行走自定义内核。\n  https://github.com/sgl-project/sglang/commit/a17e5bc53c246d3248279de1c010815109c55bb3\n- SGLang：unified_cache 修复 linker MLA 去重下的 packed draft 广播 — 一个 packed draft 会把额外 buffer 映射到目标层，原实现只按单层广播，导致去重路径数据不全；这是投机解码正确性向的修复。\n  https://github.com/sgl-project/sglang/commit/e41f42df473baad1b3c999cb21e2a0c8a0ad2f7b\n\nSource: https://github.com/BerriAI/litellm/commit/1c1295148ddbff00ec8865427f617f19faadd195",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/BerriAI/litellm/commit/1c1295148ddbff00ec8865427f617f19faadd195",
+    "verified_at": "2026-11-29T09:00:48Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
