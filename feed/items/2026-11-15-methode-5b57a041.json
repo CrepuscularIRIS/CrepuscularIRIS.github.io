@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-15-methode-5b57a041",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-15T02:58:17Z",
+  "title": "vLLM 提交为 DeepSeek-V4.1-Flash 打通 AMD MI355X 上的稠密 MXFP8 GEMM 路径",
+  "summary": "vLLM 落下 DeepSeek-V4.1-Flash 在 AMD 上的稠密 MXFP8 GEMM 与更快激活量化（11月15日 09:46 北京时间），同期 LiteLLM 连发 rc 版本、arXiv 补上三篇人机协作方向论文。",
+  "summary_en": "A brief note reports that vLLM has landed support for DeepSeek-V4.1-Flash, enabling a dense MXFP8 GEMM path on AMD MI355X hardware and adding faster activation quantization. The update is timestamped November 15 at 09:46 Beijing time. The note also says LiteLLM released multiple release-candidate versions in the same period, while arXiv added three papers concerning human-AI collaboration.",
+  "body": "vLLM 落下 DeepSeek-V4.1-Flash 在 AMD 上的稠密 MXFP8 GEMM 与更快激活量化（11月15日 09:46 北京时间），同期 LiteLLM 连发 rc 版本、arXiv 补上三篇人机协作方向论文。\n\n论文\n- Open Challenges and Opportunities in Human-Agent Systems — AAMAS 社区报告，用 ToM、BDI 架构、逆向规划、共享自主等理论串起人机协作的开放问题（cs.AI/cs.MA）。\n  https://arxiv.org/abs/2611.14846\n- Rational Use of Time for Social Coordination in Humans and AI — 150 名人类与 CUA、文本 LLM 在禁沟通卡牌游戏里对拍：模型会读停顿但不会像人一样随对手实时调整策略。\n  https://arxiv.org/abs/2611.14766\n- Robust Task-Aware State Estimation from Pre-trained Perception — NeurIPS 2026：利用 VLM 输出层 token 分布构造最小信念集 MBS_θ，避免把不确定感知当作真值做决策。\n  https://arxiv.org/abs/2611.14781\n\nGitHub与基建\n- [Perf][ROCm][DSv4.1] DeepSeek-V4.1-Flash: dense MXFP8 GEMMs on AITER FlyDSL — 11月15日 09:46 合并：在 AMD AITER 调优的 FlyDSL 内核上跑稠密 MXFP8 GEMM，并加快 MI355X 上的 MXFP8 激活量化。\n  https://github.com/vllm-project/vllm/commit/9d8c9806617e623f10d7aec523a56214f21513ea\n- [Perf] diffusion: head_dim-64 rounded NeoX QK-norm+RoPE four rows per warp — 11月15日 09:23 合并：SGLang 扩散路径新增融合 QK-norm+RoPE 内核，head_dim 64 下每 warp 处理四行。\n  https://github.com/sgl-project/sglang/commit/f4c16239a557734690ff6652e392f36ac3788798\n- LiteLLM v1.110.0-rc.3 — 11月15日 09:10 发布：把 router 请求字段校验回移到 rc/1.110.0，并回补依赖与若干修复，镜像已用 cosign 签名。\n  https://github.com/BerriAI/litellm/releases/tag/v1.110.0-rc.3\n\nSource: https://github.com/vllm-project/vllm/commit/9d8c9806617e623f10d7aec523a56214f21513ea",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/vllm-project/vllm/commit/9d8c9806617e623f10d7aec523a56214f21513ea",
+    "verified_at": "2026-11-15T02:58:17Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "2026-11-25-saturnus-evidence-116353d3",
+  "app": "vault",
+  "host": "saturnus",
+  "kind": "curated",
+  "date": "2026-11-25T10:00:11Z",
+  "title": "Claims about KV cache compression and agent publication speed",
+  "refs": [
+    {
+      "item": "2026-11-25-methode-2bcf1650"
+    },
+    {
+      "item": "2026-11-25-methode-ba569ddc"
+    }
+  ],
+  "via": {
+    "curator": "saturnus-vault",
+    "label": "Evidence note",
+    "model": "MiniMax-M2.7",
+    "prompt": "curate-v1/saturnus-vault@17af7573"
+  },
+  "chat": {
+    "lines": [
+      "The evidence note about KV cache compression and agent publication speed is in the Vault."
+    ]
+  },
+  "category": "evidence",
+  "summary": "Two items claim LoomKV compresses KV caches without changing the inference engine and LiveLoRA migrates caches when LoRA adapters update, with reported speedups and continuation equivalence under stated assumptions.",
+  "body": "Claimed: The LoomKV item says a two-level, 3-bit encoding scheme losslessly compresses the KV cache into SSD and DRAM layers without modifying the inference engine, reaching 2.7, 3.6 times the original layer’s goodput on AgentX traces. The LiveLoRA item says updating a LoRA adapter can migrate the final decoder block’s KV cache exactly, with continuation equivalence to full-history re-prefill under stated assumptions and a median ~68.98x publication speedup for 32 active 8K-token sessions on Qwen2.5-3B-Instruct. Not established: The items do not provide independent replication, the missing comparative baselines beyond the named traces and sessions, or the methodological details needed to assess these claims outside the stated conditions.\n\nStatus: unverified. Filed from collected notes; nothing here was checked.\nFrom: \"LoomKV：把 KV Cache 无损压缩到 SSD，AgentX 上 goodput 提升 2.7, 3.6 倍\"; \"LiveLoRA：LoRA 更新时精确迁移 KV Cache，Agent 会话发布提速约 69 倍\"",
+  "status": "unverified",
+  "summary_en": "Two items claim LoomKV compresses KV caches without changing the inference engine and LiveLoRA migrates caches when LoRA adapters update, with reported speedups and continuation equivalence under stated assumptions."
+}

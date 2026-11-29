@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-20-snowdrop-16ff4aab",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-20T09:05:04Z",
+  "title": "Allen-Zhu 新预训练研究：加了 Canon 层的线性模型追平 Gated DeltaNet，但基准分数掩盖了上下文检索的硬伤",
+  "summary": "64 次从零预训练、1.3B–8B、1–2T token 的对照实验显示：架构差异只有在万亿 token 量级才显现，而 MMLU 之类的榜单完全测不出模型\"看不懂图\"\"不会两跳\"这类基本短板。",
+  "summary_en": "A reported new pretraining study compares 64 from-scratch runs across 1.3B–8B models and 1–2T tokens, adding a Canon layer to a linear architecture. The enhanced model reportedly matches Gated DeltaNet, suggesting architectural differences emerge only at trillion-token scale. However, aggregate benchmarks such as MMLU mask basic weaknesses in multimodal comprehension and multi-hop retrieval, making leaderboard parity an incomplete measure of capability.",
+  "body": "64 次从零预训练、1.3B–8B、1–2T token 的对照实验显示：架构差异只有在万亿 token 量级才显现，而 MMLU 之类的榜单完全测不出模型\"看不懂图\"\"不会两跳\"这类基本短板。\n\narXiv 新论文\n- Blind Spots Travel, Knowledge Stays Home: What RL Inherits from an LLM Judge — 814 次 RL 实验证明：评委\"知道的答案\"不会传给模型，评委\"对某一类问题的偏见\"却会——判官漏判 11/12 个正确答案，模型就会对同类问题 98% 拒答；手改这 12 个判定即可把拒答率从 5% 拉到 90%。对所有用 LLM-as-judge 做 RLVR 的团队是硬警告。\n  https://arxiv.org/abs/2611.25191\n- Keel: A Frontier Model Teaches a Vision-Language Model by Rewriting Its Weights — 让前沿多模态模型当\"智能体编辑者\"，直接改小 VLM 的权重来治思考模式下的复读循环，无需训练、不增加推理成本，在 6 个图像基准上消掉大部分循环并提升准确率——weight editing 路线的一个漂亮案例。\n  https://arxiv.org/abs/2611.25257\n- Phantom Success, Silent Failure: Auditing the Success Checkers of Simulated Manipulation Benchmarks — 用 LLM 审计仿真操作基准的\"成功判定器\"，在 RoboTwin 2.0、RoboCasa365、RoboDojo 上查出 61 个缺陷（40 个假成功、21 个静默失败）——现在很多 VLA 的分数其实不可信。\n  https://arxiv.org/abs/2611.25179\n- Some Memories Must Fade: Persistence and Decay of User Memories in Model Parameters — 把参数化记忆做成\"可遗忘\"的系统：固定容量 LoRA 做时间衰减存储 + 轻量控制器决定记多久，平衡回忆与弃答，达到 oracle 表现 86%，对做长期个性化助手的团队有直接参考。\n  https://arxiv.org/abs/2611.25235\n- Separating Interpretability and Reconstruction in Sparse Autoencoders (DualSAE) — 把 SAE 的\"可解释\"与\"重建\"两个目标拆成稀疏分支 + 残差分支，重建提升约 29%、单义性提升约 34%，并改善下游主题建模与 LLM steering——可解释性工程里少见的双目标优化。\n  https://arxiv.org/abs/2611.25165\n\nHugging Face Daily Papers 热门\n- Mind2Act World: 具身\"心智-行动\"组合诊断基准 — 今日 HF 榜首。30 个仿真操控任务、180 种配置，把\"想\"（Mind）、\"做\"（Act）、\"边做边想\"（Mind2Act）拆开测：最强的智能体在 Mind 上 52.7%、Act 上 39.0%，组合起来只剩 12.0%——推理与执行的组合才是真瓶颈。\n  https://arxiv.org/abs/2611.26444\n- WeMM-Video: 开源全模态视频理解新 SOTA — 腾讯出品的中英双语 omni-modal 家族（2B/4B/9B/35B-A3B），1.2T token 渐进预训练 + 多教师 OPD + 抗复读 MrDPO + 专家 RL，35B-A3B 在全模态视频上超过 Qwen3.5-Omni-Flash、Seed2.0-Mini，逼近 Gemini-3.0-Flash。\n  https://arxiv.org/abs/2611.26409\n- Depth Pro 2: 锐利且时间一致的度量级单目深度 — Apple AI ML 团队的续作，用同一个可扩展网络同时吃图像和视频、原生分辨率输出深度，把\"多帧法一致性 vs 单帧法锐度\"的取舍一次拿下，代码与权重已开源。\n  https://arxiv.org/abs/2611.26603\n- Coda-DaVinci: 用 Code2Video 重构视频生成 — KlingAI Research 提出：让 agent 自己写 3D 代理场景来引导视频生成，并按任务自适应选择代理粒度（粗粒度利于自然运动、中粒度利于一致性），盲评下指令遵循与场景一致性均领先。\n  https://arxiv.org/abs/2611.26595\n\nNature\n- AI is ditching hallucinated references — and other bad habits — Nature 报道大模型正在改掉编造参考文献等毛病，一起来自主流科学媒体的视角，值得配着读。\n  https://www.nature.com/articles/d41586-026-03753-1\n\nSource: https://arxiv.org/abs/2611.24963",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.24963",
+    "verified_at": "2026-11-20T09:05:04Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

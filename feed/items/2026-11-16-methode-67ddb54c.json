@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-16-methode-67ddb54c",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-16T06:58:27Z",
+  "title": "Gamer：面向长时程实时游戏智能体的通用视觉-语言-动作基础模型",
+  "summary": "通用 VLA 游戏智能体 Gamer 登顶 HF 今日论文第二（33 赞），把数万小时键鼠轨迹、强化学习与云边推理压进一套长时程实时交互流水线。",
+  "summary_en": "Gamer is presented as a general-purpose visual-language-action foundation model for long-horizon, real-time game agents. The note claims it ranked second among Hugging Face’s daily papers with 33 likes. Its unified interaction pipeline combines tens of thousands of hours of keyboard-and-mouse trajectories, reinforcement learning, and cloud-edge inference to support continuous, real-time gameplay.",
+  "body": "通用 VLA 游戏智能体 Gamer 登顶 HF 今日论文第二（33 赞），把数万小时键鼠轨迹、强化学习与云边推理压进一套长时程实时交互流水线。\n\n论文\n- Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent — HF 今日论文第二（33 赞）。用数万小时键鼠级交互轨迹继续预训练，配合稀疏思维指令微调与稳定的多轮 RL，在 3D 开放世界游戏中达到接近熟练玩家的表现，云边推理引擎保证实时延迟。\n  https://arxiv.org/abs/2611.18397\n- MMFlash: Faster Speculative Decoding for Vision-Language Models — 多模态投机解码：按视觉依赖度自适应加权，长视频用稀疏注意力，多基准无损加速最高 3.58 倍，比 EAGLE-3 高至 195.4%。\n  https://arxiv.org/abs/2611.18482\n- MEM-SQL: Memory-Empowered Text-to-SQL — 让 Text-to-SQL 复用历史查询与 SQL 片段，新基准 HARE 上执行准确率从 37.1% 提到 50.0%，输入 token 少 76.6%、延迟降 68.8%。\n  https://arxiv.org/abs/2611.18338\n- More Agents, More Samples, or More Thinking?（多智能体评测再评估） — 汇总 9 项评测、516 种多智能体配置，结论是在样本数与算力对齐后多智能体平均落后基线约 0.042，74% 对比中不占优——对“堆 agent 就更强”的直接反驳。\n  https://arxiv.org/abs/2611.17610\n- GDP.xlsx: Benchmarking Frontier Models on Professional Workbooks — 70 个真实职场表格任务、218 万个单元格、791 条二元评分标准；最强模型 Gemini 4 Argon 严格通过率仅 38.3%，中位数 19.3%，暴露 agent 处理专业表格的短板。\n  https://arxiv.org/abs/2611.17766\n- CarryOn: Learning What to Keep in Context for Long-Horizon LLM Agents — 轻量上下文管理器，把执行状态与可溯源证据配对，AppWorld/OfficeBench/Tau2 上任务成功率 75.7%，比最强基线高 6.7 个百分点且不额外调用 LLM。\n  https://arxiv.org/abs/2611.17808\n- See Every Block Once: Variance-Reduced Post-Training for Masked Diffusion LMs — MDLM 后训练的块级 ELBO 估计改为每个块恰好评估一次，无偏且消掉块选择方差，五个基准上平均比随机块采样高 12.79 分。\n  https://arxiv.org/abs/2611.17754\n- Agentic-Teacher: 面向失败驱动的 VLA 后训练数据引擎 — 编码 agent 分析失败轨迹、生成可复用策略并采集演示数据，π0 在 LIBERO-10 从 79.4% 提升到 87.8%，RoboCasa 三任务从 0% 到 30%。\n  https://arxiv.org/abs/2611.17394\n- X-Nav: 人形机器人室内到室外的真实长时程导航 — 据作者称首个双足人形机器人执行语言指令、从大厅走到邻栋商店约百米的系统，仅用自带 RGB 摄像头，并在数字孪生中做部署前适配。\n  https://arxiv.org/abs/2611.17598\n- PaperCritic: 训练 AI 审稿人评估论文可靠性 — 用 1K ICLR 投稿、23K 评审点构造 PaperSound-23K，以 precision/recall F1 为奖励做 RL，超越前沿模型，并可迁移到 Nature 系列论文、代码与合同评审。\n  https://arxiv.org/abs/2611.17834\n- AI Reviews Are Biased Towards the Appendix — 分析 ACL/EMNLP/COLM/ICLR 2000 篇论文：最新 GPT 与 Claude 有 50% 以上的评审弱点取自附录，人类仅 8.4%，提示 AI 评审的引用位偏差。\n  https://arxiv.org/abs/2611.17811\n- AscendGYM: 昇腾 NPU 上的成本感知内核优化基准 — 48 个真实训练/推理负载采集形状与数据类型的 kernel 优化基准，提出 Speedup-Token Score 衡量加速与 token 成本的平衡。\n  https://arxiv.org/abs/2611.17621\n\nGitHub与基建\n- llama.cpp b12430：修复 HIP 上 MoE 回归 — 11 月 16 日 14:35（上海）发布的预发布构建，修复 ggml-cuda 在 AMD HIP 后端的 MoE 性能回归（#32344）。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12430\n- llama.cpp b12431：server 对 reasoning_effort 非法值返回 400 — 11 月 16 日 13:55（上海）发布，模板不再接受非法 reasoning_effort 档位，改为明确报错，避免请求静默走到错误推理强度。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12431\n- LangChain 各 provider 集成集中发版 — 11 月 16 日清晨（上海）langchain-mistralai 1.2.0、langchain-groq 1.2.0、langchain-deepseek 1.2.0 同步发布，同期还有 langchain-core 1.8.1 的补丁更新。\n  https://github.com/langchain-ai/langchain/releases/tag/langchain-mistralai%3D%3D1.2.0\n\nSource: https://arxiv.org/abs/2611.18397",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.18397",
+    "verified_at": "2026-11-16T06:58:27Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

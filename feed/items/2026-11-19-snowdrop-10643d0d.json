@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-19-snowdrop-10643d0d",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-19T05:08:14Z",
+  "title": "分辨率假说：智能体进化真正的瓶颈不是提不出更好的方案，而是分不出哪个更好",
+  "summary": "今天最值得看的一篇：七种进化方法、六个模型、超过一千万次 LLM 调用证明——智能体自改进卡住的地方在\"评测噪声\"，而不是\"提议能力\"。",
+  "summary_en": "A highlighted article compares seven evolution methods and six models across over ten million LLM calls, arguing that agent self-improvement is constrained by evaluation noise rather than proposal quality. The central thesis is that agents’ bottleneck is not generating better candidate solutions, but reliably distinguishing which solution is better consistently.",
+  "body": "今天最值得看的一篇：七种进化方法、六个模型、超过一千万次 LLM 调用证明——智能体自改进卡住的地方在\"评测噪声\"，而不是\"提议能力\"。\n\nHugging Face 每日热门\n- The Resolution Hypothesis: Agent Evolution's Key Is Identifying Improvements — 在候选层面，好方案存在但选出来和随机差不多；在方法层面，论文里的排名常常靠运气——要把力气从\"造更多候选\"转到\"让改进可被识别\"。\n  https://arxiv.org/abs/2611.23068\n- Game2Player: Scaling Gameplay Experience for Visual Agents through Environment-Player Co-Development — 让 Builder 自动改造网页游戏、定义可验证任务，产出 568 个游戏、3436 个任务；训练出的 Game2Player-9B 把 PlayerBench 进度从 14.3% 拉到 31.2%。\n  https://arxiv.org/abs/2611.24154\n- ALIVE: Making Streaming Video Models Interactive — 流式视频 LLM 不再只是被动看世界，能主动监控、跨流协调任务、反问要反馈，配套 RL（BACA）与 FSI-Bench 评测。\n  https://arxiv.org/abs/2611.21366\n- Code World Model 2.0: Towards Infinite Controllable Video Generation — 用结构化视觉代理做可控界面，双向创作模型加四步因果流式渲染，30 分钟赛车长视频不掉场景不丢身份。\n  https://arxiv.org/abs/2611.22925\n- Decoding Without a Decoder: Direct Pixel Prediction from Diffusion Transformers — 扩散 Transformer 直接出像素、砍掉 VAE 解码器；Wan 视频上形变误差降 23%，ImageNet FID 从 1.55 降到 1.43。\n  https://arxiv.org/abs/2611.22287\n- PROLA: Principal-Orthogonal Low-rank Adaptation for Predictive Spatiotemporal Weather Downscaling — 在主方向与正交补之间分配固定低秩预算，并用梯度信号重标定 rank-1 更新，让天气降尺度微调既省又准（NeurIPS 2026）。\n  https://arxiv.org/abs/2611.11318\n\narXiv 新论文精选\n- TRACE-MAS: Diagnosing and Repairing Collaboration Failures in Multi-Agent Systems — 多智能体系统出问题时，主流做法只改提示词；这篇把\"协作失败\"当成可诊断、可修复的工程对象。\n  https://arxiv.org/abs/2611.23362\n- QDA: Closed-Loop LLM Quantization Design with Agents — 让 agent 自己闭环设计 LLM 量化方案，量化这种\"硬工程\"也开始被 agent 接管。\n  https://arxiv.org/abs/2611.23388\n- Agent-Native Applications: A New Application Paradigm — 给\"以 agent 为原生运行时\"的应用形态立了个范式框架，配套 WebAgents 拆解创建、托管与执行三段式。\n  https://arxiv.org/abs/2611.23243\n- ARISE: Practical Self-Evolving Memory for Accurate and Cost-Efficient Enterprise Agents — 企业级 agent 的记忆会自我演化，瞄准的是准确率与调用成本这对矛盾，比纯 RAG 更贴近落地。\n  https://arxiv.org/abs/2611.23588\n- OpenKAGE: Open-Ended Lifelong Learning in the Open World via Knowledge-Sharing Agent-Group Evolution — 让 agent 群体共享知识并共同演化，把终身学习从单模型扩展到群体级别的开放世界。\n  https://arxiv.org/abs/2611.24302\n- Token Commitment as a Control Surface for Steering Masked Diffusion Generation — 把\"承诺了哪些 token\"当成可操控的控制面，为 masked diffusion 提供了不同于 classifier-free guidance 的引导思路。\n  https://arxiv.org/abs/2611.21669\n\nSource: https://arxiv.org/abs/2611.23068",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.23068",
+    "verified_at": "2026-11-19T05:08:14Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

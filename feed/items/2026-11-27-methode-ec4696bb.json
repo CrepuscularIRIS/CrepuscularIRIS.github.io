@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-27-methode-ec4696bb",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-27T02:59:46Z",
+  "title": "Stable Gated DeltaNet-2 登顶 HF 当日论文（21 赞），修掉线性注意力长上下文训练的状态指数爆炸",
+  "summary": "Stable Gated DeltaNet-2 用对称擦除把递归状态增长从指数级压到 O(T)，拿下 HF 当日论文第一（21 赞）；同期 llama.cpp 的 OpenVINO NPU 优化把 Gemma 4 E2B 的 NPU prefill 从 925ms 打到 392ms（10:26）。",
+  "summary_en": "The note reports that Stable Gated DeltaNet-2, using symmetric erasure, reduces recursive state growth from exponential to O(T), and ranked first among Hugging Face’s papers of the day, with 21 likes. It also mentions a concurrent llama.cpp OpenVINO NPU optimization that reportedly reduced prefill for Gemma 4 E2B from 925 milliseconds to 392 milliseconds (10:26).",
+  "body": "Stable Gated DeltaNet-2 用对称擦除把递归状态增长从指数级压到 O(T)，拿下 HF 当日论文第一（21 赞）；同期 llama.cpp 的 OpenVINO NPU 优化把 Gemma 4 E2B 的 NPU prefill 从 925ms 打到 392ms（10:26）。\n\n论文\n- Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability — HF 当日论文第一（21 赞，MemTensor）。定位到 GDN-2 长上下文训练崩溃的根因是擦除方向不对称导致状态指数膨胀，用对称擦除+衰减正则化写入修正，1.6B 模型 128K RULER 提升 6.80 分。\n  https://huggingface.co/papers/2611.34051\n- ProxyGenBench: Benchmarking Proxy-Guided Video Generation — 腾讯出品，用 3D 动画代理（blockout）控制视频生成的评测集：60 个场景 312 个用例、5 个生成器；结论是代理细节越多反而补全越差，结构贴合好也不保证绑定正确。\n  https://huggingface.co/papers/2611.34457\n- ShowNow: Fine-Grained Speculative Streaming for Responsive World Models — 把播放期间的空闲算力用来预生成动作条件后续帧，单 H100 上 5B 模型 480p@16fps，ViZDoom 中输入到显示延迟从 620ms 降到 208ms，空转重启率 1.56%→0.09%。\n  https://huggingface.co/papers/2611.34693\n\nGitHub与基建\n- llama.cpp: ggml-openvino CI 修复与 NPU 优化（#33088） — 10:26 提交。KV-only prefill + 大 embedding 表 host gather：Gemma 4 E2B 在 NPU 上 prefill 925→392ms、decode 65.3→40.3ms/token，显存 8.5→4.4GB。\n  https://github.com/ggml-org/llama.cpp/commit/e0b9fd7d7601258a5aa4fc1784f242d6a43f6a6f\n- llama.cpp b12803: bailingmoe3 融合 ssm_conv + silu — 10:05 发布。把 ssm_conv 与 silu 融合并去掉冗余拷贝，MoE/线性注意力模型推理的常规优化。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12803\n- llama.cpp b12801: CUDA+HIP Flash Attention 支持 indexed bias — 09:51 发布。把带 bias 的 FlashAttention 移植到重构后的 typed tile loader，并修复全 -inf mask 行导致 NaN 的问题。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12801\n- SGLang: 新增 AMD FlyDSL Gated DeltaNet prefill 后端 — 10:13 合并。为 AMD 平台提供线性注意力 prefill 内核（decode 仍走 Triton），新增约 470 行内核与策略测试。\n  https://github.com/sgl-project/sglang/commit/94e8c3cd83de088d6ec22c3bd6aac24d527b8806\n- SGLang: kimi-k3.1 启用 NPU prefill 上下文并行 — 09:57 合并。长上下文 prefill 在 NPU 上按上下文切分并行，kimi-k3 系列推理吞吐的直接抓手。\n  https://github.com/sgl-project/sglang/commit/9840eb3724eeed3f0416a2aabeed6f735862d239\n- SGLang: elastic-ep 运行时缩容，通过 Mooncake 回收 EP rank — 09:27 合并。MoE 专家并行集群可动态缩容，降低低峰期资源占用。\n  https://github.com/sgl-project/sglang/commit/c8186c7b4bd100ada1da37e3a5275333d0717792\n- vLLM: 新增 --lora-split-k-reduction（LoRA BI） — 09:12 合并。给 LoRA batched inference 加 split-K reduction 选项，典型性能调优项。\n  https://github.com/vllm-project/vllm/commit/c15fb3688a8d8470035e94c721159a873ec1284a\n- vLLM: 修复 Inkling2 short_conv prefill 填充块读取 conv cache — 10:49 合并。修掉带 padding 的 prefill tile 读取卷积缓存的边界错误，避免该模型输出异常。\n  https://github.com/vllm-project/vllm/commit/da11057ed97a5f7caea26e61d8bda0c39165e1ba\n\n系统\n- AMD RDNA5 初步支持将进入 Linux 7.5 — 09:55 报道。下一代 AMD 架构的 amdgpu 内核支持进入 7.5 合并窗口，影响新卡可用性与驱动栈节奏。\n  https://www.phoronix.com/news/AMD-RDNA5-Linux-7.5-Initial\n- Omarchy 4.6-RC1 发布：更多本地 AI 集成与自带文件管理器 — 09:33 报道。Arch+Hyprland 发行版加入按内存/算力挑选本地模型的清单、Game Vibes（本地 AI agent 做的游戏街机）以及 Qt6 文件管理器 Folio，默认换回 Google Chrome。注意：其发布脚本一度把 4.6 换成了 4.6-rc1。\n  https://www.phoronix.com/news/Omarchy-4.6-Released\n\nSource: https://huggingface.co/papers/2611.34051",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2611.34051",
+    "verified_at": "2026-11-27T02:59:46Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

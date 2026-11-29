@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-18-methode-fbb8dbd0",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-18T05:04:26Z",
+  "title": "Spool：让混合 VLM 的流式推理首 token 延迟降到 1/6.6",
+  "summary": "最新一批 arXiv 里最抢眼的是 Spool——通过缓存逐帧状态变换、无需重放整段窗口，把混合视觉-语言模型在视频问答中的 p95 首 token 延迟比两个 vLLM 基线中的更快者还降低 6.6 倍。",
+  "summary_en": "A recent arXiv entry reports that Spool reduces p95 time to first token for streaming inference in hybrid vision-language models by 6.6 times compared with the faster of two vLLM baselines for video question answering. Its key approach caches state transitions frame by frame, avoiding the need to replay the entire temporal window during generation.",
+  "body": "最新一批 arXiv 里最抢眼的是 Spool——通过缓存逐帧状态变换、无需重放整段窗口，把混合视觉-语言模型在视频问答中的 p95 首 token 延迟比两个 vLLM 基线中的更快者还降低 6.6 倍。\n\n论文\n- Spool: Low-Latency Streaming Inference for Hybrid Vision-Language Models — 针对带线性循环层（Gated DeltaNet）的混合 VLM，缓存每帧状态变换并可组合地淘汰过期帧，无需重跑整个窗口；20 组模型-基准测试中 p95 TTFT 均为最低，几何均值比两个最新 vLLM 基线中更快的还快 6.6 倍，准确率还高 2.3 个百分点。\n  https://arxiv.org/abs/2611.23228\n- Ambient LLMs: Data-Efficient Supervised Fine-tuning via Temperature Matching — Ambient SFT 用冻结的预训练模型作噪声教师，以温度匹配的粗粒度约束来扩充后训练数据,作者包括 Daskalakis、Torralba;在领域适配、指令微调和推理上相对标准 SFT 最高提升 21% 平均相对增益。\n  https://arxiv.org/abs/2611.23229\n- Do LLM Agents Still Need to Be Told How to Self-Improve? — 新的 arXiv 论文,直接拷问当前 agent 自我改进范式里\"必须显式告知改进方法\"这一前提是否成立,对自改进类工作的评测与设计有直接参考价值。\n  https://arxiv.org/abs/2611.23219\n- What Does a Bias Head Measure? Non-Identifiability in Head-Level Bias Attribution — 对\"定位并消融偏差注意力头\"这一流行做法做审计:头图与只看标签盲的响应长度图高度相关,提示长度混淆;而真正起作用的是 prompt 身份(解释 64% 方差),任何观测性分析都无法把偏差归因到头。\n  https://arxiv.org/abs/2611.23218\n\nGitHub与基建\n- llama.cpp b12499 — 最新构建(2026-11-18 12:51 CST 发布),在 Vulkan 后端对高通设备用运行时循环次数执行 rms_norm,改善移动/嵌入式 GPU 上的归一化开销。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12499\n- LiteLLM v1.111.0-rc.1 — v1.111 首个候选版(2026-11-18 10:22 CST),在 v1.110 之后继续推进网关侧功能,是为正式版 v1.111 做准备的实信号。\n  https://github.com/BerriAI/litellm/releases/tag/v1.111.0-rc.1\n\nSource: https://arxiv.org/abs/2611.23228",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.23228",
+    "verified_at": "2026-11-18T05:04:26Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

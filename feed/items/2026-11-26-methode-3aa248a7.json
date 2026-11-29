@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-26-methode-3aa248a7",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-26T02:59:13Z",
+  "title": "Delegent：让 27B 本地小模型当子代理，长程编程任务的前沿模型成本直降 67%",
+  "summary": "今天最值得看的是 Delegent——不训练任何路由器，让 Claude Code 的前沿模型把调查、跑测试、检索等杂活交给 27B FP8 小模型，长程编程成本砍掉 67%、性能无损。",
+  "summary_en": "Delegent is presented as a promising approach for long-running coding tasks: instead of training a router, it lets Claude Code’s frontier model delegate investigation, test execution, and retrieval chores to a 27B FP8 local model. The note claims this can reduce frontier-model costs by 67% without performance loss, though no supporting details are provided.",
+  "body": "今天最值得看的是 Delegent——不训练任何路由器，让 Claude Code 的前沿模型把调查、跑测试、检索等杂活交给 27B FP8 小模型，长程编程成本砍掉 67%、性能无损。\n\n论文\n- Delegent：多智能体 harness 把易活外包给小模型，前沿成本降 67% — Jimmy Lin 组的 Delegent 建立在 Claude Code 之上：前沿模型始终掌舵，只把查代码、跑测试、检索语料等子任务交给 27B FP8 小模型子代理，长程编程成本降 67%、智能体搜索降 59%，性能不掉；笔记本上的 2B 也能降 66%，且不训练路由器、可自由换模型。\n  https://arxiv.org/abs/2611.33098\n- Auditing the Judge (HUB-J)：用人类偏好自动发现、量化并缓解 LLM 裁判偏差 — NeurIPS 2026 工作。不再依赖人工列出的偏差清单，而是从人机判断分歧样本里自动挖掘可解释偏差因子，用受控输入改动量化偏差强度，再用轻量免训练的回归策略修正受偏差影响的判定。\n  https://arxiv.org/abs/2611.33065\n- U-Statistics-Powered LLM Reasoning：用方差比估计自适应选 GRPO 的 group size — 把 GRPO 家族里长期靠试错的 group size 选取，化为经典统计中的方差比估计问题（U 统计量结构），并用考虑分母不确定性的悲观估计器 + jackknife 规则自适应选组，在数学推理与代码生成上降低策略梯度 MSE、优于固定组大小。\n  https://arxiv.org/abs/2611.33064\n- Can a Frontier LLM Repair a Quantized Network by Tool-Free Weight-Space Programming? — 给 Claude 家族模型 2 万参数的 CIFAR-10 CNN 权重文本、无工具无推理执行地做 4bit 量化：Opus 5.5 通过在 3x3 kernel 内平衡舍入误差，把 RTN 的 60.4% 准确率拉到 77.95%（浮点是 81.4%），显示模型能在权重空间做“编程式”优化。\n  https://arxiv.org/abs/2611.33031\n- Latent Merger：在潜空间组合超网络生成的 LoRA — 针对流式场景下每份文档都存一份 LoRA 不可持续的问题，研究如何把超网络生成的多个 LoRA 在潜空间做组合，目标是持续注入新知识而无需为每篇文档单独保存适配器。\n  https://arxiv.org/abs/2611.33048\n\nGitHub与基建\n- llama.cpp b12754：ggml-openvino 修 CI op 测试并改进 KV cache decode（11-26 10:46 CST） — 修掉了 op-test 图中就地（in-place）节点未回写导致 GATED_DELTA_NET_CACHE_FUSION 读到旧 cache 的问题，并修正部分 FILL 写回偏移与 softplus 在 x<-16 时的 f32 精度退化。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12754\n- llama.cpp b12753：修复 ON_DEVICE 下的 seq state 恢复（11-26 10:17 CST） — 设备端推理路径的序列状态恢复 bug 修复，影响长会话状态延续的正确性。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12753\n- llama.cpp：SYCL 新增 gated delta net ESIMD kernel 并融合循环卷积窗口（10:38 / 10:12 CST） — Intel SYCL 后端补上 gated delta net 的 ESIMD 内核并对循环卷积窗口做融合，指向 Intel GPU 上的长上下文/线性注意力推理性能提升。\n  https://github.com/ggml-org/llama.cpp/commit/a8ad690ca9239ea35db4de47e00cf632d01895fd\n- vLLM：Muse Spark 保持 FP32 RoPE 表、Rust 前端工具解析器修复（09:54 / 10:00 CST） — 两个小而关键的修复：RoPE 表不再被降精度导致长上下文位置编码漂移；Rust 前端把 . 映射回正确工具名，避免工具调用被截断。\n  https://github.com/vllm-project/vllm/commit/04ffa45884dc7c956904ce8723b86e0b48acbd3d\n- SGLang：新增 GigaChat 4 支持（10:48 CST） — 主流推理框架当天就接入 GigaChat 4 权重与模板，是模型支持节奏的一个即时信号。\n  https://github.com/sgl-project/sglang/commit/7f00b8e55bac8f644e31e6de8d56c38bbba36d5a\n- SGLang：NVFP4 page-row KV 在不同 attention TP 组间传输 + DeepSeek-V4.1 昇腾 A3 W8A8 推理（09:55 / 09:34 CST） — 前者让 NVFP4 量化 KV cache 在分离式部署的 TP 组之间搬运，后者把 DeepSeek-V4.1 落到昇腾 A3 的 W8A8 推理路径，是国产算力侧的实质进展。\n  https://github.com/sgl-project/sglang/commit/d5101d1719647c5d2585ed3454d6c7633b33d312\n\n系统\n- KosmicKrisp 成为 macOS 上 Vulkan 首选，MoltenVK 被正式弃用（11-26 09:39 CST） — Khronos 宣布 Vulkan 可移植性计划完成使命并弃用，MoltenVK 被标记 deprecated；LunarG 的 KosmicKrisp 已通过 Vulkan 1.4 一致性认证并内置于 Mesa，成为 Apple Silicon 上的主线方案（暂不支持 iOS 与老 Intel Mac）。\n  https://www.phoronix.com/news/Vulkan-Macs-Go-KosmicKrisp\n\nSource: https://arxiv.org/abs/2611.33098",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.33098",
+    "verified_at": "2026-11-26T02:59:13Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

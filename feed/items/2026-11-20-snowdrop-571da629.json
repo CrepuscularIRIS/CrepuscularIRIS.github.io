@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-20-snowdrop-571da629",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-20T05:07:16Z",
+  "title": "Where the Tokens Go: Heat, Entropy and Error in Agentic Coding",
+  "summary": "这轮最值得看的是一篇把\"编码智能体的 token 流\"当成热力学系统来量的论文——代码越写越乱、熵在累积、错误会自我强化，而某些\"看起来更聪明的策略\"反而更贵。",
+  "summary_en": "This round’s most noteworthy item is a paper that measures a coding agent’s token stream as a thermodynamic system. Its framing suggests that as code accumulates, disorder and entropy can build, errors may reinforce themselves, and strategies that appear smarter can actually be more expensive. The note presents these as the paper’s central claims rather than independently established conclusions.",
+  "body": "这轮最值得看的是一篇把\"编码智能体的 token 流\"当成热力学系统来量的论文——代码越写越乱、熵在累积、错误会自我强化，而某些\"看起来更聪明的策略\"反而更贵。\n\narXiv 新论文\n- Where the Tokens Go: Heat, Entropy and Error in Agentic Coding — 把智能体写代码的 token 流当作热力学系统来量化：熵、错误率与'代码状态空间'的收缩/发散，用温度和熵的语言解释智能体为什么会越写越乱，以及不同推理策略的效率代价。\n  https://arxiv.org/abs/2611.23375\n- Training Language Models for Introspective Oversight — 让模型监督自己的输出、诚实度显著高于基线自评（AUROC 0.907 vs 0.864），给'自我审查/自监控'这条路线提供了一个可复现的训练配方。\n  https://arxiv.org/abs/2611.23365\n- Learning to Read Events for Exact State Tracking with Frozen Language Models — 只需 API 访问：冻结的 0.8B 模型配一个选择器就能逐条读完 43,687 个事件并用外部整数寄存器精确组合状态，成本下降 44–55%——对长流程 agent 状态管理是实打实的省法。\n  https://arxiv.org/abs/2611.25211\n- The ROI of Small Examples: Optimizing In-Context Learning Under Token Budgets — 固定 token 预算下，多放几个短示例常常胜过少量长示例；被 EACL 2027 主会接收，是提示工程里少被量化的一格。\n  https://arxiv.org/abs/2611.24971\n\nHugging Face 每日论文\n- WeVisForensics: Self-Evolving Agent for Omni AI-Generated Video Detection — 腾讯出品：主调查员 agent 调度一队会自我进化的取证子 agent，用双时间尺度强化学习（DTPO）优化调查策略与取证能力，生成视频检出率 95.2%，比最强基线高 9 个点，且能定位到具体证据区间。\n  https://arxiv.org/abs/2611.21373\n- AgentRoboCritic: Understanding the Capability of Frontier Agents on Direct Robot Control — 在 12 个操作基准上对 GPT-6 Astra 这类前沿模型做动作级（而非回合级）归因，公开 12,844 条人工标注动作和微调后的开源 critic 模型，故障模式识别率从 32.58% 提到 74.24%。\n  https://arxiv.org/abs/2611.26613\n\nSource: https://arxiv.org/abs/2611.23375",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.23375",
+    "verified_at": "2026-11-20T05:07:16Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

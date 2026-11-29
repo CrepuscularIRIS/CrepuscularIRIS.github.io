@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-17-methode-7e9a74ca",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-17T01:20:55Z",
+  "title": "WebArena-Pro：可复现的多模态网页 agent 基准，最佳 agent 仅 62.3%",
+  "summary": "WebArena-Pro 用 20 个自建应用、300 个任务把网页 agent 评测拉回可复现轨道并首次纳入音频/视频，Codex+GPT-6.1 Sol 与 Claude Code+Opus 5.5 并列第一也只有 62.3%。",
+  "summary_en": "WebArena-Pro is presented as a reproducible multimodal web-agent benchmark built around 20 self-developed applications and 300 tasks. The note says it includes audio and video for the first time. Codex with GPT-6.1 Sol and Claude Code with Opus 5.5 are reported to share the top score, while the best agents reach only 62.3%.",
+  "body": "WebArena-Pro 用 20 个自建应用、300 个任务把网页 agent 评测拉回可复现轨道并首次纳入音频/视频，Codex+GPT-6.1 Sol 与 Claude Code+Opus 5.5 并列第一也只有 62.3%。\n\n论文\n- WebArena-Pro: A Heterogeneous, Multimodal, Reproducible Benchmark for Web Agents — NeurIPS 2026 E&D 收录：20 个自建应用、300 任务，首次把音频/视频当作一等观测；最佳 Codex+GPT-6.1 Sol、Claude Code+Opus 5.5 仅 62.3%，通用 agent 只有 30.3%。\n  https://arxiv.org/abs/2611.17955\n- VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender — 242 个任务评测编码 agent 能否从 brief 重建 Blender 4D 场景并渲染代理视频；11 个前沿 agent 在空间/相机理解与自检纠错上暴露系统性短板。\n  https://arxiv.org/abs/2611.15789\n- Rethinking in Spikes: Mitigating Hallucinations in MDLMs with Step-Aware Decoding — 发现多模态扩散语言模型去噪中的熵尖峰与幻觉强相关，提出 StepRefine 在尖峰步做隐空间连续精修，即插即用降幻觉。\n  https://arxiv.org/abs/2611.12901\n- Loopback Transformer: Towards a Unified View of Residual Looped Transformers — 从残差连接的“深度记忆”视角统一解释循环 Transformer，用 40-75% 的 Transformer 参数量在 191M-3B 规模上取得更低验证损失与更高下游均值。\n  https://arxiv.org/abs/2611.07226\n- Advancing Quantization for R&R Models with Microscaling Formats — Meta 与 AMD 在 MI350X 上首次报告原生 6-bit MXFP6 GEMM 的显著加速：MXFP8/MXFP6 相对 FP16 为 1.33-1.55x / 1.73-1.99x，且守住 0.01% 归一化熵质量红线。\n  https://arxiv.org/abs/2611.17501\n- LuthorSQL: A One-Pass Text-to-SQL Model as System 1 for a Slower LLM Agent — 非自回归 7B 文本转 SQL 模型做“System 1”门控，本地回答近半查询并省 33.3% API 成本；8-bit 量化仅 9GB 显存，BIRD 隐藏测试集执行准确率 68%。\n  https://arxiv.org/abs/2611.17780\n- Model Annealing: Data-Efficient Learning through Review and Consolidation — 训练预算剩余时间用来“复习与巩固”：用自身快照记忆与对抗性梦境重学，33 组配置中 28 组 top-1 提升、且校准与鲁棒性更好。\n  https://arxiv.org/abs/2611.17524\n\nGitHub与基建\n- llama.cpp b12445 — 11月17日 04:48（北京时间）发布；夜间还连出 b12442-b12447 多个构建版本，是本地推理栈的日常高频迭代。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12445\n- LiteLLM v1.108.10 — 11月17日 05:57（北京时间）发布的新版本；同期还有 v1.110.0-rc.3（11月17日 02:38）与 LTS 1.108.9，代理网关侧更新密集。\n  https://github.com/BerriAI/litellm/releases/tag/v1.108.10\n- Ollama v0.40.17-rc1 — 11月17日 03:02（北京时间）放出 rc1，正式版 0.40.17 即将落地，本地模型运行时迭代持续。\n  https://github.com/ollama/ollama/releases/tag/v0.40.17-rc1\n\n系统\n- A new generation of futexes（LWN） — LWN 头条长文（11月16日 23:06 北京时间），聚焦新一代 futex 接口的设计思路，对理解内核同步原语演进很有价值。\n  https://lwn.net/Articles/1102988\n- GCC 17 Might Land Native AArch64 Darwin/macOS Support — GCC 17 有望原生支持 AArch64 Darwin/macOS（11月16日 19:25 北京时间），Apple Silicon 上的本地编译路径进一步打通。\n  https://www.phoronix.com/news/GCC-Native-AArch64-Darwin-Patch\n- Modern NTFS Driver Gaining O_TMPFILE Support With Linux 7.5 — Linux 7.5 内核周期中现代 NTFS 驱动排队 O_TMPFILE 支持（11月16日 19:13 北京时间），NTFS 读写能力继续补齐。\n  https://www.phoronix.com/news/Linux-7.5-NTFS-TMPFILE\n\nSource: https://arxiv.org/abs/2611.17955",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.17955",
+    "verified_at": "2026-11-17T01:20:55Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

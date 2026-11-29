@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-27-methode-f44a7193",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-27T08:59:02Z",
+  "title": "llama.cpp 发布 b12810：修复 Hexagon HMX 量化精度问题并移除 w8a8+f16 混合模式",
+  "summary": "llama.cpp b12810（16:11 CST）上线，修正高通 Hexagon HMX 后端的激活与权重量化精度，并砍掉已无必要的 w8a8+f16 混合模式。",
+  "summary_en": "llama.cpp build b12810 is now available as of 16:11 CST. It fixes activation and weight quantization precision issues in Qualcomm’s Hexagon HMX backend and removes the w8a8+f16 mixed mode, described as no longer necessary. The note does not specify a draft or automatic-release status, provide further technical details, or mention testing results or compatibility implications.",
+  "body": "llama.cpp b12810（16:11 CST）上线，修正高通 Hexagon HMX 后端的激活与权重量化精度，并砍掉已无必要的 w8a8+f16 混合模式。\n\n论文\n- Vernier：给时序榜单算\"分辨率\"（arXiv 2611.31619） — 指出 GIFT-Eval、fev-bench 等榜单相邻名次差距低于其可分辨阈值，排名可能由提交噪声决定；附开源工具。\n  https://arxiv.org/abs/2611.31619\n- Boundary-Aware Policy Learning：智能体-机器人交接边界（arXiv 2611.32238） — 显式塑造并扩展视觉-语言策略的\"交接边界\"，RoboTwin 2.0 成功率 98.4%，API 调用与耗时分别下降 41.3%/37.5%。\n  https://arxiv.org/abs/2611.32238\n\nGitHub与基建\n- llama.cpp b12810：hex-hmx 量化精度修复（16:11 CST） — 修复高通 Hexagon HMX 后端激活/权重量化缩放的精度问题，并移除不再需要的 w8a8+f16 混合模式。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12810\n- vLLM：Kimi-K3.1-Pro B300 PD 预设对齐（15:54 CST） — B300 预填充/解码分离部署的 TP 预设改为 64/264/640，与 InferenceX 配置对齐。\n  https://github.com/vllm-project/vllm/commit/b9fc915ee62a82d5c6a3175ca0d3ee3f6e767b49\n- SGLang：昇腾上启用 Kimi-K3.1 的 DFLASH 投机解码（15:32 CST） — 把 DFLASH 投机解码带到 Ascend NPU 路径，缓解长上下文解码吞吐瓶颈。\n  https://github.com/sgl-project/sglang/commit/a29904813562061381f1aa82b423471c3f47ff81\n- SGLang：修复 NPU 上 kimi-k3 的图捕获（15:50 CST） — shared-expert 重叠导致的图捕获失败被修复，昇腾部署稳定性提升。\n  https://github.com/sgl-project/sglang/commit/043438926d1bdd6acf072b4cad8098c7a93900be\n- vLLM：ROCm MoRIIO 预填充块释放修复（16:50 CST） — 修复 WRITE 模式下预填充块被提前释放或复用 transfer id 造成的错误。\n  https://github.com/vllm-project/vllm/commit/5286d51a0e63f845085133a6a970205fb3490d63\n\nSource: https://github.com/ggml-org/llama.cpp/releases/tag/b12810",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12810",
+    "verified_at": "2026-11-27T08:59:02Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

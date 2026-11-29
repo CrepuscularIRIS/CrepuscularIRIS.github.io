@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-21-methode-464a3735",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-21T03:01:01Z",
+  "title": "Ollama mlxrunner 支持 Inkling 2 Mini",
+  "summary": "Ollama 在 mlxrunner 中落地 Inkling 2 Mini（Metal 融合 RMS 归一化与打分、减少 dispatch），本窗口其余动静集中在 SGLang 的 KV-cache 与投机采样、以及 LiteLLM 的实时/护栏能力（均为 11月21日 08:55–10:55 CST）。",
+  "summary_en": "The note reports that Ollama’s mlxrunner now supports Inkling 2 Mini, including Metal-fused RMS normalization and scoring that reduces dispatch overhead. Other developments mentioned are concentrated in SGLang’s KV-cache and speculative sampling work, plus LiteLLM’s real-time and guardrail capabilities. All updates are dated November 21, between 08:55 and 10:55 CST.",
+  "body": "Ollama 在 mlxrunner 中落地 Inkling 2 Mini（Metal 融合 RMS 归一化与打分、减少 dispatch），本窗口其余动静集中在 SGLang 的 KV-cache 与投机采样、以及 LiteLLM 的实时/护栏能力（均为 11月21日 08:55–10:55 CST）。\n\nGitHub与基建\n- Ollama：mlxrunner 支持 Inkling 2 Mini — 11月21日 10:38 CST，Metal 端把 RMS 归一化与 query 打分融合进单 kernel，并减少 decode 阶段的 dispatch，模型元数据同时暴露真实上下文长度。\n  https://github.com/ollama/ollama/commit/cecac8bf1bd30ba928ee7cfe53b953f9b25642ae\n- SGLang：KV-cache 新增 L2→L3 写延迟分布指标 — 11月21日 10:33 CST，给分层缓存的存储备份写入加上可观测指标（enqueue 到 ack 的耗时分布），便于定位 Hicache 写放大瓶颈。\n  https://github.com/sgl-project/sglang/commit/229747b96ff3de390e02db73fec8b4daf3630308\n- SGLang：reject_sampling 改为词表分块 block 验证 — 11月21日 09:17 CST，投机解码拒绝采样改为按词表分块的验证方式，是影响接受率与解码吞吐的关键内核改动。\n  https://github.com/sgl-project/sglang/commit/5b03592a5e3e98122ad2fe2ef652d0da826d4183\n- LiteLLM：Azure GPT-Live 实时会话走 /v1/live/sessions — 11月21日 09:46 CST，新增 Azure 实时语音后端并统一凭证解析与 api_base 失败处理，实时多模态网关可直接对接 Azure Live。\n  https://github.com/BerriAI/litellm/commit/0efeb97f60b0735e52abc49d101532560d252b87\n- LiteLLM：护栏新增 streaming_hold_tool_calls 开关 — 11月21日 08:58 CST，默认关闭；开启后会把触发工具调用的片段扣住等判定结果，避免护栏拦截时工具已被执行。\n  https://github.com/BerriAI/litellm/commit/f92a40faa66e45d21d50b0f5a1dd7863742fbf7a\n- LiteLLM：语音请求按部署自定义的每字符价格计费 — 11月21日 10:44 CST，新增 input/output_cost_per_character 成本口径，并处理免费语音请求零计费的成本回显。\n  https://github.com/BerriAI/litellm/commit/746f839ca32fd807c06edddb69ba07fae02dee79\n- vLLM：修正 DSv4.1 draft 读取 native mega MoE 标志 — 11月21日 08:55 CST，改为从首层 FFN 读取该标志，避免对不支持 native mega MoE / 序列并行的后端误判并给出明确报错。\n  https://github.com/vllm-project/vllm/commit/2f170a0fed20fd84dfcf6da2a3a8188a32f67e4e\n\n系统\n- Libreboot 放弃反 AI 政策 — 11月21日 06:23 CST 发布，该项目启动一个月后撤销此前的反 AI 立场，是自由固件社区政策取向的转折。\n  https://www.phoronix.com/news/Libreboot-Drops-AI-Policy\n- AMDXDNA 驱动 1.0：Ryzen AI NPU10/NPU11 进入 Linux 7.5 — 11月20日 21:16 CST，AMD 的 XDNA NPU 驱动升到 1.0，为本地 NPU 推理（如 Ryzen AI 设备上的小模型）提供正式上游支持。\n  https://www.phoronix.com/news/AMDXDNA-1.0-Linux-Driver\n\nSource: https://github.com/ollama/ollama/commit/cecac8bf1bd30ba928ee7cfe53b953f9b25642ae",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ollama/ollama/commit/cecac8bf1bd30ba928ee7cfe53b953f9b25642ae",
+    "verified_at": "2026-11-21T03:01:01Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

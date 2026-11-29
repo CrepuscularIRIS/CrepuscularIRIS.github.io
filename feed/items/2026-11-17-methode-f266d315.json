@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-17-methode-f266d315",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-17T04:59:07Z",
+  "title": "llama.cpp b12464 加入 OpenCL A7 Q8_0 非 MoE 内核",
+  "summary": "llama.cpp 在 12:03–12:19（北京时间）连发三个 nightly 构建，其中 b12464 为 OpenCL A7 Q8_0 非 MoE 二进制内核，而推理侧最值得看的是 VelServe——用尾延迟标定的调度把 SLO goodput 提升 2.4–2.9 倍。",
+  "summary_en": "llama.cpp issued three nightly builds within a 16-minute span, from 12:03 to 12:19 Beijing time. Among them, b12464 is identified as an OpenCL A7 Q8_0 binary kernel for non-MoE models. On the inference side, the note highlights VelServe, a scheduler calibrated using tail latency; according to the note, it raises SLO goodput by 2.4–2.9 times.",
+  "body": "llama.cpp 在 12:03–12:19（北京时间）连发三个 nightly 构建，其中 b12464 为 OpenCL A7 Q8_0 非 MoE 二进制内核，而推理侧最值得看的是 VelServe——用尾延迟标定的调度把 SLO goodput 提升 2.4–2.9 倍。\n\n论文\n- VelServe: Taming Decode Jitters in LLM Inference with Tail-Calibrated Scheduling — 用自身迭代延迟的实测尾部标定每步可承载的 prefill 量，给 SLO 留出余量；在 Qwen3-8B、DeepSeek-V4-Flash 上 SLO goodput 达最强基线的 2.4–2.9 倍，DeepSeek-V2-Lite 上至少 4.4 倍，8 卡 PD 分离下满足 SLO 的请求数翻倍。\n  https://arxiv.org/abs/2611.18392\n- ModHarness-RL: Recasting Harnesses as Learnable and Evolving Programs for Agentic RL — 把 agentic RL 的 harness 从手写固定脚本改为随训练演化的程序：Compression 程序拼装上下文、Steering 程序在偏航时给引导，候选程序由执行验证后在历史轨迹上回放，1.5B–8B 模型在 CodeSearch/ALFWorld/BIRD SQL 上普遍优于固定 harness。\n  https://arxiv.org/abs/2611.18533\n- Can Mechanistic Interpretability Help Explain LLM Agent Failures? — 在 Qwen2.5-7B-Instruct 真实网页交互中，用末位 token 上的线性探针以 0.80 AUC 提前预测幻觉动作，沿该方向 steering 可修正 85% 幻觉、代价是 7% 正常动作被破坏，同时指出探针对 prompt 格式高度敏感、回路分布式等对标准 MI 方法的挑战。\n  https://arxiv.org/abs/2611.18514\n\nGitHub与基建\n- llama.cpp b12464（11-17 12:15 CST） — 新增 OpenCL A7 Q8_0 非 MoE 二进制内核（#31003），为移动/Adreno OpenCL 后端补齐量化算子覆盖。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12464\n- llama.cpp b12453（11-17 12:16 CST） — MMVQ 为 RDNA3_5 调优 ne11 门限（#32308），AMD GPU 上的矩阵向量乘走量进一步优化。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12453\n\nSource: https://github.com/ggml-org/llama.cpp/releases/tag/b12464",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12464",
+    "verified_at": "2026-11-17T04:59:07Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

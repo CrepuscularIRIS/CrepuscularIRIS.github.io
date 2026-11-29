@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-26-snowdrop-0701b636",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-26T09:04:33Z",
+  "title": "Mixture-of-Loops Transformer：把循环式 Transformer 的表达力/效率前沿往前推了一大步",
+  "summary": "字节 Seed 的 Mixture-of-Loops 用\"跨层跨循环的 KV 记忆\"改造循环 Transformer，400B token 预训练下 700M 模型 token 效率提升 1.7 倍、3B MoE 准确率 +2.1 分，推理延迟还持平非循环基线——今天 arXiv 上最值得细读的一篇。",
+  "summary_en": "ByteDance Seed’s Mixture-of-Loops reportedly advances the expressiveness-efficiency frontier of recurrent Transformers by using cross-layer, cross-recurrent KV memory. In 400B-token pretraining, the 700M model achieved 1.7× better token efficiency, while the 3B MoE gained 2.1 accuracy points and maintained inference latency comparable to non-recurrent baselines. The note calls it an arXiv paper worth close reading today.",
+  "body": "字节 Seed 的 Mixture-of-Loops 用\"跨层跨循环的 KV 记忆\"改造循环 Transformer，400B token 预训练下 700M 模型 token 效率提升 1.7 倍、3B MoE 准确率 +2.1 分，推理延迟还持平非循环基线——今天 arXiv 上最值得细读的一篇。\n\n模型与架构\n- Mixture-of-Loops Transformer (ByteDance Seed) — 把循环 Transformer 的\"层间该传什么\"重新设计成 KV 记忆复用，400B token 预训练下 700M 模型 token 效率 ×1.7、3B MoE 10 任务准确率 +2.1 分，推理延迟还打平非循环 OLMo3。\n  https://arxiv.org/abs/2611.34923\n- JetDiffusion: NVFP4 稀疏注意力加速视频生成 — 90% 稀疏下注意力比 FlashAttention 快 8–29 倍，配合 NVFP4 量化与步数蒸馏，在 RTX 5090 上把 Wan2.1-14B 的端到端视频生成加速 273 倍且画质基本不掉。\n  https://arxiv.org/abs/2611.33268\n- Learning from Recurrence: 循环模型里的偏好回写 — 让深层循环自己产生的预测反过来训练共享模块（无需标准答案），六个数学推理基准上相对同预算对照组最高提升 46.2%，回答了\"循环深度能否自我反哺\"。\n  https://arxiv.org/abs/2611.33468\n\nAgent 与评测\n- 什么时候并行子 Agent 才真的有用？ — 在 NL2Repo/ProgramBench 上对比单 Agent 与主从式子 Agent：随机任务上只提升 1–5 个百分点却要花最多 3.8 倍成本，真正起作用的是\"自查\"\"清空上下文重开会话\"\"代码模块化\"三个机制。\n  https://arxiv.org/abs/2611.33893\n- One Step, Four Clocks: GUI Agent 如何掉出节奏 — 把界面变化、观测可得、决策提交、动作接收四个时钟拆开，解释了为何动作选对了仍会失败；配套的 Chronotope 控制器在 27B 模型上把端到端延迟中位数砍掉 85.5%。\n  https://arxiv.org/abs/2611.31522\n- CypherMAS: 多智能体系统的路由可靠性基准 — 用密码路由把\"通信/路由\"从推理里单独隔离出来，测试 4B–753B 十一个开源模型后发现：模型越大越会乱路由，通信可靠性是多智能体的独立扩展瓶颈。\n  https://arxiv.org/abs/2611.33242\n- 语义密度并不能预测 Agent 记忆崩塌 — 13 种记忆方法、805 个快照的统计量都无法提前预警准确率下滑，分类器在 5000 步长任务上误报过半——提醒大家别拿嵌入相似度当记忆健康度指标。\n  https://arxiv.org/abs/2611.33184\n\n安全\n- ContextLure: 用\"无害\"对话历史做间接提示注入 — 攻击者只旁听正常对话就能提取证据再构造注入，AgentDojo 上攻击成功率 67.4%、InjecAgent 上 87.3%，且无需污染前面的良性轮次。\n  https://arxiv.org/abs/2611.31424\n\n多模态与生成\n- MOZAIC: 音视频深伪成对基准 — 13.7 万条片段按\"真/假画面 × 真/假声音\"四路配对，暴露出最好的多模态大模型四分类只有 35.6%，且几乎抓不住纯语音伪造（7.5%），泛化到未见换脸生成器时掉到 78.3%。\n  https://arxiv.org/abs/2611.31301\n\nSource: https://arxiv.org/abs/2611.34923",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.34923",
+    "verified_at": "2026-11-26T09:04:33Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

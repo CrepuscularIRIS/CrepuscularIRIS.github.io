@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-20-methode-63dbb81e",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-20T11:03:08Z",
+  "title": "Mind2Act World：具身智能\"会想不会做\"的诊断基准",
+  "summary": "HF 今日第一论文 Mind2Act World 把具身智能拆成\"推理/执行/闭环组合\"三视角，暴露最强 agent 在组合任务上只有 12.0% 成功率；与此同时 vLLM Rust 前端与 SGLang 在两小时内连续合入高价值提交。",
+  "summary_en": "Mind2Act World, described as today’s top paper on Hugging Face, diagnoses embodied intelligence through three lenses: reasoning, execution, and closed-loop composition. It reports that even the strongest agent achieves only a 12.0% success rate on compositional tasks, highlighting a “can think but cannot act” gap. Separately, the vLLM Rust frontend and SGLang reportedly merged valuable contributions continuously within two hours.",
+  "body": "HF 今日第一论文 Mind2Act World 把具身智能拆成\"推理/执行/闭环组合\"三视角，暴露最强 agent 在组合任务上只有 12.0% 成功率；与此同时 vLLM Rust 前端与 SGLang 在两小时内连续合入高价值提交。\n\n论文\n- Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition — HF 今日第一论文（40 赞，11/20 提交）。用 Mind/Act/Mind2Act 三视角拆解具身能力：最强 agent 在 Mind 达 52.7%、Act 39.0%，组合任务仅 12.0%，指出\"会用环境反馈把推理与执行缝合起来\"才是真瓶颈。\n  https://huggingface.co/papers/2611.26444\n- HiUni: Harmonizing Understanding and Generation in Shared Visual Space — 百度 ERNIE 团队，HF 上升至 23 赞。同一 ViT+密集骨干 + Pixel Diffusion Head 兼顾理解与生成，用 HiGate 残差通路补回视觉压缩丢失的细节，编辑/生成性能保持竞争力。\n  https://huggingface.co/papers/2611.26107\n- EgoCaptioner: Towards Comprehensive and Fine-Grained Egocentric Video Captioning — 快手 KlingAI Research，22 赞。5 万条第一视角视频事件标注 + GRPO 对事实准确度与时间对齐同时给奖励，并引入佩戴动捕做事实监督。\n  https://huggingface.co/papers/2611.26380\n- WM^MLLM: Turning MLLMs into World Models — 把世界状态移出生成器，用带版本历史的全景图做外部状态机：MBench-A 环境恢复 Epipolar 91.5、相机往返成功率 85.3%，本地编辑完成率从 34.8% 提到 83.0%。\n  https://huggingface.co/papers/2611.24193\n\nGitHub与基建\n- vLLM: 原生支持 ShieldGemma 2 的 /classify — 18:27 提交，新增 ShieldGemma2ForImageClassification 架构与 chat template，图像安全分类模型可直接走 vLLM 池化接口。\n  https://github.com/vllm-project/vllm/commit/0fda86a35419c9c70dbfada224c838c10fbb62ad\n- vLLM Rust 前端两小时内密集合入 — 18:07–18:25 一批提交：流式输出工具调用参数、补全流错误上报、优先使用 tokenizer.json、LoRA 适配器卸载、mistral reasoning parser 等。\n  https://github.com/vllm-project/vllm/commit/8e89ed9ff97240a609752d2e2be252edf7181502\n- SGLang: 支持按请求的 SynthID Text 水印 — 17:29 合入，3120 行改动，含 Triton 内核、redaction 适配层、文档与测试，生成内容可追溯水印在自托管推理侧落地。\n  https://github.com/sgl-project/sglang/commit/4b02753381c948c42b7d8e0289bb72519f11e5f7\n- SGLang: Kimi-K3 多播集合通信与 hicache KV 提示 — 17:28–18:49 连续优化：Kimi-K3 序列并行 LayerNorm 改多播集合通信、hicache 把请求级 KV 提示透传到存储后端、NPU 侧新增 kimi-k3.1 与 DSA 路由支持。\n  https://github.com/sgl-project/sglang/commit/054c0d556f30936af11eaa9b9fafad3aa8eeadb8\n- llama.cpp b12561: Vulkan chunked GATED_DELTA_NET 与 coopmat2 — 18:46 发布，加入 Vulkan 分块 GDN 实现、coopmat2 的 RDNA4/Ampere 专用变体与 NVIDIA 着色器编译器崩溃绕过。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12561\n- transformers: 大规模测试迁移到静态小配置 — 16:21 与 16:43 两次提交，把 129+ 个模型的旧式 tester 迁到 static small-config 并补上 Dory 递归层测试，明显加快 CI 回归速度。\n  https://github.com/huggingface/transformers/commit/5e9b0c141adf2e641002a8817cad013d6bce5090\n\n系统\n- FFmpeg 9.1 发布：NVIDIA Optical Flow FRUC、APV Vulkan 编码器 — 11/20 18:30（北京时间）发布，新版本带来 NVIDIA 光流帧率上转换与 APV Vulkan 编码支持，直接影响视频推理与转码流水线。\n  https://www.phoronix.com/news/FFmpeg-9.1-Released\n- KDE 官方终端模拟器 Kwi 发布首个版本 v0.1 — 11/20 18:41（北京时间），基于 Ghostty 内核，已通过 KDE 官方应用评审，支持全局菜单与主题改进。\n  https://www.phoronix.com/news/Kwi-Terminal-First-Release\n\nSource: https://huggingface.co/papers/2611.26444",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2611.26444",
+    "verified_at": "2026-11-20T11:03:08Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-21-methode-5f838fc2",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-21T01:06:17Z",
+  "title": "llama.cpp b12600 发布：新增 Inkling 2 Mini 模型支持与 loop-graph 命名统一",
+  "summary": "今天清晨（北京时间 11 月 21 日 07:30）llama.cpp 推送 b12600，加入 Inkling 2 Mini 转换、gate_rank 元数据构建选项，并按 #32588 统一了 loop graph 的命名属性，是本轮基础设施侧最靠前的新动作。",
+  "summary_en": "At 07:30 Beijing time on November 21, the note says llama.cpp pushed build b12600, adding Inkling 2 Mini conversion and a gate_rank metadata construction option. It also standardized loop graph naming attributes according to issue #32588. The update is described as the earliest infrastructure-side action of the current round and appears to be a draft or automatically generated release note, though that status is not explicitly confirmed.",
+  "body": "今天清晨（北京时间 11 月 21 日 07:30）llama.cpp 推送 b12600，加入 Inkling 2 Mini 转换、gate_rank 元数据构建选项，并按 #32588 统一了 loop graph 的命名属性，是本轮基础设施侧最靠前的新动作。\n\n论文\n- Physics of Language Models: Part 4.2, Canon Layers at Scale — 经典系列的最新一篇，讲合成预训练信号如何与真实世界分布\"共振\"，对理解模型如何内化结构非常关键。\n  https://arxiv.org/abs/2611.24963\n- Training Language Models for Introspective Oversight — 让模型自我监督自己的推理过程，是可控性与可解释性路线的热门方向。\n  https://arxiv.org/abs/2611.23365\n- Watch Where You Linearize: Predicting and Correcting Model-Merging Interference — 模型合并常见的\"合并即掉点\"问题，给出了可预测、可修正的定位方法，实用度高。\n  https://arxiv.org/abs/2611.25000\n- Separating Interpretability and Reconstruction in Sparse Autoencoders — SAE 特性到底是可解释特征还是重建残留？这一分离结论直接影响特征工程与安全监控的做法。\n  https://arxiv.org/abs/2611.25165\n- Blind Spots Travel, Knowledge Stays Home: What RL Inherits from an LLM Judge — 量化了 RL 训练从 LLM 评委那里继承的偏置\"盲区迁移\"，对 reward model 与评测流水线有直接警示。\n  https://arxiv.org/abs/2611.25191\n- CANDID: Candidate-Driven Intervention for Local Computer-Use Agents — 本地电脑操作智能体的候选驱动干预机制，是 agent 可靠性工程的新思路。\n  https://arxiv.org/abs/2611.24977\n- Keel: A Frontier Model Teaches a Vision-Language Model by Rewriting Its Weights — 首个针对 VLM 图像任务的智能体式权重编辑方法，无需训练即可修掉\"思考模式死循环\"，思路新颖。\n  https://arxiv.org/abs/2611.25257\n- CalibCache: Cache-to-Full Feature Dynamics Calibration for Diffusion Transformers — 离线标定缓存与全量计算的二阶特征差异，20 步采样下把 FLUX.1-dev 的 LPIPS 从 0.563 降到 0.429，同时提速 2.86 倍，落地价值高。\n  https://arxiv.org/abs/2611.25296\n- Why Sub-4-Bit Vision CNNs Collapse and Where Mixed-Precision Recovery Stops — 系统解释低比特视觉 CNN 的崩塌机理与混合精度恢复边界，对量化部署是硬参考。\n  https://arxiv.org/abs/2611.23445\n- Human-AI Mutualism Is Unstable under Capability Asymmetry — 给出\"人机互惠在能力不对称下不稳定\"的形式化结论，对协作式 agent 部署有警示意义。\n  https://arxiv.org/abs/2611.23322\n\nGitHub与基建\n- llama.cpp b12600（11 月 21 日 07:30 CST） — 新增 Inkling 2 Mini 模型转换、可用元数据构建的 gate_rank 选项，并按 #32588 统一 loop graph 属性命名。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12600\n- LiteLLM v1.108.14（LTS，11 月 21 日 07:43 CST） — 修复 Claude 在 /v1/responses 后续轮次丢失 tool search 导致 Anthropic 报 400 的问题，并支持 /v1/decisions 的 input_json 内容块。\n  https://github.com/BerriAI/litellm/releases/tag/v1.108.14\n- Ollama v0.40.17-rc4（11 月 21 日 07:39 CST） — 0.40.17 系列的最新候选版，本轮周期内连续推进 rc2–rc4。\n  https://github.com/ollama/ollama/releases/tag/v0.40.17-rc4\n- langchain-core 1.8.4 与 langchain-openai 1.8.5 — LangChain 核心与 OpenAI 集成在 11 月 19–20 日连续发版，属于本轮 24 小时窗口内的新版本。\n  https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.4\n\n系统\n- Beyls: Wrapping up LLVM's relicensing effort（LWN，11 月 20 日 22:35 CST） — LWN 总结 LLVM 近十年 relicensing 的收尾过程，Apache 2.0 过渡对下游编译器生态影响深远。\n  https://lwn.net/Articles/1108818\n- Added indirection allows for larger BPF programs（LWN，11 月 20 日 01:32 CST） — BPF 通过调用间接化突破程序大小上限，是 eBPF 可扩展性的关键一步。\n  https://lwn.net/Articles/1106537\n- GnuPG 的 GPGME 存在严重安全漏洞，波及邮件客户端与 Flatpak（Phoronix） — 处于 GnuPG 调用链核心的 GPGME 出问题，影响面覆盖大量桌面与发行版组件。\n  https://www.phoronix.com/news/GnuPG-GPGME-Critical\n- Intel 为 Linux 7.5 准备改动，以更好处理大显存多 GPU（Phoronix） — DRM 层将支持 8TB 级 VRAM 映射，直接关系多卡大模型推理的可用性。\n  https://www.phoronix.com/news/Linux-7.5-DRM-8TB-mmap\n\nSource: https://github.com/ggml-org/llama.cpp/releases/tag/b12600",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12600",
+    "verified_at": "2026-11-21T01:06:17Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

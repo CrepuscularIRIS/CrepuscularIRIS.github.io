@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-27-methode-ca4ca5f1",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-27T07:01:24Z",
+  "title": "llama.cpp b12807：OpenVINO 静态路径 KV-only prefill，Gemma 4 E2B 在 NPU 上 pp512 从 1320 提到 2349 t/s",
+  "summary": "llama.cpp 夜构连发三个 tag（13:42–14:45 北京时间），其中 OpenVINO 引入 KV-only prefill，把 Gemma 4 E2B 在 NPU 上的 prompt 处理吞吐近乎翻倍。",
+  "summary_en": "According to the draft note, llama.cpp published three tags between 13:42 and 14:45 Beijing time. OpenVINO added KV-only prefill, reportedly raising Gemma 4 E2B prompt-processing throughput on NPU from 1,320 to 2,349 tokens per second for pp512—nearly doubling performance. The note frames these as recent llama.cpp releases and does not provide further benchmark methodology.",
+  "body": "llama.cpp 夜构连发三个 tag（13:42–14:45 北京时间），其中 OpenVINO 引入 KV-only prefill，把 Gemma 4 E2B 在 NPU 上的 prompt 处理吞吐近乎翻倍。\n\n论文\n- Constraint-Aware Test-Time Scoring for LLM and VLM Candidate Selection — 今天 13:00（北京时间）公布的 arXiv 新批次论文：用硬性约束检查+软性打分混合来选最优候选答案，检索问答正确且安全最高 +0.21，CWEval 代码安全最高 +0.28。\n  https://arxiv.org/abs/2611.33161\n- Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents with Dual-Polarity Memory — 同批 cs.CL 新稿：用双极性记忆让工具调用 Agent 在多任务间持续适应，失败经验泛化、成功经验则收敛。\n  https://arxiv.org/abs/2611.33612\n- Learning from Recurrence: Internalizing Depth-Induced Preferences in Looped Language Models — 同批 cs.CL 新稿：研究循环（looped）语言模型如何通过重复计算内化\"更深更好\"的偏好，直指推理时扩展与长度思维。\n  https://arxiv.org/abs/2611.33468\n\nGitHub与基建\n- llama.cpp b12807：ggml-openvino KV-only prefill（13:42 北京时间） — OpenVINO 静态路径（NPU）新增 KV-only prefill，只保留 cache 写入为输出，Gemma 4 E2B Q4_0 在 NPU 上 pp512 由 1320-1375 提升到 2349-2454 t/s、pp2048 近乎翻倍。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12807\n- llama.cpp b12809：Vulkan 支持 Inkling 2 Mini 的 FA compact bias（14:45 北京时间） — 为新硬件补齐 flash attention 紧凑偏置路径，同时修复一处 RDNA 回归并加入 batch loads 重叠与合并优化。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12809\n- llama.cpp b12808：SYCL 后端修复重排 q6_K 的 f32 反量化（14:02 北京时间） — 让 Intel SYCL 路径的 q6_K 反量化结果与规范内核一致，修正该后端的量化精度偏差。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12808\n- LiteLLM v1.108.19（LTS）发布（11月27日 03:05 北京时间） — 19 个 PR 的 LTS 补丁：新增火山引擎 Ark Seedream 图像生成/编辑与计价，修复 OpenAI 并行工具调用与 web search 过滤、Gemini 图像请求计费却返空等一批 provider 问题。\n  https://github.com/BerriAI/litellm/releases/tag/v1.108.19\n\nSource: https://github.com/ggml-org/llama.cpp/releases/tag/b12807",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12807",
+    "verified_at": "2026-11-27T07:01:24Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-26-methode-75a9a117",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-26T11:04:25Z",
+  "title": "llama.cpp 发布 v1.1.0 正式版：Inkling 2、TTS、命名 tool_choice 与重做后的聊天界面",
+  "summary": "llama.cpp v1.1.0 正式版于 11 月 26 日 17:16（北京时间）发布，引入 Inkling 2、TTS 模型、命名 tool_choice 并重做聊天界面，是本轮最值得关注的基建更新。",
+  "summary_en": "This round's infra digest leads with llama.cpp v1.1.0, released Nov 26 at 17:16 Beijing time, adding Inkling 2, TTS models, named tool_choice and a redesigned chat UI. Cline v4.1.28 refreshed its model catalog and added providers. On the paper side, new arXiv and Hugging Face Daily Papers entries cover agent-harness competence decomposition, ground-truth-free agent evaluation, production autoscaling forecasting, cross-layer sparse autoencoders, and the Real2SimLab unified real-to-simulation benchmark.",
+  "body": "llama.cpp v1.1.0 正式版于 11 月 26 日 17:16（北京时间）发布，引入 Inkling 2、TTS 模型、命名 tool_choice 并重做聊天界面，是本轮最值得关注的基建更新。\n\n论文\n- Real2SimLab：统一的\"真实到仿真\"迁移评测平台（HF 今日热门，83 赞） — 北大 PKU-VaLuE-Lab 出品，把 N 个方法 × M 个基准的重复集成收敛成一套平台，支持 47 个编码智能体、5 个非智能体方法、6 个基准，并提供去污染的训练/奖励数据管线与近 300 篇论文的研究地图。\n  https://huggingface.co/papers/2611.34849\n- Learning What vs. Learning How：拆解智能体的任务能力与接口能力 — 指出策略在某个 harness 下失败，可能只是不会用接口而非缺知识；跨 harness 蒸馏若不保留接口能力会灾难性崩塌，harness rehearsal 与跨 harness 监督结合使 BFCL V3 多轮成绩从 8.5%/32.5% 提升到 58.8%。\n  https://arxiv.org/abs/2611.31427\n- Agent Evaluation Without Ground Truth：基于 e-value 的无真值智能体评估 — 当智能体自主提出干预并跑实验时，正确性只能靠噪声证据推断；该框架用 e-value 序列给出带统计保证的上下界与置信集，已用 Claude Opus 与 Haiku 优化开源 Python 包运行时做案例验证。\n  https://arxiv.org/abs/2611.31539\n- Online Prediction System for Proactive Autoscaling：面向生产环境的主动扩缩容在线预测 — 两阶段（季节性分解 + 残差在线校正）逐周期重训，每小时处理超 90 万次预测，生产流量离线评测 MAPE 相对旧模型降 18.6%，线上估算每天省下 11.8 万台服务器。\n  https://arxiv.org/abs/2611.33332\n- Sparse-to-Sparse Feature Learning：跨层稀疏特征学习与可控干预 — 让每层稀疏特征直接预测下一层稀疏特征，在 8 个语言模型上相邻层对应性更强，并提供因果消融来区分\"转向效应\"与稀疏通路重建效应（EACL 2027）。\n  https://arxiv.org/abs/2611.33640\n- Two Timescales of Forgetting：微调遗忘的快慢两个时间尺度 — 在随机层级语法上发现：被删规则的生成行为在快时间尺度上被抑制而内部表征仍完好，表征本身则在慢时间尺度随参数漂移被遗忘，自然语言场景有类似现象。\n  https://arxiv.org/abs/2611.33302\n- Semantic Density Does Not Predict Agent-Memory Collapse — 对 13 种记忆方法、805 个快照做统计检验，结论是语义密度无法可靠预警智能体记忆退化，反而误报 56.9%；真正可靠的失败信号是全量提示导致的 token 增长超上下文上限。\n  https://arxiv.org/abs/2611.33184\n\nGitHub与基建\n- llama.cpp v1.1.0 正式版发布（11-26 17:16 北京时间） — 本地推理栈的里程碑版本：新增 Inkling 2 模型与 TTS 支持、命名 tool_choice，llama_batch 接口被标记弃用，聊天界面整体重做。\n  https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0\n- Cline v4.1.28 发布（11-26 17:57 北京时间） — 刷新内置模型目录、下线已弃用的 OpenAI 模型 ID，并新增 Concentrate 与 Prima Labs 两个 provider 接入。\n  https://github.com/cline/cline/releases/tag/v4.1.28\n- vLLM 11-26 提交流：Rust 前端持续合入 — 当日一批 Rust 前端改动合入，包括 prefill 中断请求返回空 logprobs、allowed_token_ids 按词表限界、模型加载期解析器选择固定化，以及 KV offload 优先淘汰非保留 CPU 分块。\n  https://github.com/vllm-project/vllm/commits/main\n- SGLang 11-26 提交流：注意力与缓存路径重构 — 包含\"从内存池一次性推导各后端 KV 表边界\"的重构、hicache 缓冲模式下补存 SWA 窗口，以及 NPU profiler 与 aarch64 CI 修复。\n  https://github.com/sgl-project/sglang/commits/main\n\nSource: https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0",
+    "verified_at": "2026-11-26T11:04:25Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

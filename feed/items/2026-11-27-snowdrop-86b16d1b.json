@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-27-snowdrop-86b16d1b",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-27T05:02:57Z",
+  "title": "代码智能体在视觉推理上全面碾压视频生成模型",
+  "summary": "同一套题目、同一评分器，写代码的智能体比生成视频的模型高出 0.22 分以上——视觉推理这条路线可能选错了。",
+  "summary_en": "The note claims that code-writing agents substantially outperform video-generation models on visual reasoning. Under the same set of questions and scorer, coding agents score at least 0.22 points higher. This comparison suggests that pursuing video generation for visual reasoning may be the wrong direction, though the note provides no task, model, scale, or statistical details, leaving the conclusion tentative.",
+  "body": "同一套题目、同一评分器，写代码的智能体比生成视频的模型高出 0.22 分以上——视觉推理这条路线可能选错了。\n\n视觉与生成\n- Solve Vision with Code: 编码智能体比视频模型更强的视觉推理者 — VBVR-Pro-Bench 上 Codex(gpt-6-astra)/Claude Code(Fable 5.1)/Gemini CLI(Gemini 3.1 Pro) 得分 0.923/0.894/0.893，比最强视频模型高 0.22 以上；最佳开源模型 GLM-5 也超过除 RL 训练型外的所有视频模型，暗示\"用像素推理\"未必比\"写程序\"可靠。\n  https://arxiv.org/abs/2611.34813\n- ShowNow: 面向响应式世界模型的细粒度投机流式生成 — 交互式世界模型的关键瓶颈不是吞吐而是输入延迟——粗粒度生成会卡住动作响应，这篇提出细粒度投机流式把生成与响应路径重叠起来。\n  https://arxiv.org/abs/2611.34693\n- ProxyGenBench: 评测\"代理引导\"的视频生成 — 用 3D 块状代理控制视频场景已成主流，但\"结构保真、细节补全、条件绑定\"三者常互相冲突；60 场景 312 用例 + 可核验清单给出了一把尺子。\n  https://arxiv.org/abs/2611.34457\n\n智能体与基准\n- OS-Omni: 跨 Windows/Ubuntu/macOS/iOS/Android/Web 的长程计算机操作基准 — 人类基线 77.3%，最强智能体 Claude Opus 5.5 只有 68.5%；Linux 上超过人类，iOS/macOS 却落后 25 分以上，暴露长程状态跟踪的短板。\n  https://arxiv.org/abs/2611.34232\n- DRBench Pro: 面向深度研究 Agent 的知识覆盖基准 — 用维基百科知识树采样子图生成查询与评分标准，24 领域 144 例、44102 条 rubric；16 个研究 Agent 中最好者总体覆盖率仅 57.04%。\n  https://arxiv.org/abs/2611.34852\n- Boundary-Aware Policy Learning: 划清\"交接边界\"的机器人策略学习 — 多模态 Agent 与视觉运动策略的配合常败在交接瞬间；显式塑造并扩张策略的\"交接边界\"后，在 RoboTwin 2.0 随机场景达 98.4% 成功率，API 成本和时间分别降 41.3%/37.5%。\n  https://arxiv.org/abs/2611.32238\n\n架构与表示\n- Stable Gated DeltaNet-2: 修好线性注意力的状态爆炸 — 定位到 GDN-2 擦除算子读写方向不对称导致状态指数增长，用对称擦除+衰减调控残余写入给出 O(√T) 上界，1.6B 模型上 128K RULER 提升 6.80 分，今天 HF 讨论第一。\n  https://arxiv.org/abs/2611.34051\n- 柏拉图式表示假说在 Jacobian 空间成立 — 不仅表征趋同，\"如何作用于表征\"也趋同：单个旋转即可把语言模型的 J-space 映射到视觉语言模型、图像生成器甚至纯 ImageNet 分类器并改变输出。\n  https://arxiv.org/abs/2611.33304\n\nSource: https://arxiv.org/abs/2611.34813",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.34813",
+    "verified_at": "2026-11-27T05:02:57Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

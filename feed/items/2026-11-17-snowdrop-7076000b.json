@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-17-snowdrop-7076000b",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-17T09:01:24Z",
+  "title": "Benchleaking：基准污染已从后训练蔓延到预训练基座模型",
+  "summary": "最刺眼的一条是基准污染升级：ERNIE-5.5-Flash-Base 的 HumanEval 有 96% 的题目连同参考答案一起泄露，作者认为所有基准都该附上\"去污染报告\"。",
+  "summary_en": "The note highlights an escalation in benchmark contamination, suggesting that it has spread beyond post-training into pretrained base models. It specifically claims that 96% of HumanEval questions, along with their reference answers, were leaked for ERNIE-5.5-Flash-Base, and argues that every benchmark should include a decontamination report to document the issue transparently.",
+  "body": "最刺眼的一条是基准污染升级：ERNIE-5.5-Flash-Base 的 HumanEval 有 96% 的题目连同参考答案一起泄露，作者认为所有基准都该附上\"去污染报告\"。\n\n评测可信度\n- Benchleaking Is Accelerating：基准污染已蔓延到预训练基座模型 — 过去一个月污染明显升级：ERNIE-5.5-Flash-Base 有 96% 的 HumanEval 题目连同参考实现被默写出来，OpenBookQA 泄露 85%；作者定义 Anti-Hack 分数并呼吁标配去污染报告。\n  https://arxiv.org/abs/2611.21315\n- Safe Resemblance, Silent Propagation：文本相似度护栏的失效边界 — 三代理邮件转发实验里，BLEU/ROUGE 类分类器漏掉 19 个真正生效的注入中的 8 个，却误报 192 个合法回复里的 70 个，还指出 21 个公开配置都存在阈值操作点错误。\n  https://arxiv.org/abs/2611.21520\n- Instructor-designed AI improves learning in a randomized trial across 19 universities — 19 所大学、7200 名学生、预注册 RCT：由任课老师自己设计 AI 工具，AI 防作弊监考下成绩反而提升，参与度和满意度不变——与\"通用聊天机器人拖累学习\"的证据形成对照。\n  https://arxiv.org/abs/2611.19099\n\n模型与训练\n- K2-Horizon：六个全开放前沿语言模型（0.9B 到 375B-A23B MoE） — 按 LLM360 定义完整开源，包括各阶段中间 checkpoint、预训练数据与约 10T 合成 token 的生成流水线；提出 MoVA 注意力与 Uno 无损扩散适配器（解码提速最高 2.2 倍）。\n  https://arxiv.org/abs/2611.21003\n- Latent Feedback Is a Compute and Data Amplifier — 把每个 token 的顶层状态回灌给下一个 token，在同算力对照下最多省 48% 算力、47% 唯一数据；拟合出的缩放律在留出的 778M 规模上误差不到 0.3%。\n  https://arxiv.org/abs/2611.20404\n- ScaleVLA：把 552B 的 DeepSeek-V4.1-Flash 接进机器人动作策略 — 10 条示范即超过 2B 骨干训练 50 条的效果，LIBERO-PRO 成功率 45.1%（小模型最高 31.3%），真机充电插拔从 4/10 提到 9/10，推理中位延迟 216ms。\n  https://arxiv.org/abs/2611.21607\n\nAgent 与工程\n- Accelerate Bench：评估 Agent 的应用级程序优化能力（腾讯混元） — 32 个科学计算/超算赛道的 CPU 优化任务，16 个 coding agent 的 Score@1 从 25.5% 到 67.4% 不等；最强者 32 题中 22 题以上提速 2 倍，其余 14 个有 125 个正确结果连 1.25 倍都不到。\n  https://arxiv.org/abs/2611.20882\n- SWE-CoWork：把 coding agent 当\"组织里的数字员工\"来考 — 101 个真实仓库、26 位同事的任务设定中，最强模型能过约 63% 的 fail-to-pass 测试，却只完成不到 8% 的完整任务；31% 自称完成的需求实测失败。\n  https://arxiv.org/abs/2611.20218\n- SPILLWAY：用类型化字段而非模型判断来防提示注入 — 把\"目标是否来自工具类型化返回值\"与\"指令性文本清洗\"拆开做确定性闸门，AgentDojo 上标准注入攻击全部失效，RL 攻击者下平均成功率仅 0.005，且几乎不增加模型调用。\n  https://arxiv.org/abs/2611.07222\n\n生成与评审\n- PaperCritic：训练 AI 评审去判断论文的严谨性 — 用 1000 篇 ICLR 投稿构造 23K 条标注评审点，以 precision/recall 的 F1 做 RL 奖励，训练出的评审器在域内超过前沿模型，还能迁移到 Nature 系论文甚至代码、合同评审。\n  https://arxiv.org/abs/2611.17834\n- MovieRoll：长视频流式生成的长程 rollout 框架 — 分层 KV 压缩（浅层留全历史、深层只留 sink+近期）省下最多 78% 缓存显存同时提升质量，配合长程蒸馏把生成推到 60 秒、超越对比方法。\n  https://arxiv.org/abs/2611.21339\n- VoxMel TTS 技术报告：不用神经 tokenizer 的自回归 TTS — 用固定可逆的两轴 Haar 变换把 mel 谱拆成粗粒度与残差，0.6B 模型在 10 万小时数据上 WER 1.51%，经 GRPO 提升到 1.15%，还能蒸馏成 2/4 步采样。\n  https://arxiv.org/abs/2611.20254\n\nSource: https://arxiv.org/abs/2611.21315",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.21315",
+    "verified_at": "2026-11-17T09:01:24Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

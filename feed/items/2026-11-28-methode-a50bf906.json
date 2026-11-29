@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-28-methode-a50bf906",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-28T07:02:03Z",
+  "title": "LiteLLM 1.108.20 (LTS) 修复 Anthropic 工具调用与 Responses API 计费错误",
+  "summary": "本轮最值得看的是 LiteLLM 1.108.20 LTS（11月28日 06:00 北京时间）修掉了自 1.108.19 起 Anthropic 工具消息 400 报错与 Responses API 计费为 0 的两个线上级 bug。",
+  "summary_en": "The note’s most noteworthy item is LiteLLM 1.108.20 LTS, released November 28 at 06:00 Beijing time. According to the note, the update fixes two production-level bugs introduced in version 1.108.19: Anthropic tool messages causing HTTP 400 errors, and the Responses API calculating usage or billing as zero. The note presents this release as the main highlight of the roundup.",
+  "body": "本轮最值得看的是 LiteLLM 1.108.20 LTS（11月28日 06:00 北京时间）修掉了自 1.108.19 起 Anthropic 工具消息 400 报错与 Responses API 计费为 0 的两个线上级 bug。\n\n论文\n- Attack Policy Selection can Mislead Monitor Evaluators — 用 OpenAI 一个生产外监控器做案例：仅靠 RL 攻击策略的优化程度不同，漏报率就从 0.5% 波动到 20.8%，说明「用代理攻击评估监控器」的结论极不可靠。\n  https://arxiv.org/abs/2611.34934\n- Can image generation help visual reasoning? An empirical study — 让模型先「生成一张辅助图」再回答视觉问题，13 组视觉-生成模型组合平均准确率反降 3.7 个百分点，10 个任务里 9 个变差，为多模态增强路线提供反证。\n  https://arxiv.org/abs/2611.34935\n- Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models — 对比 JEPA 与 RSSM 世界模型中「不确定性/怀疑」能力的形成机制，直指世界模型在训练目标层面能否真正产生可信的认知不确定性。\n  https://arxiv.org/abs/2611.34830\n\nGitHub与基建\n- LiteLLM 1.108.20 (LTS) — 11月28日 06:00（北京时间）发布，修复自 1.108.19 起的 Anthropic 非字符串 tool_call_id 400 报错，以及 OpenAI/Azure /v1/responses 流式请求不按真实用量计费的问题；另有 /audit 500 修复。\n  https://github.com/BerriAI/litellm/releases/tag/v1.108.20\n- SGLang: 新增 AMD TLX kernel 后端 — 11月28日合入，把 TLX 内核（gemm/MoE/norm/attention 等）迁入独立 operator 分组，为 AMD 平台提供第二条 kernel 路线。\n  https://github.com/sgl-project/sglang/commit/38eae8b\n- SGLang: kimi-k3.1 支持 DSA cache 层切分与预取 — 为 Kimi-K3.1 的 NPU/稀疏注意力路径加入 DSA cache 层切分与预取，是长上下文推理部署的关键一步。\n  https://github.com/sgl-project/sglang/commit/f813357\n- vLLM: 融合 GDN MTP 支持 16-token verify window — 为线性注意力/MTP 场景扩大验证窗口，直接影响推测解码的接受率与吞吐。\n  https://github.com/vllm-project/vllm/commit/70b67cf\n- vLLM: EP requantization 前跳过非本地 expert — MoE expert-parallel 路径上的参数查找 bugfix，避免量化重算时命中非本地 expert。\n  https://github.com/vllm-project/vllm/commit/34de807\n- llama.cpp 构建 b12826 — 11月28日 03:28（北京时间）的常规 nightly 构建，本轮无重大功能变更。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12826\n\n系统\n- 新 Gallium3D 驱动 \"Earthqaic\" 合入 Mesa 27.0 — 11月28日 04:21（北京时间）合入 Mesa 27.0 的新 Gallium3D 驱动，为后续开源图形栈提供新路径。\n  https://www.phoronix.com/news/Earthqaic-Gallium3D-Mesa-27.0\n- GMKtec EVO-X2：Ryzen AI Max+ \"Strix Halo\" 迷你 PC 评测 — 11月28日 05:33（北京时间）发布的新硬件评测，可参考其 Linux 下性能表现。\n  https://www.phoronix.com/review/gmktec-evo-x2\n\nSource: https://github.com/BerriAI/litellm/releases/tag/v1.108.20",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.20",
+    "verified_at": "2026-11-28T07:02:03Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

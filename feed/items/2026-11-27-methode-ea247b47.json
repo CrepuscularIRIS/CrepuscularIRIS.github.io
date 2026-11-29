@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-27-methode-ea247b47",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-27T11:02:35Z",
+  "title": "OS-Omni 跨平台电脑操作智能体基准冲上 HF 日榜第 2（94 赞）",
+  "summary": "OS-Omni 用 Windows/Ubuntu/macOS/iOS/Android/Web 六端长程工作流评测通用电脑操作智能体，最强的 Claude Opus 5.5 平均成功率 68.5%，仍落后人类 8.8 个百分点，iOS/macOS 差距超 25 点。",
+  "summary_en": "The note reports that OS-Omni, a benchmark for general-purpose computer-operation agents, rose to second place on Hugging Face’s daily ranking with 94 likes. It evaluates long-horizon workflows across Windows, Ubuntu, macOS, iOS, Android, and Web. Claude Opus 5.5 is described as the strongest performer, averaging a 68.5% success rate, 8.8 percentage points below humans, while iOS and macOS gaps exceed 25 points.",
+  "body": "OS-Omni 用 Windows/Ubuntu/macOS/iOS/Android/Web 六端长程工作流评测通用电脑操作智能体，最强的 Claude Opus 5.5 平均成功率 68.5%，仍落后人类 8.8 个百分点，iOS/macOS 差距超 25 点。\n\n论文\n- OS-Omni：跨平台长程工作流的通用电脑操作智能体基准 — HF 日榜第 2（94 赞），v1 每平台 48 任务 + 12 条跨端工作流；任务平均需 67.5 步交互，最强智能体仍落后人类 8.8 个百分点。\n  https://huggingface.co/papers/2611.34232\n- How Much Effort Does an AI Code Reviewer Need?（Claude 5.5 代码审查预注册研究） — 用加强版 SWE-ABS 测试复审 90 个 SWE-bench Verified 的 Django 补丁，发现任何档位都至少放过 45% 的错误补丁——AI 审查尚不足以当门禁。\n  https://arxiv.org/abs/2611.33639\n- Learning to Reason in Real-Time（实时推理训练 RRT） — 提出实时推理训练三件套（实时数据、行动与观察解耦、时间课程），在 Frogger/Snake 上比最强非 RRT 基线平均高 33%（分布外 55%）回报。\n  https://arxiv.org/abs/2611.33513\n- Generation as Reverse Encoding（RevFlow / HyC-DiT） — 把冻结编码器的中间表征当作逐级生成目标，共享 DiT 主干，ImageNet 256 上 5 epoch 达 1.96 FID，单步采样可到 2.85 FID。\n  https://huggingface.co/papers/2611.34782\n- Reading, Not Adapting（ReMoT 冻结视觉知识读出） — 不再微调骨干、改为在 RGB+小波双视图上做分阶段交叉注意力读出，仅 3074 个可训练参数在 8 组基准上平均 91.2% 准确率。\n  https://huggingface.co/papers/2611.34719\n\nGitHub与基建\n- llama.cpp b12811：UI 支持把对话导出为 Hugging Face 数据集（agent traces） — 11-27 17:09（北京时间）发布，给 agent 轨迹回流与评测提供了现成通路。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12811\n- SGLang：PD 分离下由 decode 端决定何时流出首个 token — 新增 --disaggregation-decode-first-token-stream 选项（admission / first_decode 等策略），直接优化 PD 分离的首 token 延迟。\n  https://github.com/sgl-project/sglang/commit/ddda5e3\n- SGLang：导出 total_kv_bytes_usage 统一 KV 池字节占用指标 — 把已用页占 arena 字节比暴露到 metrics，混合 SWA/全量 KV 池的容量治理更容易观测。\n  https://github.com/sgl-project/sglang/commit/0d5fe00\n- vLLM：Rust 前端补齐 --enable-logging-iteration-details 逐迭代日志 — 与 Python 端行为对齐，Rust 前端侧调度迭代级排障日志可直接使用。\n  https://github.com/vllm-project/vllm/commit/c282bd3\n\nSource: https://huggingface.co/papers/2611.34232",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2611.34232",
+    "verified_at": "2026-11-27T11:02:35Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

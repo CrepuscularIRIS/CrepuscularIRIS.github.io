@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-17-methode-79bf469a",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-17T02:59:46Z",
+  "title": "SGLang 为昇腾 NPU 的 DSA 解码上下文并行接上 FP8 KV",
+  "summary": "SGLang 与 vLLM 在 11 月 17 日（今日）同时把 FP8 KV cache 推向新硬件路径：前者为昇腾 NPU 的 DSA 解码上下文并行启用 FP8 KV，后者为 Muse Spark 专用解码实现 FP8 KV cache 内核。",
+  "summary_en": "SGLang and vLLM both advanced FP8 KV cache support to new hardware paths on November 17, described as “today.” SGLang enabled FP8 KV for DSA decoding context parallelism on Ascend NPUs, while vLLM introduced an FP8 KV cache kernel for Muse Spark–specific decoding. The note presents these developments together but provides no benchmark results, implementation details, or uncertainty qualifiers.",
+  "body": "SGLang 与 vLLM 在 11 月 17 日（今日）同时把 FP8 KV cache 推向新硬件路径：前者为昇腾 NPU 的 DSA 解码上下文并行启用 FP8 KV，后者为 Muse Spark 专用解码实现 FP8 KV cache 内核。\n\nGitHub与基建\n- SGLang: 昇腾 NPU 的 DSA 解码上下文并行支持 FP8 KV — 11月17日提交：Ascend 后端接入 kv_quant_sparse_flash_attention，要求 A5 packed KV pool，是国产 NPU 上跑长上下文解码的关键一步。\n  https://github.com/sgl-project/sglang/commit/9e14a21\n- SGLang: DSV4 与 ascend_ops MoE 的可中断 prefill graph — 新增 breakable prefill graph 与空闲 DP rank eager 执行路径（+1304 行），让 NPU 侧 MoE prefill 可被打断重调度。\n  https://github.com/sgl-project/sglang/commit/2a71304\n- vLLM: Muse Spark 专用解码的 FP8 KV cache — 为 SM100 系设备新增 FP8 KV 的专用解码注意力内核与 249 行单测，量化缓存需与 BF16 内核逐位一致。\n  https://github.com/vllm-project/vllm/commit/3ea7fcd\n- vLLM: Kimi-K3.1-Pro 新增 B300 AgentX 分离式部署 preset — 新增 295 行 recipe，与 InferenceX#5068 对齐，是 Kimi-K3.1-Pro 在 B300 上预填充/解码分离部署的现成配置。\n  https://github.com/vllm-project/vllm/commit/f3f0a01\n- LiteLLM: 修复 MCP 服务器自有 Authorization key 被 JWT signer 覆盖 — 修复开启 MCP JWT signer 后上游返回 401 的问题（对应 issue #47988），并兼容 SigV4 与 oauth2 委托鉴权两种形态。\n  https://github.com/BerriAI/litellm/commit/43fc7d5\n- LiteLLM: harness 新增类型化 agent 评测 — 新增 agent_eval / EvalScorecard / CheckResult 等类型与检查器（+1743 行），把 agent 评测纳入网关自身的 harness。\n  https://github.com/BerriAI/litellm/commit/b46fc82\n\n论文\n- LeBet：用可解释规则学习实现可靠的智能体干预 — 把「何时该中止/升级一次长程 agent 运行」变成有统计保证的学习问题（OR-of-AND 规则 + 固定下注统计量），SWE-bench Lite 上省下 34.46% token。\n  https://arxiv.org/abs/2611.17662\n- IBMARL：模仿学习引导的多智能体强化学习 — 让单人示范即可训练协作多智能体策略（轮流行为克隆 + 门控模仿惩罚），在四个基准上比示范快 2.6–4.2 倍收敛，甚至超过示范者本身。\n  https://arxiv.org/abs/2611.18543\n- MoE 路由器做集成有用吗？ — 首次对 router 集成做性能–多样性分解：路由集成只带来温和收益，且被额外路由器的训练开销抵消，结论对 MoE 架构设计有参考价值。\n  https://arxiv.org/abs/2611.17472\n- TradeGauntlet：自主交易智能体的合规控制评测 — 给交易类 agent 加上合规护栏评测集，可用于检验金融场景下的策略约束是否真的被遵守。\n  https://arxiv.org/abs/2611.18493\n\n系统\n- AMD ROCm HRX 的 Loom 0.2 扩大 C++ 支持并改进目标匹配 — 11月17日 09:37（北京时间）更新，AMD GPU 软件栈在 C++ 侧支持与目标调优上的进展。\n  https://www.phoronix.com/news/HRX-Loom-0.2\n\nSource: https://github.com/sgl-project/sglang/commit/9e14a21",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/sgl-project/sglang/commit/9e14a21",
+    "verified_at": "2026-11-17T02:59:46Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

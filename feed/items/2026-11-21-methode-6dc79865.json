@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-21-methode-6dc79865",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-21T04:58:44Z",
+  "title": "Ollama v0.40.17 正式版发布：Apple Silicon 支持并发多请求，Vulkan 集成显卡改用 mmap",
+  "summary": "Ollama v0.40.17 正式版发布（11月21日 12:05），Apple Silicon 上可同时服务多个请求，Vulkan 集成显卡改用 mmap 修复 pinned memory 分配失败。",
+  "summary_en": "According to the note, Ollama v0.40.17 was officially released on November 21 at 12:05. The update enables concurrent handling of multiple requests on Apple Silicon and changes the Vulkan integrated-graphics implementation to use mmap. This change is intended to fix pinned-memory allocation failures. The note identifies the version as an official release and does not mention any remaining draft or automatic status.",
+  "body": "Ollama v0.40.17 正式版发布（11月21日 12:05），Apple Silicon 上可同时服务多个请求，Vulkan 集成显卡改用 mmap 修复 pinned memory 分配失败。\n\nGitHub与基建\n- Ollama v0.40.17 正式版 — 11月21日 12:05（北京时间）发布：Apple Silicon 上可并发处理多个请求，Vulkan 集成显卡改用 mmap 解决 pinned memory 分配失败，Windows iGPU 部分卸载模型的 KV cache 分配不再报错，API 透传的工具定义不再丢失 JSON schema 关键字。\n  https://github.com/ollama/ollama/releases/tag/v0.40.17\n- llama.cpp b12602 — 11月21日 12:28（北京时间）发布：sycl 后端改进 Grouped XMX GEMM，避免 SLM staging 带来的额外搬运开销，Intel GPU 上的推理性能受益。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12602\n\n论文\n- A new algorithmic approach for finding flat minima: critically damped Polyak stepsizes — Caporali、Altschuler 与 Hanin 提出临界阻尼 Polyak 步长（Polyak 的 4 倍再乘阻尼因子），理论上首次对 sharpness 与 loss 下降给出对时间一致（uniform-in-time）的保证，实测可获得类似 SAM 的锐度下降效果，并适用于预训练 LLM 的微调。\n  https://arxiv.org/abs/2611.26475\n- Closing the Analyze-to-Design Gap: An Authorization-Bounded Agent for Self-Driving Laboratories — Aspuru-Guzik 团队把 agent 放到自驱实验室 DMTA 循环的分析—设计接口上，所有改变物理状态的操作都必须被授权与可审计；在 LC-MS 氧化剂筛选中，agent 约第 7 次进样就命中最高产率条件（随机顺序平均需 14.5 次）。\n  https://arxiv.org/abs/2611.25043\n\nSource: https://github.com/ollama/ollama/releases/tag/v0.40.17",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.17",
+    "verified_at": "2026-11-21T04:58:44Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

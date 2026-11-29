@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-22-methode-e43b2879",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-22T06:57:44Z",
+  "title": "LiteLLM 落地 GPT-Live over WebRTC：实时语音走 sideband 计费与鉴权",
+  "summary": "本时段最值得看的是 LiteLLM 把 GPT-Live 实时会话接到 WebRTC 上，并用 sideband 做代理侧计费与模型级鉴权（11月22日 14:49 CST）。",
+  "summary_en": "The note highlights LiteLLM’s integration of GPT-Live real-time sessions with WebRTC, using sideband channels for proxy-side billing and model-level authentication. It records the timestamp as November 22 at 14:49 CST and frames this as the most notable item of the period, without providing further implementation details or confirming broader readiness.",
+  "body": "本时段最值得看的是 LiteLLM 把 GPT-Live 实时会话接到 WebRTC 上，并用 sideband 做代理侧计费与模型级鉴权（11月22日 14:49 CST）。\n\nGitHub与基建\n- LiteLLM: 用 WebRTC 提供 GPT-Live 实时接口（11月22日 14:49 CST） — 实时语音不再只走 WebSocket：新增 WebRTC 侧带（sideband）附加机制，由代理侧计费、会话绑定到签发 client secret 的部署，并在创建 provider 会话前完成模型级鉴权与 guardrail 检查。\n  https://github.com/BerriAI/litellm/commit/ab51f3fe40bd5cd36f9cc5c76b31abd7dddbcce0\n- llama.cpp b12628 发布（11月22日 14:53 CST） — 本次构建主要合入 Vulkan 后端在 SCALE 场景下对非连续 src 的支持，改善 Vulkan 路径下量化算子的数据布局兼容性。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12628\n- LiteLLM 控制台虚拟密钥页重做（11月22日 14:02 CST） — 密钥详情页改用设计系统的卡片式概览（余额、生命周期、速率限制、权限、guardrails、日志），并修正了小于 1 美分预算显示为 $0.00 的舍入问题。\n  https://github.com/BerriAI/litellm/commit/48ebe308bcca39ccdd45fb37488a60ba668106c9\n- vLLM: KV Offload 修复——请求超出 CPU 层容量时保留可容纳的分块（11月22日 14:20 CST） — 分块存储逻辑此前会丢弃超出 CPU 层的部分，改动后只存下能放得下的分块，属于 KV 分层卸载正确性的关键修补。\n  https://github.com/vllm-project/vllm/commit/e72fc9ae50c221180c4b8f4a94c5009714a4b199\n- vLLM: 自研 HF 处理器接受 torch.Tensor 视频输入（11月22日 13:34 CST） — InternVL、Nano-Nemotron-VL、Ovis2.5 等多模态处理器此前只收 numpy 数组，现在可直接接受 torch 张量视频。\n  https://github.com/vllm-project/vllm/commit/647a76866b4559a74e27d1c6b55fbffe85c07ce4\n- vLLM: 多模态支持 NumPy 图像与 PIL 帧视频（11月22日 13:21 CST） — 与上一条同属多模态输入兼容性修复，减少调用方在送入 vLLM 前的额外预处理。\n  https://github.com/vllm-project/vllm/commit/cb85c4e9efc27be9644bb90d8eed5fb521a77f44\n- SGLang: 修复 glm5_next 在分散式 MoE all-to-all 下收集 DFlash 辅助 hidden state（11月22日 12:59 CST） — 此前按 DeepEP/Ascend/Mooncake 等后端硬编码判断是否启用 A2A MoE，改为按 DP rank 是否分散输入判断，修复部分后端下辅助状态收集错误。\n  https://github.com/sgl-project/sglang/commit/448764da636a8500015f461afbb91e3d2d23c94f\n\nSource: https://github.com/BerriAI/litellm/commit/ab51f3fe40bd5cd36f9cc5c76b31abd7dddbcce0",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/BerriAI/litellm/commit/ab51f3fe40bd5cd36f9cc5c76b31abd7dddbcce0",
+    "verified_at": "2026-11-22T06:57:44Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

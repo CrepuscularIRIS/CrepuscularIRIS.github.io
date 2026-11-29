@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-16-methode-2eeb15f2",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-16T01:10:55Z",
+  "title": "PixVid 把视频扩散从 latent 空间拉回像素空间，2× 分辨率且每帧 token 数不变",
+  "summary": "今晨最值得看的是 PixVid——把预训练 latent 视频扩散模型改成直接逐帧输出像素，同时 llama.cpp 夜间构建连续补上 jinja 模板与 router 的 MCP 发现细节。",
+  "summary_en": "This morning’s standout project is PixVid, which adapts a pretrained latent video diffusion model to generate pixels directly frame by frame. According to the note, it doubles resolution while keeping the number of tokens per frame unchanged. A nightly llama.cpp build also adds Jinja template support and details for discovering routers through MCP, extending recent updates to the project’s tooling and integration behavior.",
+  "body": "今晨最值得看的是 PixVid——把预训练 latent 视频扩散模型改成直接逐帧输出像素，同时 llama.cpp 夜间构建连续补上 jinja 模板与 router 的 MCP 发现细节。\n\n论文\n- Back to Pixels: Lifting Latent Video Diffusion into Pixel Space (PixVid) — 用卷积头替代 VAE 解码器直接生成每一帧像素：2 倍分辨率、单帧 token 数不变、深度条件编辑在快速运动下仍对齐，并可逐帧响应交互操作。\n  https://arxiv.org/abs/2611.17336\n- DeepStress: Stress-Testing Deep Search Agents — 用动态合成的“可控质量”文档给搜索 Agent 施压：12 个系统在证据明显不可信时仍自信作答，且不少 HotpotQA 题目实际靠参数知识作答。\n  https://arxiv.org/abs/2607.13920\n\nGitHub与基建\n- llama.cpp b12428：jinja 补齐 4 项缺失特性 — 11月16日 08:12（北京时间）发布的夜间构建，主线是 jinja 模板支持补全（#32352），对模板化 agent 场景直接受益。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12428\n- llama.cpp b12427：router 子进程跳过 MCP discovery — 11月16日 07:27（北京时间）；router 子节点不再重复发现 MCP 服务，减少本地多 agent 编排时的启动开销。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12427\n- LangChain 批量发版：xAI 1.4.0 / Mistral 1.2.0 / Groq 1.2.0 / DeepSeek 1.2.0 — 11月16日 05:34–06:38（北京时间）集中更新四家 provider 集成包，属于典型的依赖升级窗口，适合顺手跟进。\n  https://github.com/langchain-ai/langchain/releases/tag/langchain-xai%3D%3D1.4.0\n\n系统\n- Linux 7.4-rc3 发布：“The Usual Noise All Over” — 11月16日 06:55（北京时间）的 rc3 发布说明，内核合并窗口进入常规节奏，可关注 rc4 前的高风险回归。\n  https://www.phoronix.com/news/Linux-7.4-rc3-Released\n- AMD 提交混合 CPU 容量感知调度补丁 — 11月15日 22:20（北京时间）；针对 P/E 核混合架构的调度器改进，直接影响 Llama 类本地推理的核间负载均衡。\n  https://www.phoronix.com/news/AMD-Hybrid-Capacity-Aware-Sched\n- AMD ARG “AMD Root Guest” Linux 补丁预计 2027 年合入 — 11月15日 19:24（北京时间）；把虚拟机安全交给硬件根信任，为未来云端机密计算路线铺路。\n  https://www.phoronix.com/news/AMD-Root-Guest-ARG-Linux\n- IBM 谈在 s390 硬件上运行 ARM64 客户虚拟机的新能力 — 11月15日 19:42（北京时间）；大型机混部异构客户机，对混合架构虚拟化方案有参考价值。\n  https://www.phoronix.com/news/IBM-VMs-ARM64-On-s390\n- ASUS Ascent QN10 迷你主机（Snapdragon X2 Elite）开始获得 Linux 支持 — 11月15日 19:01（北京时间）；新一代骁龙 X 桌面平台的 Linux 适配推进，边缘推理设备侧值得留意。\n  https://www.phoronix.com/news/ASUS-Ascent-QN10-Linux\n\nSource: https://arxiv.org/abs/2611.17336",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.17336",
+    "verified_at": "2026-11-16T01:10:55Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

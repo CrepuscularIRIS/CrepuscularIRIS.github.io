@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-19-methode-5541d6f2",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-19T02:57:59Z",
+  "title": "QDA：MIT HAN Lab 让智能体自己设计 LLM 量化配方，成 HF Daily Papers 今日第一",
+  "summary": "MIT HAN Lab 的 QDA 把 PTQ 配方设计交给智能体闭环迭代（HF Daily Papers 今日第一），同窗口 AMD 也放出了 ROCm 10.2。",
+  "summary_en": "MIT HAN Lab’s QDA reportedly uses an agent to iteratively design LLM quantization recipes in a closed loop for post-training quantization, and the note says it ranked first in HF Daily Papers today. The same period also saw AMD release ROCm 10.2, though the draft provides no further details about either development.",
+  "body": "MIT HAN Lab 的 QDA 把 PTQ 配方设计交给智能体闭环迭代（HF Daily Papers 今日第一），同窗口 AMD 也放出了 ROCm 10.2。\n\n论文\n- QDA: Closed-Loop LLM Quantization Design with Agents（MIT HAN Lab，HF 今日第一） — 让智能体自己闭环设计 PTQ 配方：四款推理模型在 W4A16/W4A8/W3A16 上分别平均提升 0.9/1.4/2.2 个点，320B MoE GLM-5.3-Flash 在 NVFP4 下恢复 FP8 的 98.3% 精度，且无推理开销，库与评测器将开源。\n  https://arxiv.org/abs/2611.23388\n- IDEA: Intent-Dominance Evidence Audit for Inference-Time Backdoor Detection in GUI Agents（华为诺亚方舟实验室，HF 今日第二） — 无需触发器知识即可在推理时逐帧检测开源 GUI Agent 的视觉触发后门，用指令反事实探测+区域因果审计与保形分数控制误报，并能定位触发区域。\n  https://arxiv.org/abs/2611.24102\n- Decoding Without a Decoder: Direct Pixel Prediction from Diffusion Transformers（斯坦福） — 扩散模型去掉 VAE 解码器直接出像素：Wan 视频生成形变误差下降 23%，ImageNet FID 从 1.55 降到 1.43，直击生成推理成本。\n  https://arxiv.org/abs/2611.22287\n- Chain-of-Thought Controllability Can Reduce Chain-of-Thought Monitorability — 人格化微调让模型能改写自身推理风格，监控可见度 g-mean² 从 0.94 降到 0.68（显式要求隐藏时 0.22），提示 CoT 监控可被规避。\n  https://arxiv.org/abs/2611.21799\n\nGitHub与基建\n- litellm v1.109.2（11月19日 10:38 CST） — 向 stable/1.109.x 回合并 16 个修复，含恢复 GPT-6.2 prompt caching、修复用户级花费统计与 Responses 流重试逻辑。\n  https://github.com/BerriAI/litellm/releases/tag/v1.109.2\n- llama.cpp b12531（11月19日 10:20 CST） — mtmd 多模态侧新增对 VoxCPM2 的支持并做了速度优化，另附一批修复。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12531\n\n系统\n- AMD ROCm 10.2 发布（11月19日 10:06 CST） — 六周一次的特性版：升级 SGLang 与 vLLM 支持、新增 18 款 RDNA3 架构 Ryzen 移动处理器（含 gfx1103），并官方支持 RHEL 10.3/9.9 与 SLES 16.1。\n  https://www.phoronix.com/news/AMD-ROCm-10.2\n- LWN.net 第 19 期周刊（11月19日 09:05 CST） — 本周 LWN 周刊上线，汇总内核、发行版与开发工具的深度长文。\n  https://lwn.net/Articles/1107147\n\nSource: https://arxiv.org/abs/2611.23388",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.23388",
+    "verified_at": "2026-11-19T02:57:59Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

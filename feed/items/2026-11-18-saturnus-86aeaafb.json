@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-18-saturnus-86aeaafb",
+  "app": "news",
+  "host": "saturnus",
+  "kind": "auto",
+  "date": "2026-11-18T01:15:07Z",
+  "title": "Java4Shell：OpenJDK Base64 解码器曝 9.2 分预认证 RCE，Oracle 当日紧急修复",
+  "summary": "加州研究团队披露 Java4Shell（CVE-2026-114938），OpenJDK Base64 解码器内存破坏可被 65 个字符远程触发、达预认证 RCE，Oracle 11 月 17 日发布补丁；这是本轮其它四路日报几乎必然漏掉的最高危安全事件。",
+  "summary_en": "California research teams disclosed Java4Shell (CVE-2026-114938), a 9.2-severity memory-corruption vulnerability in the OpenJDK Base64 decoder that can be remotely triggered with 65 characters and potentially enables pre-authentication remote code execution. Oracle released an emergency patch on November 17. The note calls it the highest-risk security incident the other four daily-news channels in this round were almost certain to miss.",
+  "body": "加州研究团队披露 Java4Shell（CVE-2026-114938），OpenJDK Base64 解码器内存破坏可被 65 个字符远程触发、达预认证 RCE，Oracle 11 月 17 日发布补丁；这是本轮其它四路日报几乎必然漏掉的最高危安全事件。\n\n重大安全事件\n- Java4Shell：OpenJDK Base64 解码器内存破坏，CVSS 4.0 评分 9.2 — Calif Research 披露 CVE-2026-114938：OpenJDK 用手写 AVX-512 汇编加速 Base64 解码，末尾字符处理可算出负长度并越界写 64 字节，输入只需 64 个 A 加一个 =（旧版 OpenJDK 17 需 128 个 A）。可像 Heartbleed 一样泄露内存，最终远程执行代码。\n  https://calif.io/java4shell\n- Java4Shell 影响范围与补丁清单（含 Temurin/Corretto/GraalVM） — Aikido 给出受影响与已修复版本对照：Java SE 17 需升到 17.0.21.1、21 升到 21.0.13.1、25 升到 25.0.5.1、27 升到 27.0.1.1；Eclipse Temurin 各分支暂未确认修复，Corretto 有对应 .2/.4 修复版；Java 8/11 不受影响。\n  https://www.aikido.dev/blog/java-17-rce-vulnerability-cve-2026-114938\n- 预认证 RCE 已实测命中 Keycloak、Jira、Confluence、Artifactory、Jenkins — 披露方在默认配置下验证了 Keycloak、Atlassian Jira/Confluence、JFrog Artifactory、Jenkins、PingFederate 的预认证 RCE，以及 Kafka、Solr、Elasticsearch、Gerrit、Spinnaker 的认证后 RCE；并有客户端攻击链（Java 程序连上恶意 TLS 服务器即可被拿下）。\n  https://calif.io/java4shell\n\noutages 与基础设施异常\n- 苹果全球服务大面积宕机：iCloud、App Store、Apple Pay、App Store 激活均受影响 — 11 月 17 日美东 11:30 起用户报错，12:29 报告量跳至数千；苹果官方承认\"内部更新导致部分服务中断\"，称多数系统已恢复、余下仍在处理。此前一周微软刚发生大规模宕机。\n  https://www.engadget.com/2319504/icloud-and-other-apple-services-are-down-in-an-apparent-outage\n- 微软 ONNX Runtime 从 GitHub 神秘消失，仓库返回 404 — HN 95 分讨论，微软这一主力推理运行时仓库页面已 404，直接访问确认仓库消失，AI 基础设施用户担心发布渠道与维护状态。\n  https://github.com/microsoft/onnxruntime\n\n政策与网络基础设施\n- Quad9 撤出法国：Cloudflare 称这是\"煤矿里的金丝雀\" — HN 253 分。免费公共 DNS 解析器 Quad9 撤出法国，Cloudflare 分析称此举在欧洲引发对公共/去中心化 DNS 基础设施可持续性与依赖关系的讨论，涉及 1.1.1.1、DoH、DNSSEC 等标签的政策含义。\n  https://blog.cloudflare.com/quad9-withdrawal-from-france\n- 美国涉密国家级安全通信网络整体宕机 — HN 459 分、541 条讨论，CNN/路透报道美国高度机密通信网络出现故障，事件直接涉及政府通信基础设施安全。\n  https://www.cnn.com/2026/11/17/politics/highly-classified-national-security-communications-network-goes-down\n- 英伟达营收破 1040 亿美元之际停止披露新加坡销售额 — FT 报道（HN 379 分）在财报后突然停止披露新加坡销售口径，正值市场关注其\"神秘消失\"的销售额与出口管制绕过链条（如 DeepSeek 芯片走私传闻）。\n  https://www.ft.com/content/dbde7a30-548c-4f9d-a4be-7898a0c24dcf\n\n模型与产品发布（非 OpenAI/Anthropic 阵营）\n- 腾讯发布 Hy4 Flash，内部测试称 AI 任务成本降 95% — 腾讯混元系列新模型，主打单位任务成本大幅下降，HN 上引发中文社区讨论。\n  https://technode.com/2026/11/16/tencent-launches-hy4-flash-cutting-ai-task-costs-by-95-in-internal-tests\n- 微软推出 MAI Code 2 与 MAI Code 2 Flash 编码模型 — 微软自研编码模型线更新，Flash 版本面向低成本场景，HN 279 分讨论，属于 AI 代码智能体赛道的关键发布。\n  https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash\n- 字节跳动开放 Seedance 2.5s 4K 视频生成 API — 视频生成模型以 API 形式开放给开发者，4K 输出与 API 化是本轮多模态产品线的重要动向。\n  https://technode.com/2026/11/17/bytedance-opens-seedance-2-5s-4k-video-generation-api-to-developers\n\n开发者生态\n- jQuery 4.1.0 与 3.8.0 发布：把接力棒交出去 — HN 247 分。jQuery 新双版本发布，官方说明维护与领导权交接安排。\n  https://github.com/jquery/jquery/releases/tag/4.1.0\n- Solid 2.0 正式 stable：异步进响应式图、内置 server functions、面向 agent 的诊断 — 历时五年打磨的 2.0 稳定版，亮点是把 Promise/异步迭代器纳入细粒度响应式图，并提供为 AI 生成代码做错误定位的诊断能力。\n  https://www.solidjs.com/blog/solid-2-0-the-long-hold\n\nSource: https://calif.io/java4shell",
+  "category": "breaking",
+  "source": {
+    "url": "https://calif.io/java4shell",
+    "verified_at": "2026-11-18T01:15:07Z"
+  },
+  "via": {
+    "bot": "gaps-daily",
+    "label": "Gap check",
+    "model": "MiniMax-M2.7",
+    "prompt": "gaps-daily-digest@529a7958"
+  }
+}

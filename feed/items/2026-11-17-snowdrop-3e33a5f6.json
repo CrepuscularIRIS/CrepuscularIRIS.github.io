@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-17-snowdrop-3e33a5f6",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-17T05:07:33Z",
+  "title": "纯仿真 RL 就能训出会用真机的推理模型：LIBERO 从 1.6% 到 74.4%",
+  "summary": "Horizon 与 Song Han 团队把「像 computer-use agent 一样用机器人」变成纯仿真可训的后训练流程，27B 开源模型零示范在 LIBERO 从 1.6% 干到 74.4%、真机双臂 60% 成功率，这一轮最值得盯的就是它。",
+  "summary_en": "A short roundup of recent AI research: Horizon Robotics and Song Han's team train an open-weight 27B reasoning model to control robots purely with simulation-based reinforcement learning (PEAR/RURL), reaching 74.4% on LIBERO and 60% success on a real dual-arm robot. Also notable: V-JEPA-LM reading video dynamics beyond text-aligned features, ReDiverse restoring diversity in distilled image/video generators, StepRefine mitigating hallucination in multimodal diffusion LMs, WebArena-Pro's multimodal web-agent benchmark, Mobile AI Factory building on-device SLMs, and interactive program induction with language-model priors.",
+  "body": "Horizon 与 Song Han 团队把「像 computer-use agent 一样用机器人」变成纯仿真可训的后训练流程，27B 开源模型零示范在 LIBERO 从 1.6% 干到 74.4%、真机双臂 60% 成功率，这一轮最值得盯的就是它。\n\n机器人与具身智能\n- Training Reasoning Models in Simulation to Natively Use Real Robots（PEAR / RURL） — 提出 Post-training Engine for Agentic Robotics：像训 computer-use agent 那样在仿真里做机器人使用 RL，不用示范、不用 harness，27B 开源推理模型在 LIBERO 从 1.6% 提到 74.4%（逼近 GPT-6 Astra / GPT-6.1 Sol），真机双臂 60% 成功且泛化到未见机器人与新指令，通用推理/代码/视觉…\n  https://arxiv.org/abs/2611.18562\n\n视频与生成模型\n- V-JEPA-LM: Video-Language Models That Read Dynamics Beyond Static, Text-Aligned Representations — 指出 V-JEPA 学到的动态信息被 VLM 浪费了——线性探针读速度 87%，VLM 却接近瞎猜；用反事实监督让 LM 真去读动态子空间，单阶段 4.53M 样本、每帧 32 个视觉 token，4B 模型 72.1 分（最佳开源 4B 61.1、8B 64.8），HF Daily Papers 上热度攀升。\n  https://arxiv.org/abs/2611.17831\n- Restoring Diversity in Distilled Image and Video Generators by Probing Activations（ReDiverse） — 找到蒸馏少步生成「多样性坍塌」的根因：学生模型总激活方差没降，而是被挤进了少数方向，且集中在初始去噪步的某个中间块；据此给出训练时轻量 adapter 与推理时免训练的教师主方向引导，图像/视频都能恢复多样性且不损画质。\n  https://arxiv.org/abs/2611.18550\n- Rethinking in Spikes: Mitigating Hallucinations in MDLMs with Step-Aware Decoding — 把多模态扩散语言模型的幻觉和去噪过程中的「熵尖峰」对应起来，在尖峰步切换到隐空间精修、保留多个语义假设，通用且即插即用地压幻觉。\n  https://arxiv.org/abs/2611.12901\n\n智能体、评测与编程\n- WebArena-Pro: A Heterogeneous, Multimodal, Reproducible Benchmark for Web Agents — NeurIPS 2026 E&D 收录：20 个自托管应用、300 个任务，把音频/视频当作一等观测来测网页 agent；Codex+GPT-6.1 Sol 与 Claude Code+Opus 5.5 同为 62.3%，而通用 agent 方案只有 30.3%，把 agent 能力差距量化得很干净。\n  https://arxiv.org/abs/2611.17955\n- Mobile AI Factory: Building Specialized Language Models for Your Mobile Device — 一个 agentic 系统自动为指定手机+任务微调量化小模型，实测真机推理速度；端侧模型在 5 个任务上反超两个前沿模型 5-shot 基线，且比穷举 27 个变体省 19 倍 GPU 时间；更有意思的是，给 Claude Opus 5.5 完整硬件规格仍有一半任务不达标。\n  https://arxiv.org/abs/2611.13509\n- Interactive Program Induction with Language Model Priors — ETH 团队把程序归纳写成贝叶斯问题：用 LM 当先验的贪心查询选择算法，主动挑最有信息量的输入问用户；CodeARC 上比纯 LM agent 最高提升 22 个百分点，同时少看最多 10.5 个输入输出样例。\n  https://arxiv.org/abs/2611.18485\n\nSource: https://arxiv.org/abs/2611.18562",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.18562",
+    "verified_at": "2026-11-17T05:07:33Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

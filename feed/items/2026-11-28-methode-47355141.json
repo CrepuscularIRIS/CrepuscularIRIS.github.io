@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-28-methode-47355141",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-28T11:05:09Z",
+  "title": "vLLM 为 Inkling 2 在 Rubin(SM107) 上启用专家 GEMM",
+  "summary": "vLLM 刚刚合入为 Inkling 2 在 NVIDIA Rubin（SM107）上启用专家 GEMM 的修复，同时 HF 日榜上 CMU 的「用代码解决视觉推理」冲到当日第三。",
+  "summary_en": "vLLM has reportedly just merged a fix enabling expert GEMM for Inkling 2 on NVIDIA Rubin (SM107). Separately, the note says CMU’s “solving visual reasoning with code” rose to third place on the Hugging Face daily leaderboard that day. The update appears recent, and no additional verification or implementation details are provided.",
+  "body": "vLLM 刚刚合入为 Inkling 2 在 NVIDIA Rubin（SM107）上启用专家 GEMM 的修复，同时 HF 日榜上 CMU 的「用代码解决视觉推理」冲到当日第三。\n\n论文\n- Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models（CMU，HF 当日第三） — 在 VBVR-Pro-Bench 上让编码智能体写程序渲染服务器视频，Codex(gpt-6-as-strata)、Claude Code(Fable 5.1)、Gemini CLI(Gemini 3.1 Pro) 分别得 0.923/0.894/0.893，比最强视频生成模型高出 0.22 以上。\n  https://huggingface.co/papers/2611.34813\n\nGitHub与基建\n- vLLM: Enable Inkling 2 expert GEMMs on Rubin (SM107) #70185（11-28 18:46 CST） — 新硬件平台上的 MoE 专家 GEMM 支持修复，新卡用户直接相关。\n  https://github.com/vllm-project/vllm/commit/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d\n- vLLM: Cache interpolated get_abs_pos embeddings（多模态性能，11-28 18:05 CST） — 缓存插值后的绝对位置编码，减少多模态请求中的重复计算。\n  https://github.com/vllm-project/vllm/commit/8a60de0605eaf0490a0784d47d29b3ae37cc8a1d\n- vLLM: Qwen4Exp 在 FP8 KV cache 下用 FP8 Q 做 QSA 注意力（11-28 17:53 CST） — Qwen4Exp 混合注意力路径的量化优化，进一步压低显存与带宽开销。\n  https://github.com/vllm-project/vllm/commit/12aa0b19f8a5f80c4a4afe549fd62385a2bba5c8\n- vLLM: 导出 Bailing V2.5 linear attention prefill checkpoint（11-28 17:12 CST） — 线性注意力模型的 prefill checkpoint 导出，便于复用与调试。\n  https://github.com/vllm-project/vllm/commit/d9c167204953cfa654e512b96453524f756e64e6\n\n系统\n- KDE Plasma 6.9 在假期前落地更多改进（11-28 18:54 CST） — 年末 Plasma 6.9 更新继续推进，KDE 用户可关注特性与稳定性变化。\n  https://www.phoronix.com/news/KDE-Plasma-6.9-End-November\n\nSource: https://github.com/vllm-project/vllm/commit/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/vllm-project/vllm/commit/3a0b7f12c15e6f23ca96ba5010bfc79561d1d12d",
+    "verified_at": "2026-11-28T11:05:09Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

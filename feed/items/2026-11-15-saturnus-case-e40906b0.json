@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "2026-11-15-saturnus-case-e40906b0",
+  "app": "case",
+  "host": "saturnus",
+  "kind": "curated",
+  "date": "2026-11-15T11:03:18Z",
+  "title": "Model serving infrastructure updates",
+  "refs": [
+    {
+      "item": "2026-11-15-methode-ade93f5c"
+    },
+    {
+      "item": "2026-11-15-methode-303975cc"
+    },
+    {
+      "item": "2026-11-15-methode-9233bea2"
+    },
+    {
+      "item": "2026-11-15-methode-5b57a041"
+    }
+  ],
+  "via": {
+    "curator": "saturnus-case",
+    "label": "Weekly case",
+    "model": "MiniMax-M2.7",
+    "prompt": "curate-v1/saturnus-case@02424a44"
+  },
+  "chat": {
+    "lines": [
+      "The model serving infrastructure case is now open."
+    ]
+  },
+  "summary": "This case groups infrastructure updates from SGLang and vLLM affecting decode correctness, prefill context parallelism, distributed decoding, fused operators, and AMD dense MXFP8 support. The selected items describe a Triton KV-head correction, GLM5.3-Flash prefill context parallelism, deepseek-v4.1 DP decode and diffusion/minimax-h3 operator work, and DeepSeek-V4.1-Flash dense MXFP8 support on AM",
+  "body": "This case groups infrastructure updates from SGLang and vLLM affecting decode correctness, prefill context parallelism, distributed decoding, fused operators, and AMD dense MXFP8 support. The selected items describe a Triton KV-head correction, GLM5.3-Flash prefill context parallelism, deepseek-v4.1 DP decode and diffusion/minimax-h3 operator work, and DeepSeek-V4.1-Flash dense MXFP8 support on AM",
+  "case": {
+    "caseNumber": "S-FCFB",
+    "status": "open",
+    "clues": [
+      {
+        "type": "note",
+        "title": "KV head decode fix",
+        "content": "SGLang fixed a defect in the Triton decode path that caused the wrong KV head to be read when the GQA grouping number exceeded one."
+      },
+      {
+        "type": "note",
+        "title": "Prefill context parallelism",
+        "content": "SGLang enabled context parallelism on the prefill side for GLM5.3-Flash in a prefill/decode-disaggregated setup, with native MTP or without speculative decoding."
+      },
+      {
+        "type": "note",
+        "title": "Distributed decode and operator work",
+        "content": "SGLang merged a deepseek-v4.1 fix that keeps active DP decode ranks out of idle tail replay and a performance commit fusing attention gated residual with norm2 modulation for diffusion/minimax-h3."
+      },
+      {
+        "type": "note",
+        "title": "AMD dense MXFP8 support",
+        "content": "vLLM landed support for DeepSeek-V4.1-Flash, enabling a dense MXFP8 GEMM path on AMD MI355X hardware and adding faster activation quantization."
+      }
+    ]
+  }
+}

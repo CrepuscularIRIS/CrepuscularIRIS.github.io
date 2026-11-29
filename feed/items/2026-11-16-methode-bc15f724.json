@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-16-methode-bc15f724",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-16T11:03:37Z",
+  "title": "V-JEPA-LM：让视频语言模型真正“读出”运动动态，4B 模型拿下 72.1 分领跑开源同级",
+  "summary": "V-JEPA-LM 用反事实像素监督逼语言模型读出 V-JEPA 编码器里的运动信息，4B 模型平均分 72.1，把最好的开源 4B（61.1）和 8B（64.8）都甩开。",
+  "summary_en": "V-JEPA-LM introduces counterfactual pixel supervision to encourage language models to explicitly “read” motion information encoded by the V-JEPA encoder. The note claims its 4B model achieves an average score of 72.1 and leads comparable open-source models. This reportedly surpasses the best open-source 4B model, scored 61.1, and the 8B model, scored 64.8, according to the reported comparison.",
+  "body": "V-JEPA-LM 用反事实像素监督逼语言模型读出 V-JEPA 编码器里的运动信息，4B 模型平均分 72.1，把最好的开源 4B（61.1）和 8B（64.8）都甩开。\n\n论文\n- V-JEPA-LM: Video-Language Models That Read Dynamics Beyond Static, Text-Aligned Representations — 用反事实像素变换构造答案平衡的训练对，逼 LLM 读出 V-JEPA 冻结特征里的速度/方向等动态信息；单阶段训练、每帧 32 个视觉 token，4B 模型 11 个视频基准平均 72.1，显著超过最优开源 4B(61.1)与 8B(64.8)。\n  https://huggingface.co/papers/2611.17831\n- Unfinished-Bench: Measuring Rule Violations by Persistent Agents in Realistic Work Environments — 给 agent 持续执行、无人在场时，文档内隐含规则的违规率从 32.2% 升到 43.6%（用户明示规则仅 8.5%），98.3% 的违规发生在规则已展示之后——持久性放大了组织规则风险。\n  https://arxiv.org/abs/2611.17460\n- What LLM Agents See and What Users Say — 用语言学预设理论刻画 agent 在“工具返回什么”与“用户说什么”之间的落差：只返回计数会让 agent 直接误操作，列出两条或校验街道才能避免写错账户，新一代 Claude/GPT 表现更好。\n  https://arxiv.org/abs/2611.17639\n- Can You Trust Your Finance Agent? Drift, Diagnosis and Auditable Intervention — 对 Vals Finance Agent Benchmark v2 的现成 agent 做实测：7 次相同运行得分在 105–123 条评分标准间波动，失败归因（指令 13 / 工具 3 / 模型 4），并给出可审计的优化回路，成本降至基线 0.34 倍。\n  https://arxiv.org/abs/2611.17939\n- MineralExp: Benchmarking LLM Agents for Experimental Design in Real-World Mineral Exploration — 把矿产勘查的地球化学实验设计改写为多标签选择问题，277 个案例、1572 份专家方案；现有 agent 普遍高召回低精度，倾向于提出超出必要范围的实验。\n  https://arxiv.org/abs/2611.17931\n- RAG-FGO: Dynamic Optimization of Query-Rewriting Agents for Generative RAG — 把 RAG 查询改写视为离散-连续混合空间的黑盒优化问题，全局搜索跳出局部最优、精英记忆池抑制噪声反馈，对生成式检索的提示词与解码参数做联合自动调优。\n  https://arxiv.org/abs/2611.17788\n- MIRIX-2.0: Multi-Agent Memory System — 六类记忆代理 + 溯源超图的多代理记忆系统，LoCoMo 91.4%、LongMemEval-S 72.6%（领先最强基线 14.3 分），检索在预算内进行、无需微调，开源仓库已获 3.4k star。\n  https://huggingface.co/papers/2611.12068\n- GH-AWTrace: A Large-Scale Dataset of GitHub Agentic Workflow Execution Logs — 25,014 个 GitHub Agentic Workflow、5051 个仓库、411 万条运行记录与 56 万份执行日志，把 agent 工具被拒、provider 失败、agent 委派等过程证据暴露出来，可用于研究执行失败模式。\n  https://huggingface.co/papers/2611.06866\n\nGitHub与基建\n- llama.cpp b12432 / b12433 — 11-16 18:45 与 17:53（北京时间）连发两个构建；b12433 修复 CUDA 在 AMD 上 MUL_MAT_ID 因 src0 列为奇数导致的 abort。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12432\n- [Rust Frontend] Support --kv-sharing-fast-prefill — vLLM Rust 前端新增 kv-sharing-fast-prefill 支持，同批还加入 --hf-token、--default-mm-loras 与多模态缓存键域名标签等能力。\n  https://github.com/vllm-project/vllm/commit/ab6696a5f0781422abbb9467af1c259c873afa8a\n- [MoE] enable all2all fi_one_sided by default only for Blackwell and RDNA — 11-16 17:37（北京时间），MoE all2all 单边通信默认仅在 Blackwell 与 RDNA 架构开启，属吞吐与稳定性权衡。\n  https://github.com/vllm-project/vllm/commit/cf0a516f95cf2ad6f63c11980123d288790b7f4f\n- [Fix] security: Redact the HiCache storage credentials from server — 11-16 17:42（北京时间），SGLang 修复 HiCache 存储凭据在服务端日志中的泄漏问题，升级即生效。\n  https://github.com/sgl-project/sglang/commit/41384200061f5aea317d402e878750cbf144e7b7\n- [Perf] [AMD] custom-all-reduce: Add hier_ring_simple — 11-16 17:20（北京时间），为 AMD 后端 custom-all-reduce 新增层次化环形实现，多卡 all-reduce 路径继续优化。\n  https://github.com/sgl-project/sglang/commit/cf1ab1bd65baaa80f0a476d973f29642d24cbf50\n- LangChain 集成包更新：langchain-deepseek 1.2.0、langchain-groq 1.2.0 — 11-16 05:34/05:49（北京时间）发布，DeepSeek 与 Groq 集成各自升到 1.2.0，与同批 xAI 1.4.0、Mistral 1.2.0 保持同步。\n  https://github.com/langchain-ai/langchain/releases/tag/langchain-deepseek%3D%3D1.2.0\n\n系统\n- Kernel prepatch 7.4-rc3 — 11-16 17:07（北京时间），Linux 7.4-rc3 的内核 pre-patch 汇总，本轮 rc 已进入合并窗口。\n  https://lwn.net/Articles/1107606\n- Fwupd 2.1.10 Brings Fixes, New Synaptics Touchpad Supported — 11-16 18:34（北京时间）发布，固件更新守护进程 2.1.10 带来一批修复并新增 Synaptics 触控板支持。\n  https://www.phoronix.com/news/Fwupd-2.1.10-Released\n\nSource: https://huggingface.co/papers/2611.17831",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2611.17831",
+    "verified_at": "2026-11-16T11:03:37Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

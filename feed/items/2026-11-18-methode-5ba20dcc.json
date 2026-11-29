@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-18-methode-5ba20dcc",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-18T01:09:39Z",
+  "title": "SGLang 发布首个 sgl-router 版本 v0.1.0，路由层开始独立发版",
+  "summary": "SGLang 在 11 月 18 日 08:34（北京时间）打出 sgl-router v0.1.0，这是其路由组件的首个独立发布版，推理路由与核心引擎解耦进入可迭代阶段。",
+  "summary_en": "According to the note, SGLang released sgl-router v0.1.0 at 08:34 Beijing time on November 18. This marks the routing component’s first standalone release and separates inference routing from the core engine, moving that layer into an independently iterative development phase. The note does not provide further technical details, roadmap, or compatibility information.",
+  "body": "SGLang 在 11 月 18 日 08:34（北京时间）打出 sgl-router v0.1.0，这是其路由组件的首个独立发布版，推理路由与核心引擎解耦进入可迭代阶段。\n\n论文\n- ScaleVLA：把视觉-语言-动作模型扩到 5520 亿参数 — 用 DeepSeek-V4.1-Flash 当骨干接可训练动作 DiT，系统对比 2B 到 552B 的 VLA：10 条示范即可超过 2B 模型训 50 条，LIBERO-PRO 成功率 45.1%，充电头插入从 4/10 提升到 9/10，动作块中位延迟 216ms。\n  https://arxiv.org/abs/2611.21607\n- Video-as-Experience：用音视频理解学习计算机操作 — VEX 提出 watch-act-rewatch 范式，直接从教程视频的语音讲解中提取操作指引并回看自身执行过程做自验证，9B 音视觉智能体在 OSWorld 上相对骨干提升 22%，生成的指引还能让 Gemini-3.5-flash 相对提升 10%。\n  https://arxiv.org/abs/2611.18747\n- \"I Am Not a Kiddo!\"：量化大模型的认知幼儿化偏差 — 构造反事实数据集，提出 IBI 与 EARS 两个复合指标，发现用户一旦披露残障身份，模型就自动把形式化解释替换成浅层摘要，物理与数学最严重，提出无障碍应做格式适配而非内容简化。\n  https://arxiv.org/abs/2611.18583\n\nGitHub与基建\n- SGLang 发布 sgl-router v0.1.0（11 月 18 日 08:34） — 路由镜像与 PyPI wheel 首次独立发版，请求路由与核心推理引擎解耦，便于单独演进多集群/多模型流量调度。\n  https://github.com/sgl-project/sglang/releases/tag/router-v0.1.0\n- LiteLLM 1.108.11 (LTS)（11 月 18 日 06:29） — 22 个 PR：修复 azure_ai 上给 DeepSeek V4 Flash/Pro 传 reasoning_effort 报 400、Bedrock guardrail 的 guarded_text 片段被丢弃、Vertex/Gemini 历史中截断 tool call 报 500，以及 LiteLLM 自家 MCP 与 fake_stream 参数泄漏到上游请求体导致 400。\n  https://github.com/BerriAI/litellm/releases/tag/v1.108.11\n- llama.cpp b12489：grammar 与 ignore_eos 同开时的崩溃修复（11 月 18 日 08:49） — 服务端在 grammar 与 ignore_eos 同时开启时会崩溃并返回 400，本版把校验移入 sampler 层并重做相关逻辑。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12489\n- llama.cpp b12487：CUDA few-row MMQ 优化 MUL_MAT_ID（11 月 18 日 08:17） — 为 MUL_MAT_ID 增加少行 MMQ 路径，统一 launcher 并优化配对计数，在 DGX Spark 等设备上从 2 个 token 起即可走 MMQ。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12487\n\n系统\n- OpenJDK 曝远程代码执行漏洞 Java4Shell（11 月 18 日 05:35） — 面向 OpenJDK 的高危漏洞，可导致远程代码执行，Java 服务运维方需尽快核查补丁情况。\n  https://www.phoronix.com/news/Java4Shell-Vulnerability\n\nSource: https://github.com/sgl-project/sglang/releases/tag/router-v0.1.0",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/sgl-project/sglang/releases/tag/router-v0.1.0",
+    "verified_at": "2026-11-18T01:09:39Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

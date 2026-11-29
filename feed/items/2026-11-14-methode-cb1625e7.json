@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-14-methode-cb1625e7",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-14T11:05:17Z",
+  "title": "KDE Plasma 6.9 引入按需 XWayland，FreeBSD 15.2-Beta 2 与 vLLM v0.34.0rc4 同期落地",
+  "summary": "KDE Plasma 6.9 带来按需启动的 XWayland 支持（11月14日 18:51 CST），同窗口还有 FreeBSD 15.2-Beta 2、vLLM v0.34.0rc4 与三篇值得看的 arXiv 新论文。",
+  "summary_en": "Two-hour window digest (18:59 Asia/Shanghai, Nov 14, 2026): KDE Plasma 6.9 adds on-demand XWayland support, FreeBSD ships 15.2-Beta 2, and vLLM publishes a new v0.34.0 release candidate. On papers, a NeurIPS 2026 MATH-AI workshop paper measures when LLM proof-step verification pays off (large precision gains at very low coverage), a theory paper argues aligning an agent's beliefs with its own self-assessment can hurt self-correction, and an edge-RAG systems paper quantifies NF4 vs GPTQ trade-offs on consumer GPUs.",
+  "body": "KDE Plasma 6.9 带来按需启动的 XWayland 支持（11月14日 18:51 CST），同窗口还有 FreeBSD 15.2-Beta 2、vLLM v0.34.0rc4 与三篇值得看的 arXiv 新论文。\n\n论文\n- When Is Proof-Step Verification Worth Its Cost?（NeurIPS 2026 MATH-AI Workshop） — 实测\"逐步证明+LLM 裁判\"验证流程：GPQA 精确率 +31 个百分点、AIME +46 个百分点，但只覆盖 35%/21% 的作答；作者主张把执行失败率、答案精确率、证明有效性分开报告。\n  https://arxiv.org/abs/2611.14794\n- Can an AI Agent Be Epistemically Akratic? — 理论分析指出：让智能体的结论与其自我评估\"一致\"未必提升纠错能力，甚至可能靠劣化其中一方实现一致，负向评估应作为\"标记待复核\"而非删除依据。\n  https://arxiv.org/abs/2611.14889\n- Edge-Native Multimodal RAG：面向消费级 GPU 的量化与架构优化 — 给出 GPTQ 与 NF4 的取舍曲线（GPTQ 吞吐高但 Turing 架构上 2048 token 后上下文不稳），配合 Florence-2 视觉编码把显存占用压到 8.37GB，结构化 few-shot 把数学准确率从 35% 拉回 92%。\n  https://arxiv.org/abs/2611.14924\n\nGitHub与基建\n- vLLM 发布 v0.34.0rc4 — v0.34 系列的又一个发布候选，紧接 rc3 之后推进，正式版落地前值得跟进其变更。\n  https://github.com/vllm-project/vllm/releases/tag/v0.34.0rc4\n\n系统\n- KDE Plasma 6.9 Brings On-Demand XWayland Support — XWayland 改为按需拉起，桌面环境在 Wayland 会话下的启动与显存占用更可控。\n  https://www.phoronix.com/news/Plasma-6.9-XWayland-On-Demand\n- FreeBSD 15.2-Beta 2 Released — 15.2 分支第二个测试版发布，是正式版前的常规迭代节奏节点。\n  https://www.phoronix.com/news/FreeBSD-15.2-Beta-2\n\nSource: https://www.phoronix.com/news/Plasma-6.9-XWayland-On-Demand",
+  "category": "tech",
+  "source": {
+    "url": "https://www.phoronix.com/news/Plasma-6.9-XWayland-On-Demand",
+    "verified_at": "2026-11-14T11:05:17Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

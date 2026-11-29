@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-25-methode-a90a868b",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-25T01:10:43Z",
+  "title": "Motion Mamba 2.0 登顶 HF 日榜：扩散 + Mamba 混合架构让人形机器人长程动作控制提速 6.1 倍",
+  "summary": "Motion Mamba 2.0 以 171 赞登顶 Hugging Face 11 月 24 日日榜，其把 Mamba 递归状态与持久内容记忆结合，在 RTX 4090 上把窗口推理延迟从 1685 ms 压到 276 ms。",
+  "summary_en": "Motion Mamba 2.0 reportedly topped Hugging Face’s November 24 daily ranking with 171 likes. Its hybrid architecture combines Mamba recurrent states with persistent content memory, targeting long-range action control for humanoid robots. According to the note, on an RTX 4090 it reduced windowed inference latency from 1,685 milliseconds to 276 milliseconds, an approximately 6.1-fold improvement.",
+  "body": "Motion Mamba 2.0 以 171 赞登顶 Hugging Face 11 月 24 日日榜，其把 Mamba 递归状态与持久内容记忆结合，在 RTX 4090 上把窗口推理延迟从 1685 ms 压到 276 ms。\n\n论文\n- Motion Mamba 2.0：面向长程人形控制的自回归扩散 Mamba — HF 11-24 日榜第一（171 赞）。Mamba 递归状态 + 持久内容记忆（PCM）解决注意力缓存看不到远期历史的问题；RTX 4090 上窗口中位延迟 1685 ms → 276 ms（6.14× 提速），并在宇树 G1 真机验证。\n  https://huggingface.co/papers/2611.29897\n- Self-WSP：语言模型能通过「权重空间编程」自我改进吗？ — Qwen3.5-0.8B 读取并改写自身权重：GSM8K 11.8%→62.2%、MATH500 7.0%→32.2%，有时只改 16 个参数；但作者也指出增益缺乏可解释性，随机搜索有时表现相当。\n  https://arxiv.org/abs/2611.28833\n- SMB Bench：衡量并训练 LM Agent 处理「延迟后果」的能力 — 90 天批发业务模拟器 + 859 条前沿模型轨迹；16 个前沿模型中仅 3 个跑赢固定采购规则——「诊断出问题」「改行为」「真的赚钱」是三件不同的事。\n  https://arxiv.org/abs/2611.28158\n- cmHC：在 Birkhoff 多面体内几何收缩以平衡超连接残差流混合 — 指出超连接「混合不足/过度」两种退化模式，用几何收缩给出可证明的混合界；昇腾 NPU 融合算子让超连接执行延迟最多降 44.8%，用于超大 MoE 预训练。\n  https://arxiv.org/abs/2611.27193\n- Let the Fixer Decide：用「修复者」似然训练代码定位器（FGL） — 冻结的 fixer 给定位候选打分，再以加权 SFT 训练定位器，不用跑测试也不用 RL；在 Gemma 4 E4B 4B 小 Agent 上以少 27.5% 代码量达到教师级定位效果。\n  https://arxiv.org/abs/2611.12164\n- STEdgeFormer：面向 MCU/NPU 边缘部署的 Transformer 架构 — 用多项式混合层 + 因果记忆块替代自注意力，全 NPU 可跑时端到端延迟 40 ms，而需 CPU 回退的同规模配置为 1450 ms——算子兼容性比参数量更决定实际延迟。\n  https://arxiv.org/abs/2611.28935\n\nGitHub与基建\n- LiteLLM v1.112.0-rc.1：引入 control plane 服务骨架与 RBAC — 新增 control_plane 服务骨架、设置与许可证门禁、JWT 鉴权与 scope RBAC、数据面注册表与凭证策略、全局用量聚合、审计日志等一整套企业管控能力（11-24 22:30 UTC 发布，即 11-25 06:30 北京时间）。\n  https://github.com/BerriAI/litellm/releases/tag/v1.112.0-rc.1\n- LiteLLM v1.110.4：稳定分支安全回补 — 回补「限制终端用户索引」安全修复到 stable/1.110.x，并把 CI 改为每次合并后跑 OSV + grype 扫描（11-25 00:31 UTC，即 08:31 北京时间）。\n  https://github.com/BerriAI/litellm/releases/tag/v1.110.4\n- llama.cpp b12692–b12695：WebGPU softmax 修 bug、NVFP4 反量化与 BPE 加速 — 本批更新含 WebGPU softmax 索引 bug 修复（影响正确性）、CUDA NVFP4 dequant 每 CTA 打包 8 blocks、CUDA cooperative softmax 在 nsm>256 时减少 partials，以及 vocab BPE 分词提速。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12695\n- Ollama v0.40.18：Inkling2 的 Metal 推理加速与 llama.cpp 内核升级 — inkling2 在 Metal 上的 decode / prefill / draft 轮次全面提速，并融合 Inkling 残差混合；同时升级 llama.cpp 并移除 Jetpack5 支持。\n  https://github.com/ollama/ollama/releases/tag/v0.40.18\n- Transformers v5.24.1：修复 vLLM 与分布式推理的兼容问题 — 回退远程代码的缓存重命名以恢复向后兼容、暴露 MBartDecoderLayer 的 past_key_values 签名、修复 Llama4 缺失 image_outputs 崩溃，并允许仅专家并行（tp_plan={}）。\n  https://github.com/huggingface/transformers/releases/tag/v5.24.1\n\n系统\n- LWN：Firefox 161.0 发布 — 11-25 00:18（北京时间）发布，桌面版 Linux 主流浏览器的新版本更新。\n  https://lwn.net/Articles/1109478\n- LWN：CachyOS 2026 年 11 月发行版 — 基于滚动发布的滚动发行版新快照，Arch 系发行节奏的常规更新。\n  https://lwn.net/Articles/1109269\n\nSource: https://huggingface.co/papers/2611.29897",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2611.29897",
+    "verified_at": "2026-11-25T01:10:43Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

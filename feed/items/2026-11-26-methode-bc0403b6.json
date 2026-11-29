@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-26-methode-bc0403b6",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-26T09:00:11Z",
+  "title": "Cline SDK v0.2.2 发布：模型目录刷新，移除已弃用的 OpenAI 模型 ID",
+  "summary": "Cline SDK v0.2.2 在 16:40（北京时间）发布，重刷模型目录并下架一批被上游标记为 deprecated 的 OpenAI ID，是本轮最直接的基建变更。",
+  "summary_en": "According to the note, Cline SDK v0.2.2 was released at 16:40 Beijing time, refreshing the model catalog and removing a batch of OpenAI model IDs that the upstream had marked deprecated. The note describes this catalog refresh and removal as the most direct infrastructure change in the current round, without providing further details about affected identifiers, scope, or compatibility impact.",
+  "body": "Cline SDK v0.2.2 在 16:40（北京时间）发布，重刷模型目录并下架一批被上游标记为 deprecated 的 OpenAI ID，是本轮最直接的基建变更。\n\nGitHub与基建\n- Cline SDK v0.2.2（16:40） — 刷新内置模型目录：新增 concentrate、primalabs 两个 provider，调整 28 家 provider 的默认模型；上游已标 deprecated 的 gpt-4o/4.1/5/5.1/gpt-5.3-codex/o3 等 ID 不再列出，MiniMax-M3 也从 MiniMax 编码套餐中移除。\n  https://github.com/cline/cline/releases/tag/sdk%2Fsdk%2Fv0.2.2\n- vLLM：Rust 前端实现免引擎 raw-JSON gRPC Render RPC — vllm-rs render 可在不跑推理的情况下渲染原始 Chat Completions JSON，并通过 vllm.Render gRPC 服务暴露，便于外部系统做请求预处理。\n  https://github.com/vllm-project/vllm/commit/632ba4f90cb3fe67f6be28ff97f57a7ef7156258\n- SGLang：昇腾 A2 上 DSA MLA KV Cache 存为 INT8 — NPU 后端新增 INT8 量化 KV cache 支持与相关测试（16:24 提交），进一步压缩 DSA 模型的显存占用。\n  https://github.com/sgl-project/sglang/commit/385262cabbae1ce315ce0576e0219b4e56f29288\n- LiteLLM：新增火山引擎 Ark Seedream 图像生成/编辑与计价 — 补齐 Seedream 图像生成、编辑的接入与成本计算：失败输出不计费、逐层按 z_index 计价，并移除已于 11-24 下线的 Seedream 4.5/5.0 lite 价格行。\n  https://github.com/BerriAI/litellm/commit/1a1b924a6ff40bf3f8e28babe9083503fe834cc7\n- llama.cpp b12760（15:27）：默认关闭 Adreno E17 的 OpenCL 编译怪癖 — 针对高通 GPU 的 OpenCL 后端修正，避免编译期特殊处理带来的问题；同时该构建已提供 CUDA 13 / ROCm 10 等多后端二进制。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12760\n\n论文\n- Mixture-of-Loops Transformer（MoLT） — 今日 HF 日榜最热论文：把跨层/跨 loop 的 KV 当作记忆来选择性复用，U-MoLT 在 400B token 预训练中给出约 1.7 倍 token 效率提升，推理延迟与非 loop 模型持平。\n  https://arxiv.org/abs/2611.34923\n- When Are Parallel Subagents Effective for Coding? — 实测发现并行子代理在仓库级任务上仅提升约 1-5 个百分点的隐藏测试通过率，却要付出最高 3.8 倍成本；主因是单代理过早停止自检、长会话不换新上下文以及任务是否需要模块化。\n  https://arxiv.org/abs/2611.33893\n- RoboEvo²：递归的机器人自我改进 — 策略与 harness（编码代理）互相进化的闭环，无需额外人工演示，在 LIBERO-PRO 上把独立成功率从 11.0% 提到 84.1%、混合成功率从 30.4% 提到 90.5%。\n  https://arxiv.org/abs/2611.34675\n- Play2Evolve：以“玩味性”作为编码代理的反馈信号 — 让代理自己试玩游戏并诊断功能、美术与玩法问题再迭代，GameCraft-Bench 得分 60.05（初始化 50.81、Play2Code 52.46），人工整体评分 3.67。\n  https://arxiv.org/abs/2611.33457\n- Loupe：知识密集型视频生成智能体 — 检索并核验文本与视觉证据来构造有依据的时序视频提示，并用 Rubric-Based Credit 在不渲染视频的情况下做步骤级强化学习，MiniMax-H3 总分从 32.80 提升到 70.67。\n  https://arxiv.org/abs/2611.31895\n- EgoUseBench：可穿戴设备下的计算机使用智能体基准 — 基于 74 小时真实第一人称录像构造 693 个任务，测智能体在持续变化的物理语境与用户意图下能否保持任务对齐；在线场景成功率比纯指令式低 26.3%。\n  https://arxiv.org/abs/2611.34466\n- One Token, Many Lessons：Gated Delta Network 内的滑窗注意力 — 把滑动窗口注意力嵌入 Gated Delta Networks，缓解线性注意力递归带来的长程记忆衰减问题，给状态空间模型提供更稳的长上下文表现。\n  https://arxiv.org/abs/2611.33257\n- Change Partners at Every Layer：面向模型合并的平衡随机重组 — 逐层重新随机配对任务向量来改进模型合并，避免同一模块重复承担相同角色带来的干扰，是更稳妥的合并策略。\n  https://arxiv.org/abs/2611.33308\n- HOG-WAM：用未来梯度预测提升视觉鲁棒性 — 给 world-action 模型加入从示范图像直接导出的未来 HOG 结构监督，辅助 DiT 模块仅在训练期存在；混合噪声成功率从 78.86% 升到 82.86%，真实 Franka 任务从 40% 升到 59%。\n  https://arxiv.org/abs/2611.34811\n\nSource: https://github.com/cline/cline/releases/tag/sdk%2Fsdk%2Fv0.2.2",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/cline/cline/releases/tag/sdk%2Fsdk%2Fv0.2.2",
+    "verified_at": "2026-11-26T09:00:11Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

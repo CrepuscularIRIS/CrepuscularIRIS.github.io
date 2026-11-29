@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-15-methode-c6e8f173",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-15T01:03:16Z",
+  "title": "llama.cpp b12388 允许 Gemma4 在 \"thought\" 阶段发起 tool call，SGLang 收紧 admin 接口鉴权",
+  "summary": "今晨最值得看的是 llama.cpp b12388（11月15日 06:32 CST）放开 Gemma4 在思考阶段调用工具，SGLang 同期在提交里为敏感管理接口强制 --admin-api-key。",
+  "summary_en": "The note highlights llama.cpp commit b12388, timestamped November 15 at 06:32 CST, as the morning’s most notable update, allowing Gemma4 to initiate tool calls during its “thought” phase. It also says that, in a simultaneous commit, SGLang tightened authentication for sensitive administrative interfaces by requiring the --admin-api-key option for access to those endpoints.",
+  "body": "今晨最值得看的是 llama.cpp b12388（11月15日 06:32 CST）放开 Gemma4 在思考阶段调用工具，SGLang 同期在提交里为敏感管理接口强制 --admin-api-key。\n\n论文\n- An Asynchronous Federated Learning Platform for Lung Adenocarcinoma Grading via Foundation Models and Structural Pruning — cs.LG 新投：四家医院只共享权重不共享病人数据，UNI2 + CLAM-SB 做全切片分级，FedNova 在 PD/WMD 之间最均衡，并用 L1 剪枝压缩传输体积。\n  https://arxiv.org/abs/2611.14590\n\nGitHub与基建\n- llama.cpp b12388: chat 允许 Gemma4 在 thought 阶段进行 tool call (#32232) — 11月15日 06:32 CST 发布，把工具调用提前到推理思考阶段，对 agent 场景的模型调用链有直接影响。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12388\n- LiteLLM: 修复 batch 生命周期 e2e 测试因 Azure api_version 借用而 404 (#51857) — 11月15日 08:55 CST，说明多部署共享 key 时 provider 级调用会串用凭证，值得关注代理层行为。\n  https://github.com/BerriAI/litellm/commit/4a8fa7c60af70500a069a309b5306c229c83d753\n\n系统\n- Redox OS 让 Go 可用、GIMP 完成移植，并简化 AI 政策 — 11月15日 00:06 CST，Redox 的工具链与图形栈补齐，操作系统级 AI 条款也做了精简。\n  https://www.phoronix.com/news/Redox-OS-Golang-GIMP\n- Apple M5 的基础支持预计进入 Linux 7.5 — 11月14日 23:33 CST，新一代 Apple Silicon 芯片的内核支持进度更新。\n  https://www.phoronix.com/news/Apple-M5-For-Linux-7.5\n- Intel 开始为 Coral Rapids 与 Razor Lake 做 Linux 内核使能 — 11月14日 19:19 CST，Intel 下一代服务器与客户端平台的驱动入口开始打通。\n  https://www.phoronix.com/news/Linux-Coral-Rapids-Razor-Lake\n- 红帽为 QEMU 虚拟机改进内存分层以节省内存 — 11月14日 21:12 CST，虚拟机内存分层落地后可在冷热数据之间自动换出，降低宿主内存占用。\n  https://www.phoronix.com/news/QEMU-VM-Memory-Tiering\n\nSource: https://github.com/ggml-org/llama.cpp/releases/tag/b12388",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12388",
+    "verified_at": "2026-11-15T01:03:16Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

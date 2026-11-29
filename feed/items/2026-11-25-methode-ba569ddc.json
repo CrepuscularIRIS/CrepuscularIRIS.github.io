@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-25-methode-ba569ddc",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-25T03:01:56Z",
+  "title": "LiveLoRA：LoRA 更新时精确迁移 KV Cache，Agent 会话发布提速约 69 倍",
+  "summary": "LiveLoRA 提出运行时与模型协同设计，在 LoRA 版本切换时对最终块 KV Cache 做精确迁移，32 路会话发布中位提速约 69 倍，让长驻 Agent 无需重放全部历史即可换适配器。",
+  "summary_en": "LiveLoRA is a model-runtime co-design that migrates the final decoder block's KV cache exactly when a LoRA adapter is updated, letting long-running LLM agents adopt new adapter versions without replaying full interaction histories. The authors prove continuation equivalence to full-history re-prefill under stated assumptions, and report a median ~68.98x publication speedup over re-prefill for 32 active 8K-token sessions on Qwen2.5-3B-Instruct, with roughly 4.8% decoding overhead and 3.42x lower session storage than boundary replay.",
+  "body": "LiveLoRA 提出运行时与模型协同设计，在 LoRA 版本切换时对最终块 KV Cache 做精确迁移，32 路会话发布中位提速约 69 倍，让长驻 Agent 无需重放全部历史即可换适配器。\n\n论文\n- LiveLoRA: Exact KV Cache Migration Across LoRA Updates for LLM Agents — 冻结底层解码块、只重算最后一块，即可精确迁移 KV Cache，32 路 8K 会话发布中位提速约 69 倍，Agent 换 LoRA 不必重放全部历史。\n  https://arxiv.org/abs/2611.31105\n- Language Models Steer on Injected Uncertainty Tokens, but Fail to Self-Monitor In Situ — 四个开源模型在 15200 次数学尝试中发现：注入低置信度标签可让纠错提升最高 22.5 分，但模型自身几乎无法察觉错误（AUROC 0.500–0.561），推理期自纠错瓶颈在自监控而非修复能力。\n  https://arxiv.org/abs/2611.31228\n- Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals (LoopRes) — 让循环层直接关注此前各轮输出并配可训练 loop-aware key，2 倍算力下 Qwen3-1.7B-Base 相对 SFT 提升 29.1%，把“循环”从从头训练变成微调即可用的测试时扩展手段。\n  https://arxiv.org/abs/2611.31094\n- Beyond Self-Consistency: Recursive Self-Improvement at Test Time (TT-RSI) — 用前一次完整解答作为参考反复重解（In-Context RSI）并把精炼蒸馏回权重（In-Weight RSI），无标签测试时平均准确率比基线高 13.89%，比最强自洽方法高 4.79%。\n  https://arxiv.org/abs/2611.30965\n- From Local Errors to System Failures (REPA)：多智能体误差传播建模 — 把局部响应误差映射到系统级误差传播的条件级 Spearman 相关达 0.84（直接回归仅 0.47），据此引导 RAG 检索平均提升 19 个百分点且只多花 16% token。\n  https://arxiv.org/abs/2611.31063\n- RoomTokens：结构化 Token 上的掩码扩散用于室内场景合成 — 每个 Token 同时编码语义类别、实例颜色与朝向，用掩码扩散跨高度切片生成房间，兼顾几何与实例结构，是当日 HF Daily Papers 榜二。\n  https://huggingface.co/papers/2611.30219\n- S-Mind：把多视角几何内化进 MLLM 的空间智能 — 用一组紧凑空间 Token 承载融合后的 3D 场景，Qwen3.5 基座在四个空间基准上最高提升 22.26 分，推理比工具式智能体快约 100 倍。\n  https://huggingface.co/papers/2611.28649\n\nGitHub与基建\n- vLLM：Rust 前端改为用类型化 flag 在启动时门控可选特性 — Rust 前端把 opt-in 特性收敛到启动期类型化开关；同时把前端与安装期环境变量排除出编译因子，减少无谓重编译。\n  https://github.com/vllm-project/vllm/commit/52c0c67191c5271526909f907e1fe4362868d499\n- vLLM：ROCm 下 MiniMax-M3.1 在 TP 配置中改为 FP4 All-Gather — 张量并行下改用 FP4 做 all-gather，直接降低 AMD ROCm 多卡通信带宽压力。\n  https://github.com/vllm-project/vllm/commit/e59fb18b4ca1ef72c523ba20a1c9d0b78b13e747\n- vLLM：安全修复，限制同步媒体 body 拉取的体积 — 给同步媒体请求体拉取加上大小上限，堵住被超大响应拖垮的滥用路径。\n  https://github.com/vllm-project/vllm/commit/2f5d8a2b144c0f1e90cae64084288c4039d6c0ce\n- SGLang：流式输出中处理全部完整 tool call，并保留 InternLM 拆分起始标记 — 流式 chunk 内可能含多个完整工具调用，旧逻辑会漏解析；配套修复了首次调用后 InternLM 起始标记被截断的问题。\n  https://github.com/sgl-project/sglang/commit/5ceb14e1adb8294fcf15cf527338cbeef92acbf4\n- SGLang：sgl-router 将预处理与 app state 解耦 — 把 prompt/tokenizer 预处理逻辑移出策略层，路由层不再与应用状态耦合，降低并发下的竞态与耦合风险。\n  https://github.com/sgl-project/sglang/commit/b28fff257ed7a1c615c2197e6491868fcd723355\n- llama.cpp b12704：Vulkan 后端为分块 GDN 着色器加入 replay 支持 — 让 GDN（线性注意力）分块路径在 Vulkan 上可正确 replay，扩展 AMD/Intel Vulkan 后端对这类模型的支持。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12704\n\n系统\n- Phoronix：实测 AMD Zen 6（EPYC 9006）上 FRED 中断机制的收益 — 在 Ubuntu 26.10 + Linux 7.4 Git 内核上对比开关 FRED：网络与本地存储 I/O 有数个百分点的提升，说明现代中断/系统调用路径是 Zen 6 性能优势的一部分。\n  https://www.phoronix.com/news/AMD-Zen-6-FRED-Benefits\n\nSource: https://arxiv.org/abs/2611.31105",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.31105",
+    "verified_at": "2026-11-25T03:01:56Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-28-methode-3dc171f4",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-28T02:58:39Z",
+  "title": "llama.cpp b12823 修复 CUDA/HIP 上超过 65535 token 时 ADD_ID 启动失败",
+  "summary": "llama.cpp 今晨连发三个 nightly 构建，b12823（09:28 北京时间）修掉了 CUDA/HIP 在超长上下文（>65535 token）下 ADD_ID 启动即崩的问题，是本窗口最实用的一条基建更新。",
+  "summary_en": "llama.cpp issued three nightly builds this morning. The b12823 build, released at 09:28 Beijing time, fixes an ADD_ID startup crash on CUDA/HIP when context length exceeds 65,535 tokens. The note considers this the most useful infrastructure update in the current window, describing the change as a practical fix for very long-context deployments.",
+  "body": "llama.cpp 今晨连发三个 nightly 构建，b12823（09:28 北京时间）修掉了 CUDA/HIP 在超长上下文（>65535 token）下 ADD_ID 启动即崩的问题，是本窗口最实用的一条基建更新。\n\n论文\n- MultiNet v2.0-Gridworld：把视觉语言模型的智能体失败拆开归因 — arXiv cs.LG 最新上架：交互式网格迷宫可独立增删钥匙-门、开关-闸、干扰项等机制，评测 3 个 VLM 在 150 集中仅解出 6 集，含开关机制的任务全部失败——为 agentic 失败归因提供了可复现基座。\n  https://arxiv.org/abs/2611.33162\n- Revisiting LLMs as Context Engineers：上下文工程并无普适赢家 — Hugging Face Daily Papers 上升条目（NUS）：在 8B 级模型上对比多种 LCE 方法与 CoT 基线，发现无单一最优方案，且增益与失败模式多样性负相关（r=-0.5）。\n  https://arxiv.org/abs/2611.30494\n\n研究博客\n- Nature：为什么美国新一届国会应禁止“自我改进 AI”的研发 — Nature 11 月 27 日刊出的评论文章，把自我改进 AI 的风险讨论推入立法议程，是今日 AI 治理侧最受关注的观点稿之一。\n  https://www.nature.com/articles/d41586-026-03849-8\n\nGitHub与基建\n- llama.cpp b12823：修复 CUDA/HIP 超 65535 token 的 ADD_ID 启动失败 — 11 月 28 日 09:28（北京时间）发布：grid 的 y 维直接来自 token 数，超过 65535 即触发 invalid configuration argument，NVIDIA 与 HIP 均受影响；已在内核中做 clamp 并新增 70000 token 测试。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12823\n- vLLM：FP8 CUTLASS block-FP8 线性层融合 SiLU-and-mul — 今日 main 分支的高价值性能改动（#69778）：对 group-128 FP8 输入量化做融合，减少 block-FP8 linear 路径上的额外 kernel。\n  https://github.com/vllm-project/vllm/commit/269fca4\n- vLLM：稀疏 NCCL 引擎暴露 transport hooks — 权重迁移重构（#70341），为稀疏 NCCL 引擎打开传输钩子，便于分布式部署时对接自定义传输层。\n  https://github.com/vllm-project/vllm/commit/37ee9b5\n- SGLang：sgl-router 为 DeepSeek-V4/V4.1 提示启用 L1 tokenizer 缓存 — 路由层性能优化（#53622），降低该系列模型请求的重复分词开销。\n  https://github.com/sgl-project/sglang/commit/85d82e2\n- SGLang：削减 batch-1 投机解码循环中每步的主机侧开销 — 调度器 perf 改动（#50032），直接作用于低并发单请求场景的投机解码延迟。\n  https://github.com/sgl-project/sglang/commit/616acaa\n\n系统\n- Wine 11.23 发布：支持 ARM64 macOS，ARM64 上的 32 位模拟启用 AVX — Phoronix 11 月 28 日 09:31（北京时间）报道的新版本，苹果 Silicon 上的 Win32 应用模拟路径进一步提速。\n  https://www.phoronix.com/news/Wine-11.23-Released\n\nSource: https://github.com/ggml-org/llama.cpp/releases/tag/b12823",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12823",
+    "verified_at": "2026-11-28T02:58:39Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

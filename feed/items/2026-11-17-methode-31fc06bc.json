@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-17-methode-31fc06bc",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-17T07:00:44Z",
+  "title": "arXiv 新文与 HF 今日榜：Concertina 把教师模型“折叠”成 2.27B 学生模型，Latent Feedback 最高省 48% 算力",
+  "summary": "arXiv 新一批论文里最值得看的是 Concertina——把教师权重直接折叠成自身学生模型，Qwen3-4B 压到 2.27B 仍保留约九成能力；Hugging Face 今日榜则被 K2-Horizon 开放模型舰队领跑。",
+  "summary_en": "According to the note, Concertina is presented as directly folding a teacher model’s weights into its own student model, reducing Qwen3-4B to 2.27B while reportedly retaining about 90% of its capability. The Hugging Face daily leaderboard is said to be led by the K2-Horizon open model fleet, alongside the latest arXiv submissions as the main highlights.",
+  "body": "arXiv 新一批论文里最值得看的是 Concertina——把教师权重直接折叠成自身学生模型，Qwen3-4B 压到 2.27B 仍保留约九成能力；Hugging Face 今日榜则被 K2-Horizon 开放模型舰队领跑。\n\n论文\n- Concertina: Folding Language Models into Themselves (arXiv:2611.18113) — 把教师模型的相邻 N 层折叠成一个共享块并循环执行，学生模型直接从教师权重出发训练：Qwen3-4B 蒸馏出 2.27B，22B token 即保留约 90% 的常识与数学推理能力，超过同规模稠密模型和训练上千倍数据的 Qwen3-1.7B。\n  https://arxiv.org/abs/2611.18113\n- Latent Feedback Is a Compute and Data Amplifier (arXiv:2611.20404) — 把每个 token 的顶层状态回灌给下一个 token 的 latent feedback，在同算力对比下最多省 48% 算力、47% 独立数据，并用一条 scaling law 预测 778M 模型的损失（误差 0.3% 以内）；HF 今日榜也上升明显。\n  https://arxiv.org/abs/2611.20404\n- LoopFill: Pipelined Multi-Token Speculative Decoding for Looped Transformers (arXiv:2611.19649) — 免训练的投机解码，把浅层预测与多 token 后缀草稿合成同一棵草稿树，在 Ouro-2.6B 上相对贪心解码加速 5.85 倍，比最强基线 LoopAhead 高 40%。\n  https://arxiv.org/abs/2611.19649\n- SPILLWAY: Separating Target Admission from Sanitization (arXiv:2611.07222) — 工具型 agent 的提示注入防护：把“目标是否可写”与“指令文本清洗”拆开，用工具返回值的类型字段做确定性判定，无需每次额外模型调用即可给出可审计的拒绝底线；HF 今日榜第 5。\n  https://arxiv.org/abs/2611.07222\n- Measured from the feed: the unsustainable growth of AI video generation (arXiv:2611.17938) — 实测两家商用平台一年的视频产出并建模全链路能耗：若增长延续，到 2030 年排放将升至约 75 倍；维持 2026 年用量水平时，技术效率提升可削减约五分之二。\n  https://arxiv.org/abs/2611.17938\n- Reflect-Reasoning: Learning How To Follow Principles (arXiv:2611.17398) — 训练模型“如何对原则做推理”而非“遵循哪些原则”，五个模型上一致优于系统提示与显式提示，并泛化到医疗、金融等分布外原则，减少罕见但严重的违规。\n  https://arxiv.org/abs/2611.17398\n- Tracing Actual Causes with Counterfactual Witness Maps (arXiv:2611.17937) — NeurIPS 2026 主会论文：首次给出完备且可靠的“实际原因”枚举算法 TrAC，可用于责任归属、道德归因与因果伤害评级等下游任务。\n  https://arxiv.org/abs/2611.17937\n- K2-Horizon: A Frontier Fleet of Open Source Language Models（HF Daily Papers 今日第一） — MBZUAI 基础模型研究所的开放权重模型舰队，登上 Hugging Face Daily Papers 榜首（19 赞），是今日社区讨论度最高的论文条目。\n  https://huggingface.co/papers/2611.21003\n\nGitHub与基建\n- llama.cpp b12463（14:17 北京时间） — 本周小时内最新一次构建发布；同窗口还有 b12458（13:39）、b12457（13:25）等连续构建，推理侧轮子仍在高频迭代。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12463\n- llama.cpp b12458 — 两小时内又推一版构建，属于今日 llama.cpp 高频发布序列的一部分。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12458\n\n系统\n- AlmaLinux 10.3 发布，恢复 ModSecurity 支持（11 月 17 日 06:35 北京时间） — 企业级 RHEL 兼容发行版新版本发布，重新启用 ModSecurity 并带来多项更新，是本周发行版生态的实质变化。\n  https://www.phoronix.com/news/AlmaLinux-10.3-Released\n- Rust Nightly 将默认启用并行前端（11 月 16 日 22:39 北京时间） — Rust 编译器前端并行化进入默认开启阶段，对大型 crate 的编译时间有直接影响。\n  https://www.phoronix.com/news/Rust-Nightly-Parallel-Frontend\n- Intel 谈 GPU D270 性能与开源软件支持（11 月 16 日 23:00 北京时间） — Intel 公开新 GPU（D270）的性能预期及开源驱动/软件栈进展，是本周硬件与内核侧值得关注的一手信号。\n  https://www.phoronix.com/news/Intel-GPU-270-Open-Performance\n\nSource: https://arxiv.org/abs/2611.18113",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.18113",
+    "verified_at": "2026-11-17T07:00:44Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

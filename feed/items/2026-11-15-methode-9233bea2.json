@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-15-methode-9233bea2",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-15T05:02:15Z",
+  "title": "SGLang 连续提交修复 deepseek-v4.1 DP decode 与 diffusion/minimax-h3 融合算子",
+  "summary": "SGLang 在 12:39–12:48（北京时间）连续落地 deepseek-v4.1 DP decode 尾段修复与 minimax-h3 扩散注意力门控残差融合算子，vLLM 同期修掉 XPU MXFP8 linear kernel 的 N-D 输入问题。",
+  "summary_en": "This window's digest is entirely infrastructure-side: SGLang merged a deepseek-v4.1 fix that keeps active DP decode ranks out of idle tail replay, plus a performance commit fusing the attention gated residual with norm2 modulation for diffusion/minimax-h3, along with a 1D checkpoint loader for diffusion models and a fix for a Hugging Face download deadlock. vLLM flattened N-D input in its XPU MXFP8 linear kernel. llama.cpp shipped an OpenCL correctness batch (q4_K mv out-of-bounds read, f16 swiglu_oai, strided cpy, batched group_norm, bf16 sigmoid), and LiteLLM published v1.111.0-dev.4.",
+  "body": "SGLang 在 12:39–12:48（北京时间）连续落地 deepseek-v4.1 DP decode 尾段修复与 minimax-h3 扩散注意力门控残差融合算子，vLLM 同期修掉 XPU MXFP8 linear kernel 的 N-D 输入问题。\n\nGitHub与基建\n- [Fix] deepseek-v4.1: Keep active DP decode ranks out of idle tail replay (#49170) — 11:39（北京时间）合入，修复 DP decode 时活跃 rank 被卷进空闲尾段重放的问题，涉及 late-layer tail reader 定位逻辑。\n  https://github.com/sgl-project/sglang/commit/80a461512ebe2b6bc0d11d4bae013a484082112d\n- [Perf] diffusion/minimax-h3: Fuse the attention gated residual with the norm2 modulation (#50391) — 12:48 提交，新增 indexed_gate_rmsnorm_scale_shift Triton 算子，把注意力门控残差与 norm2 调制融合，减少扩散模型推理中的 kernel 调用。\n  https://github.com/sgl-project/sglang/commit/40c2faa94d4ca7772da4de72beffd8e7802ece5b\n- [Feature] Support GLM-5 for SGLang Diffusion (#50329) — 12:25 提交，SGLang Diffusion 侧加入 GLM-5 支持，补齐新模型接入。\n  https://github.com/sgl-project/sglang/commit/3c8b4d2\n- [XPU] Flatten N-D input in XPU MXFP8 linear kernel (#66494) — 12:52 提交，Intel 侧修正 MXFP8 linear kernel 对多维输入的处理，量化前先 reshape 再还原输出形状。\n  https://github.com/vllm-project/vllm/commit/9bc16ae6a34b1e0fe260e8d12b98568478bf38c3\n- opencl: fixes for q4_k mv oob access, f16 swiglu_oai, cpy with strided dst, batched group_norm and bf16 sigmoid (#32251) — llama.cpp b12389（11:38）一次性修掉一批 OpenCL 后端的越界访问与内核 dispatch 问题，由 Codex 协作完成。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12389\n- LiteLLM v1.111.0-dev.4 — 12:17 发布，开发版继续迭代，较 dev.3 又推进 5 个提交。\n  https://github.com/BerriAI/litellm/releases/tag/v1.111.0-dev.4\n- [Bugfix] Fix hf download deadlock (#50224) — 11:40 提交，修掉 Hugging Face 下载导致的死锁，属于影响部署稳定性的阻塞类修复。\n  https://github.com/sgl-project/sglang/commit/07f4c84\n\nSource: https://github.com/sgl-project/sglang/commit/40c2faa94d4ca7772da4de72beffd8e7802ece5b",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/sgl-project/sglang/commit/40c2faa94d4ca7772da4de72beffd8e7802ece5b",
+    "verified_at": "2026-11-15T05:02:15Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

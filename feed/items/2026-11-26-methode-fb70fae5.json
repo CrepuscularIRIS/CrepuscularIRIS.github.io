@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-26-methode-fb70fae5",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-26T07:01:33Z",
+  "title": "NVIDIA 推出 Agentic LongLive：文本+图像记忆的实时长视频生成器（HF 热度 2.91k）",
+  "summary": "NVIDIA 的 Agentic LongLive 用异步\"记忆代理\"只读提示词、永不回写画面，在 8×B200 上跑到 34.3 FPS 实时生成，是本轮最热的新论文。",
+  "summary_en": "NVIDIA has introduced Agentic LongLive, described in the note as a real-time long-video generator combining text and image memory. Its asynchronous “memory agent” reportedly reads prompts but never writes information back into the frames. The note says the system reaches 34.3 FPS on 8×B200 hardware and calls it the hottest new paper of this round, with 2.91k Hugging Face popularity.",
+  "body": "NVIDIA 的 Agentic LongLive 用异步\"记忆代理\"只读提示词、永不回写画面，在 8×B200 上跑到 34.3 FPS 实时生成，是本轮最热的新论文。\n\n论文\n- Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation（NVIDIA） — 记忆代理只读已揭示提示词、把每个角色/物体/场景保持为实体卡，在 8×B200 上 34.3 FPS 实时生成；在 Long Story-Online（25 故事 857 镜头）上比基线 LongLive-2.0 持久状态准确率 +26.3 分、主角一致性 +44.9 分，H100 额外开销约 1%。\n  https://arxiv.org/abs/2611.34907\n- AIRIS: Benchmarking Social Embodied Intelligence in Egocentric Streaming Videos（腾讯） — 因果式流式基准：8,000 条专家问题、357 段第一人称视频、36 个能力维度，模型只能看到\"到此刻为止\"的观测；评测 45 个模型发现普遍在证据不足时提前猜测意图。\n  https://arxiv.org/abs/2611.34347\n- MGMem: An Efficient, Deterministic, and Provenance-Preserving Framework for Long-Horizon Agent Memory — 用确定性判别式解析替代生成式摘要索引（零 LLM 索引调用），以出现关系图+三阶段解析器召回原始对话片段，直接回应长程 agent 记忆的成本与不可复现问题。\n  https://arxiv.org/abs/2611.33174\n- CypherMAS: Benchmarking Routing Reliability in LLM-Based Multi-Agent Systems — 固定拓扑下的合成路由基准，把\"推理错\"与\"路由/工具调用失败\"分开；在 4B–753B 十一个开源模型上发现小模型路由即崩、27B 以上随图直径退化，成功运行普遍超出最少调用次数。\n  https://arxiv.org/abs/2611.33242\n- What Must LLM Agents Communicate? From Information Loss to Communication Failures — 用信息论拆解多 agent 协作的三项要求（充分性、证据选择、利用），指出局部概率报告会丢弃关键信息，且即使信息充分，agent 仍常无法正确选用。\n  https://arxiv.org/abs/2611.33318\n\nGitHub与基建\n- Ollama v0.40.19-rc0：bump llama-server — 11-26 14:20（北京时间）发布的 RC，升级 llama-server 内核，是本地推理栈近两小时唯一带版本号的新动作。\n  https://github.com/ollama/ollama/releases/tag/v0.40.19-rc0\n- SGLang: [Feat] [NPU] moe 支持 MegaMoE fused_op（prefill + decode） — 11-26 14:39（北京时间）合入，把昇腾 NPU 的 MoE 融合算子扩展到 prefill 与 decode 阶段，是国产硬件路径上的实质推进。\n  https://github.com/sgl-project/sglang/commit/f8130d045d139c0ac1ccf08caa2032d59d5952fe\n- SGLang: [Refactor] mem_cache 由 pool 自己持有 req_to_token 行宽\n  https://github.com/sgl-project/sglang/commit/62891face2acda943737d78132d6fa1efa6ef6fa\n\nSource: https://arxiv.org/abs/2611.34907",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.34907",
+    "verified_at": "2026-11-26T07:01:33Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

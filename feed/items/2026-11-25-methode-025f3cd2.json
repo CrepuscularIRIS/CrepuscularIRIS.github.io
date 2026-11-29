@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-25-methode-025f3cd2",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-25T04:59:23Z",
+  "title": "LoomFormer：让 Transformer 每个 token 动态「重连」电路",
+  "summary": "Loom Attention 把「垂直注意力」织进残差流，LoomFormer 用约 2% 额外 FLOPs 达到等同 3 倍算力 Transformer 的表现，为今天 HF 论文榜最热的架构类工作。",
+  "summary_en": "The note presents LoomFormer as an architecture that lets each Transformer token dynamically “reconnect” its circuit. Its Loom Attention mechanism weaves vertical attention into the residual stream. According to the note, the approach uses roughly 2% extra FLOPs while matching the performance of a Transformer with three times the compute. It is described as today’s hottest architecture work on HF’s leaderboard.",
+  "body": "Loom Attention 把「垂直注意力」织进残差流，LoomFormer 用约 2% 额外 FLOPs 达到等同 3 倍算力 Transformer 的表现，为今天 HF 论文榜最热的架构类工作。\n\n论文\n- Loom Attention / LoomFormer：可重连的 Transformer 电路 — 用「垂直注意力」在每个 token 上动态改写注意力头之间的连接，双向量+矩阵残差流；称以约 2% 额外 FLOPs 达到 3 倍算力 Transformer 的表现，HF 今日榜单第 4（11:50 CST 上升至 16 赞）。\n  https://arxiv.org/abs/2611.30634\n- ACAP：异步 Coding Agent 做机器人控制 — 把机器人拆成一组常驻 Agent，各管一组控制部件（手臂/底盘），再用 hyper-agent 分配任务与处理物理依赖；HF 今日榜第 3（16 赞）。\n  https://arxiv.org/abs/2611.31205\n- Antom 3-in-1 Transformer：支付基础模型 — 蚂蚁国际约 7B 参数、每任务激活约 1.7B，融合序列/表格/图三类表示；预训练使目标业务指标提升 34.5%，线上实验整体损失率较 XGB-Online 下降 37.88%。\n  https://arxiv.org/abs/2611.25403\n- KMed-31B 医疗大模型技术报告 — 按「有无标准答案」把医疗训练任务分四类，各训一个专家再用 MOPD² 蒸馏合一；HealthBench Hard 从 22.95 提到 41.87，在对比模型中未调整分数最高。\n  https://arxiv.org/abs/2611.28719\n- CUA-SEE：自我演化的计算机使用 Agent 评测环境 — 闭环地从 rollout 证据中共同演化任务与可执行验证器，同时提升难度覆盖、诊断分辨率与验证精度；由通义 MAI 团队发布，HF 今日榜 10 赞。\n  https://arxiv.org/abs/2611.30962\n- torchtsetlin：把 Tsetlin 机器搬进 PyTorch — 可解释的规则学习模型以原生 PyTorch 模块实现，10 个基准上与原库精度相当，训练比 PyTsetlinMachineCUDA 快 2.4–10.9 倍，MIT 许可已上 PyPI。\n  https://arxiv.org/abs/2611.28195\n- SYLVA：冻结模型上的自纠错多智能体市场协议 — 托管结算 + 边界验证器 + 可验证路由，把已验证链路编译成单次调用技能；64 智能体仿真完成率 82.1%，真实 LLM 流程 98.3%，并有 Starknet 链上合约。\n  https://arxiv.org/abs/2611.28148\n- 红队评估到底什么算「攻击成功」 — 综述 76 篇红队论文发现大量评估标准是继承而非自定义，同一输出在不同评估器下判断相反，会改变模型对比结论；呼吁显式声明并验证评估器。\n  https://arxiv.org/abs/2611.28038\n\nGitHub与基建\n- vLLM：PP 在空闲步后仍接纳新请求 — 改进 prefill/decode 分离调度，修复流水线并行空转期间新请求被压住的问题，12:46 CST 合入。\n  https://github.com/vllm-project/vllm/commit/249e652909228b61bba2c409ca5ae6c84d236783\n- vLLM：融合 GDN prefill 因果 conv1d — 把 prefill 阶段的因果卷积与后处理融合为一次内核，属于 GDN 系列模型的推理性能优化，11:32 CST 合入。\n  https://github.com/vllm-project/vllm/commit/2d08d35d4e6dddcbca029824253f15a627980ae5\n- vLLM：ROCm 上 DeepSeek-V4.1 用单内核 top-k — gfx950 上把 DSv4 的 top-k 采样换成单内核实现，减少启动开销，11:57 CST 合入。\n  https://github.com/vllm-project/vllm/commit/2afc637fb40a44b6b8dafab8e8d188f347cb2e6c\n- SGLang：router 的 Generate 转发对齐 Rust server API — sgl-router 重构，向新的 Rust 服务端接口靠拢，是多实例路由层的重要一步，11:30 CST 合入。\n  https://github.com/sgl-project/sglang/commit/1114f763d89f6511eed5f3a7f5264fb3f3996c19\n- SGLang：修复 PD 分离下传输已排空却收到迟到 abort — prefill-decode 分离场景下取消信号竞态导致传输被判失败，修复后成功率不再被误杀，11:56 CST 合入。\n  https://github.com/sgl-project/sglang/commit/8fdaa8787b264d09eee3b7e1dd64edaff1b9674b\n- LiteLLM：Rust 网关开始写 spend log — 一连串提交把消费日志写入、回调与分组统计迁到 Rust 网关实现，并支持定时从 DB 重载配置，11:43 CST 起陆续合入。\n  https://github.com/BerriAI/litellm/commit/3cb6b8d33ff73af274ec340ab23406f08aa11c46\n- llama.cpp：inkling2 图在 mix()/control() 中减少算子 — 针对新模型 inkling2 的计算图精简，减少无效算子；对应构建 b12723/b12716 已于 11:54–12:32 CST 发出。\n  https://github.com/ggml-org/llama.cpp/commit/abca6920035ed77c1d80eaf23d066e9d3a7c5b23\n\nSource: https://arxiv.org/abs/2611.30634",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.30634",
+    "verified_at": "2026-11-25T04:59:23Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

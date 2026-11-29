@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-19-methode-419373c3",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-19T01:25:28Z",
+  "title": "LWN 深度分析 NGINX2Root：nginx 漏洞可致远程代码执行",
+  "summary": "LWN 刊出 NGINX2Root 漏洞分析：nginx 存在可导致远程代码执行的漏洞，影响面广，值得优先排查。",
+  "summary_en": "An LWN analysis discusses the NGINX2Root vulnerability, reporting that nginx may be vulnerable to remote code execution. The note says the potential impact is broad and recommends prioritizing checks for affected systems. It does not provide technical details, affected versions, exploitation evidence, or mitigation guidance, and the note itself does not explicitly label the analysis as confirmed, draft, or automatically generated.",
+  "body": "LWN 刊出 NGINX2Root 漏洞分析：nginx 存在可导致远程代码执行的漏洞，影响面广，值得优先排查。\n\n论文\n- KV-LTM：把每个会话的 KV Cache 当作助手的长期记忆 — 不改检索栈，而是持久化原始文本+KV cache，回答时恢复历史会话免去重复 prefill；给出了每 token 约 31K–328K 字节、每用户年约 0.34–3.6 TB 的存储测算。\n  https://arxiv.org/abs/2611.21998\n- SkillBuffBench：量化 Agent Skills 到底带来多少收益 — 把 Skill 访问拆成「无 Skill / 精选 Skill / 自动调用」三档，交叉记忆开关、四种 harness 与多个模型，用确定性验证器评估，是当前 Skill 机制最系统的评测协议。\n  https://arxiv.org/abs/2611.22017\n- What Does an Agent Need? Bundle-Aware Agent Resource Composition — 联合挑选骨干模型与工具-Skill 组合，67.73% 情况下能在十个候选内还原完整参考配置，执行得分从 7.58 提到 8.78。\n  https://arxiv.org/abs/2611.22030\n- DNeo：扩散式投机解码框架（Hugging Face 每日论文） — 把扩散生成模型引入投机解码路径，是生成加速方向近期少见的新思路。\n  https://huggingface.co/papers/2611.21925\n\nGitHub与基建\n- llama.cpp b12530（今日最新构建，北京时间 09:13） — 项目发布节奏依旧高频，凌晨到现在连出多个构建。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12530\n- llama.cpp b12525：ggml/ci 升级到 llvm 22.1.8 — CI 工具链跟进 LLVM 新版本，影响后端构建结果，值得留意。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12525\n\n系统\n- NGINX2Root：nginx 漏洞导致远程代码执行（LWN 分析） — LWN 深度拆解该漏洞的影响面与利用条件，运维侧应尽快核对版本与缓解方案。\n  https://lwn.net/Articles/1108362\n- NVIDIA 620.73.04 Linux 驱动发布，含多项修复 — 北京时间 11 月 19 日 01:10 发布，新版闭源驱动修复了一批问题。\n  https://www.phoronix.com/news/NVIDIA-620.73.04-Linux\n- Dell XPS 14（Intel Panther Lake）Linux 实测 — 北京 11 月 19 日 05:37 发布的整机评测，Panther Lake 平台在 Linux 下的表现有参考价值。\n  https://www.phoronix.com/review/dell-xps-14-panther-lake\n- Wine 合入跨进程 OpenGL swapchain，Wayland 下 CEF 可用 — 解决 Wayland 下 Chromium 嵌入式框架的渲染路径问题，属于实际可用性改进。\n  https://www.phoronix.com/news/Wine-OpenGL-Cross-Proc-Render\n- 多内核 Linux 登陆 ARM64：mklinux 7.0-mk5 发布 — 把实验性多内核机制带到 ARM64 架构，是 Linux 内核实验路线的新进展。\n  https://www.phoronix.com/news/Multi-Kernel-mklinux-7.0-mk5\n\nSource: https://lwn.net/Articles/1108362",
+  "category": "tech",
+  "source": {
+    "url": "https://lwn.net/Articles/1108362",
+    "verified_at": "2026-11-19T01:25:28Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

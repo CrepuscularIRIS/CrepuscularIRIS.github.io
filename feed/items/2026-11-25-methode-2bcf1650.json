@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-25-methode-2bcf1650",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-25T09:01:17Z",
+  "title": "LoomKV：把 KV Cache 无损压缩到 SSD，AgentX 上 goodput 提升 2.7–3.6 倍",
+  "summary": "LoomKV 用「每头两级 3-bit 编码」在不改引擎的前提下把 KV Cache 无损压到 SSD/DRAM 层，AgentX 轨迹上 goodput 达原始层的 2.7–3.6 倍，是本轮最值得看的一篇。",
+  "summary_en": "LoomKV uses a two-level, 3-bit encoding scheme per attention head to losslessly compress the KV cache into SSD and DRAM layers without modifying the inference engine. On AgentX traces, its reported goodput reaches 2.7–3.6 times that of the original layer, making this paper the most notable one in this round according to the note.",
+  "body": "LoomKV 用「每头两级 3-bit 编码」在不改引擎的前提下把 KV Cache 无损压到 SSD/DRAM 层，AgentX 轨迹上 goodput 达原始层的 2.7–3.6 倍，是本轮最值得看的一篇。\n\n论文\n- LoomKV: Lossless KV Cache Compression from GPU Memory to SSD for LLM Serving — 基于 LMCache + vLLM，用 BF16 高位的两级 3-bit 编码实现无损 KV 压缩：tier 模式相当于 1.4 倍容量的原始层，AgentX 轨迹上 goodput 提升 2.7–3.6 倍、TTFT 降低 1.9–3.1 倍；pool 模式还能多容纳约 31% GPU token（11月25日 00:54 CST 上架）。\n  https://arxiv.org/abs/2611.32954\n- Draft Calibration for Speculative Decoding: Accelerating LLM Serving by Matching Draft and Target Distributions — 发现开源 draft 模型普遍「信心不足」导致与 target 分布错配，仅用温度缩放做 post-hoc 校准就让平均接受长度提升约 10%，几乎零额外开销——可直接落地到推理服务（11月25日 02:41 CST 上架）。\n  https://arxiv.org/abs/2611.33111\n- ShellBench: What Matters More for AI Agents, Models, or Harness for Everyday Tasks — 100 个源自 1000 万真实请求的日常任务、12 模型 × 5 种 harness × 3 档推理，5.3 万次 rollout：模型选择影响大于 harness，但头部三模型差距仅 1.1 个百分点（11月25日 00:48 CST 上架）。\n  https://arxiv.org/abs/2611.32946\n\nGitHub与基建\n- llama.cpp: common 实现 named tool choice — OpenAI 风格「命名工具调用」落地 llama.cpp，agent 场景可精确指定函数（16:39 CST 合并）。\n  https://github.com/ggml-org/llama.cpp/commit/5bd90fa0e40b79af1f7e7e8b2802223c1b15d118\n- llama.cpp: ggml 支持输入异步拷贝 — 输入侧异步拷贝可与计算重叠，是端侧低延迟推理的又一块拼图（16:56 CST）。\n  https://github.com/ggml-org/llama.cpp/commit/62d6c8cb3ae7e345c6fe510e99faea470b5eb192\n- vLLM: [Rust Frontend] 强制执行 --max-num-queued-reqs / --max-num-queued-tokens — 新版 Rust 前端把排队上限真正落地，避免高并发下排队请求无限堆积（15:47 CST）。\n  https://github.com/vllm-project/vllm/commit/5dda863a4b7dbc131ba3ec18d6fa85a58e096abf\n- vLLM: [Core] 简化 KV cache 规划逻辑 — 配合前一条 pipeline 前向的 KV cache 规划修复，长上下文调度的分配路径更干净（16:58 CST）。\n  https://github.com/vllm-project/vllm/commit/dd08385536adb5a750ab51b7b9406adbf4aec14d\n- vLLM: Mooncake KV Connector 保留 RDMA peermem 分配 — 修复分体式部署中 KV 传输的内存扩展性，Mooncake 消费者编码请求也不再依赖本地 EC 参数（16:05 CST）。\n  https://github.com/vllm-project/vllm/commit/8b3b9ad98cc93263e10776f67767d7a1af4fdf64\n- SGLang: NVIDIA DSA 支持 DCP 组 2/4 的 top-k merge — DSA 稀疏注意力在分组解码下打通，decode 阶段稀疏化收益更完整（16:42 CST）。\n  https://github.com/sgl-project/sglang/commit/124c741c8c479b656bdde2fe0b8438c0f8645eea\n- SGLang: AMD 镜像改用 ROCm 10.0 Triton 构建 — 修复 masked load 被编译成 LDS 的错误，AMD 路线可用性提升（16:47 CST）。\n  https://github.com/sgl-project/sglang/commit/173f27ff8fd6e95f6d9ed65a52eea170bdec77a4\n\nSource: https://arxiv.org/abs/2611.32954",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.32954",
+    "verified_at": "2026-11-25T09:01:17Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-20-snowdrop-f19b0b2e",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-20T01:03:51Z",
+  "title": "LogT：Meta 团队证明 SFT 数据质量比 RL 配方更关键",
+  "summary": "今天最值得看的是 Meta 的 LogT——它把\"看图思考\"的胜负手押在 SFT 数据质量上，而不是更复杂的 RL：数据少 3.1 倍、GPU 小时少 120 多倍，却打赢了 SFT+RL 的 SOTA。",
+  "summary_en": "Meta's LogT reframes \"thinking with images\" for visual search as a data-quality problem rather than an RL-design problem. An automated SFT pipeline generates logic-chain-guided reasoning traces, letting a Qwen2.5-VL-7B base model beat prior SFT+RL state of the art with 3.1x less data and over 120x fewer GPU hours, while a simple RL recipe on top adds a further 9.59-point gain. Other highlights include 5-12x inference speedups for looped language models, rule-driven interactive world models, and proactive streaming video agents.",
+  "body": "今天最值得看的是 Meta 的 LogT——它把\"看图思考\"的胜负手押在 SFT 数据质量上，而不是更复杂的 RL：数据少 3.1 倍、GPU 小时少 120 多倍，却打赢了 SFT+RL 的 SOTA。\n\nHugging Face Daily Papers 热榜\n- LogT: Logically Think with Images for Visual Search（Meta，NeurIPS 2026） — 全自动 SFT 数据引擎产出带逻辑链的工具调用轨迹，Qwen2.5-VL-7B 微调后超过既有 SFT+RL SOTA，数据少 3.1 倍、GPU 时间少 120 多倍；再叠一个朴素 RL 配方反而比复杂 RL 方案高 9.59 分。\n  https://arxiv.org/abs/2611.19200\n- Late Entry in Looped Language Models — 循环式 LM 里反过来让新 token\"晚进\"深层 KV 缓存：Ouro-2.6B 上 greedy-exact 加速 5.2 倍，Huginn-3.5B 在 T=64 时提速最高 12.5 倍，是推理降本里少见的硬数字。\n  https://arxiv.org/abs/2611.24576\n- WorldRuler: Interactive World Modeling under Configurable Rules（Alaya Lab） — 把用户自定义规则编译成可执行 3D 规则图，规则与世界状态可存可恢复、能在对象首次出现前就生效，配 GTA-V/Habitat 生成的 RuleVerse 数据集。\n  https://arxiv.org/abs/2611.24869\n- BLIP-Live: Balancing Timeliness & Firing Precision in Proactive Streaming Video Agents（Salesforce AI Research） — 流式视频\"该说话时说话\"的量化：78 万条人工标注 + 新指标 PAUC-F，BLIP-Live-Qwen 在四个主动式基准上最高提升 44%，并超过多个闭源 API。\n  https://arxiv.org/abs/2611.21553\n- RoughCut-Bench: A Benchmark for Automatic Video Rough-Cut with Large VLMs — 视频粗剪这一被忽略的工业环节有了首个系统 benchmark：视觉驱动 101 个案例/831 段素材/1476 条高光标注，加语音驱动 ASR 清理，结论是现有 LVLM 还做不出专家级剪辑单。\n  https://arxiv.org/abs/2611.24098\n\narXiv 新论文\n- WebAgents: Unbundling Agent Creation, Hosting, and Execution for an Agent-Native Web — 用签名化的 agent\"包\"把创建、托管、执行解耦，浏览器运行时在执行前校验授权与预算：716 个注入违规全部拦下、295 个正常样本全放行，预执行处理中位数低于 0.5 秒。\n  https://arxiv.org/abs/2611.21978\n- Vibe-Trading: Towards Agent-Native Trading — 把研究、证据、回测、组合、实盘授权串成一条链，每条结论都带来源、时间窗和配置快照，并有显式的\"授权闸门\"把策略研究与真实下单隔开。\n  https://arxiv.org/abs/2611.24845\n- HINT-WAM: Hindsight-Informed Training for World Action Models — 首个自蒸馏式的 world action model 后训练框架：用示范的未来视频当特权信息做教师，既不用环境奖励也不需仿真器交互。\n  https://arxiv.org/abs/2611.24789\n\nNature\n- Anthropic IPO: four ways the AI giant wants to disrupt science — Anthropic 上市在即，Nature 梳理它打算用哪四条路径去撬动科研格局。\n  https://www.nature.com/articles/d41586-026-03788-4\n- AI is turbocharging cyberattacks — can computer scientists catch up? — AI 正在同时放大攻击效率，安全研究能否跟上成了 Nature 关注的问题。\n  https://www.nature.com/articles/d41586-026-03775-9\n\nSource: https://arxiv.org/abs/2611.19200",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.19200",
+    "verified_at": "2026-11-20T01:03:51Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

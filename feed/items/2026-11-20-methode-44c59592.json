@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-20-methode-44c59592",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-20T03:02:52Z",
+  "title": "Piccolo：递归自我改进造出决策模型，27B 登顶 Decision Index Vision Full",
+  "summary": "阿里 AgentScope 团队的 Piccolo 用 Agentic Data Engineering + 递归自我改进（RSI）同时演进模型与数据，Piccolo-27B 以 75.59 分登顶 Decision Index Vision Full，权重与工具开源。",
+  "summary_en": "The note reports that Alibaba’s AgentScope team developed Piccolo, combining Agentic Data Engineering with recursive self-improvement (RSI) to evolve both the model and its data. Piccolo-27B reportedly scored 75.59 and topped the Decision Index Vision Full benchmark. The weights and tools are stated to be open source to the public.",
+  "body": "阿里 AgentScope 团队的 Piccolo 用 Agentic Data Engineering + 递归自我改进（RSI）同时演进模型与数据，Piccolo-27B 以 75.59 分登顶 Decision Index Vision Full，权重与工具开源。\n\n论文\n- Piccolo: Co-Evolving Decision Models and Data through Recursive Self-Improvement（arXiv 11-19 批次） — AgentScope 出品，RSI 闭环造数据+改模型；27B 拿下 Decision Index Vision Full 第一（75.59），并给出「骨干-配方协同 > 新骨干」等反直觉结论。\n  https://arxiv.org/abs/2611.24651\n- Which Tokens, in What Order, and How Fast? On-Policy Distillation 目标函数理论分析（arXiv 11-19 批次） — 普林斯顿 PLI 证明序列级 OPD 存在「未来一致偏置」会倒序学习，且 reverse KL 等 f-divergence 可能梯度消失，直接指导蒸馏目标选择。\n  https://arxiv.org/abs/2611.23397\n- Conformally Calibrated Adaptive Computation in Neural Operators（arXiv 11-19 批次） — 用保形校准按输入选 Fourier 模态/通道宽度，在误差预算下给出可证覆盖保证，并指出静态基线常常同样快甚至更快。\n  https://arxiv.org/abs/2611.23440\n- TRACE-MAS：多智能体系统协作失效的诊断与修复（arXiv 11-19 批次） — 现有 MAS 安全护栏只管单个 agent，本文转向消息交换与任务依赖层面的协作失效诊断并给出修复方法。\n  https://arxiv.org/abs/2611.23362\n- When Does Subspace Direction Matter for LoRA?（arXiv 11-19 批次） — 对少样本 LoRA 中「幅度原理」做分区间分析，回答子空间方向何时真正起作用这一工程盲区。\n  https://arxiv.org/abs/2611.23428\n- OpenKAGE：开放世界终身学习中的知识共享智能体群体演化（arXiv 11-19 批次） — 面向持续变化环境的开放式终身学习，用群体式智能体演化共享知识，代表 agent 记忆/自演化方向的另一条路线。\n  https://arxiv.org/abs/2611.24302\n\nGitHub与基建\n- llama.cpp b12556：修复 HRM 模型 slot count uint32 溢出越界（11-20 07:12 北京时间） — HRM 加载架构参数时乘积可溢出 2^32 绕过断言并越界写 layers 向量，属安全性修复；该版本同时提供 CUDA 12/13、ROCm 10、Vulkan、SYCL 等多平台构建。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12556\n- vLLM 新增 RDNA3/RDNA3.5 的 W4A8 MoE decode kernel（11-20 早间提交） — 为 gfx11 全系（gfx1100–gfx1151）加入 W4A8 量化 MoE 解码核与 int4/int8 oracle 测试，把低比特 MoE 推理带到 AMD RDNA3 桌面卡。\n  https://github.com/vllm-project/vllm/commit/6f022f1\n- LiteLLM v1.112.0-dev.1 预发布（11-20 08:03 北京时间） — 本轮以企业控制台为主：客户用量周期与团队/成员管理重做，s3-log 从 rust s3_v3 迁回 s3_v2，host-python 与 streaming 用量统计性能优化。\n  https://github.com/BerriAI/litellm/releases/tag/v1.112.0-dev.1\n\nSource: https://arxiv.org/abs/2611.24651",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.24651",
+    "verified_at": "2026-11-20T03:02:52Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

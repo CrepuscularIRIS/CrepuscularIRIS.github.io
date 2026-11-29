@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-17-methode-08135dc0",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-17T08:58:48Z",
+  "title": "Check Token：给 LLM 推理流加“ECC 校验位”，HMMT25 提升 10.8pp",
+  "summary": "arXiv 新文《Check Token》把 ECC 奇偶校验位搬进词表，让模型在推理链中途自检并精准截断，Qwen3-32B 上 HMMT25 提升 10.8pp、token 效率为 Best-of-8 的 88 倍。",
+  "summary_en": "This digest covers the 14:55–16:55 Asia/Shanghai window. Highlights include arXiv's Check Token, which adds an ECC-style verification marker to the vocabulary so LLMs can self-check and truncate reasoning chains mid-generation (HMMT25 +10.8pp at 1.13x overhead), a study showing agents lose knowledge through chain hand-offs, a NeurIPS paper on defending multi-agent systems from latent compromise, an agent-based study of collusion and sabotage in AI peer review, and two llama.cpp releases (b12465 sycl fast division, b12466 OpenCL f16/non-contiguous f32 SiLU).",
+  "body": "arXiv 新文《Check Token》把 ECC 奇偶校验位搬进词表，让模型在推理链中途自检并精准截断，Qwen3-32B 上 HMMT25 提升 10.8pp、token 效率为 Best-of-8 的 88 倍。\n\n论文\n- Check Token: Real-Time Self-Verification and Precise Truncation in LLM Reasoning — 在词表中加入功能性标记 ，模型可自行触发自检/定位/截断/改写，开销约 13%；Qwen3-32B 上 HMMT25 +10.8pp，token 效率为 Best-of-8 的 88 倍。\n  https://arxiv.org/abs/2611.18564\n- Agents Cannot Hand Over What They Have Not Yet Understood — 在 56 个隐藏规则交互环境中，链式代理八代后的理解水平只相当于单代理四代；改写“基于完整历史记录写交接笔记”可挽回 70%–82% 的损失。\n  https://arxiv.org/abs/2611.18642\n- Swarm Shepherd: Securing Multi-Agent Ecosystems Against Persistent Latent Compromise (NeurIPS) — 提出“Agentic Sleeper”系统级威胁与推理过滤+回溯归因框架，在 LangGraph/CrewAI/AutoGen 上可在可见退化前至少 3 个会话预警，trace-back 达 0.69 top-1 准确率。\n  https://arxiv.org/abs/2611.18693\n- When Reviews Gate Access: Collusion, Sabotage and the Scale of Peer Review in the AI Submission Surge — 用 6220 场模拟会议量化评审圈串通与恶意压分，指标 E=Rm/A 显示随机分配可抑制串通而竞价分配会破坏该保护。\n  https://arxiv.org/abs/2611.19054\n- Read, Route, Patch: Robust Test-Time Evolution for LLM Agents (Trident) — 边界感知记忆读取+多样性路由+顺序感知插入的测试时进化框架，在 qwen-32B/mistral-small-24B/gpt-oss-20B 上相对最强基线 APEX 平均提升 30.7%–38.3%。\n  https://arxiv.org/abs/2611.18585\n\nHugging Face 每日论文\n- VoxMel TTS Technical Report（VoxDance-Lab，今日点赞 75） — VoxDance-Lab 的语音合成技术报告在 11 月 17 日 HF 每日论文中登顶，是今日热度最高的一篇。\n  https://huggingface.co/papers/2611.20254\n\nGitHub与基建\n- llama.cpp b12466: opencl 全面支持 f16 与非连续 f32 silu — 16:38（北京时间）发布，补齐 OpenCL 后端在 fp16 与非连续 f32 上的 SiLU 支持，影响 Apple/Adreno 等 OpenCL 设备推理。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12466\n- llama.cpp b12465: sycl 在 bin-bcast 内核中改用快速除法 — 15:56（北京时间）发布，用 fast_div_modulo 替换逐元素取模并移除多余内核参数，对齐 CUDA 实现以加速 Intel SYCL 后端。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12465\n\nSource: https://arxiv.org/abs/2611.18564",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.18564",
+    "verified_at": "2026-11-17T08:58:48Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

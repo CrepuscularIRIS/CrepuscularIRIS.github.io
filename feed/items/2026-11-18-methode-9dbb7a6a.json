@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-18-methode-9dbb7a6a",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-18T11:08:09Z",
+  "title": "TCP4D：单一模型同时做工具中心点跟踪与动作生成，机器人迁移成功率提升 41.5%",
+  "summary": "TCP4D 用共享 4D 场景表示同时做工具中心点跟踪与未来动作生成，DROID 跟踪误差 7.60mm、RoboTwin 成功率 69.19%，成为今日 Hugging Face 论文榜最热条目（23 赞）。",
+  "summary_en": "TCP4D is presented as a single model that jointly performs tool center-point tracking and future action generation through a shared 4D scene representation. The note reports a DROID tracking error of 7.60 mm and a RoboTwin success rate of 69.19%, alongside a claimed 41.5% increase in transfer success rate. It also says the paper became today’s most popular Hugging Face paper-list item, with 23 likes.",
+  "body": "TCP4D 用共享 4D 场景表示同时做工具中心点跟踪与未来动作生成，DROID 跟踪误差 7.60mm、RoboTwin 成功率 69.19%，成为今日 Hugging Face 论文榜最热条目（23 赞）。\n\n论文\n- TCP4D：统一的工具-中心点跟踪与生成机器人操作模型 — HF Daily Papers 榜首（23 赞）。用共享 4D 场景表示同时输出 6-DoF 工具位姿与未来 TCP 轨迹，仅靠 RGB 视频即可把源机器人数据迁移到目标机器人，DROID 跟踪误差 7.60mm，RoboTwin 成功率 69.19%，源+增强数据联合训练让成功率再涨 41.5%。\n  https://huggingface.co/papers/2611.23143\n- FMT：固定步数的并行无损图像压缩 — 把解码顺序与熵编码器一起设计，图像大小不再影响等待时间；由 DeepSeek-V4.1-Flash 生成训练数据，在同尺寸或更小体积下解码 Kodak 图像比学得的编解码器快 9–61 倍，无网络版本也同时打赢 NVIDIA HTJ2K 的体积与速度。\n  https://huggingface.co/papers/2611.23108\n- M3OPD-Reasoner：多教师在策略蒸馏的开放多模态后训练配方 — 用 MOPD 让学生在自生成回复上吸收多个领域教师能力，同时开放 M3OPD-SFT-1.35M 与 M3OPD-RL-193K 数据和全流程训练代码；同提示下 MOPD 学生稳定超过混合数据训练的教师基线。\n  https://huggingface.co/papers/2611.23034\n- TPHC：用张量并行分组更新改进 Hyper-Connections — 把 TP 分片与残差流结合，让不同流获得不同的分片输出混合，突破 mHC 四流以上的表达瓶颈；8B 模型仅多 9% 训练时间，1.1B/100B tokens 上验证损失降 0.7–1.0%，零样本常识推理提升 0.3–0.7 个百分点。\n  https://arxiv.org/abs/2611.23026\n- VideoNexus：把视频感知与推理上下文解耦 — 训练无关框架，让感知子代理在独立上下文中看原生音视频、只回传紧凑的时间定位证据，LVBench 全集 88.6% 准确率，API 成本仅为内置 agentic 处理测得值的 44%。\n  https://arxiv.org/abs/2611.21392\n\n系统\n- Qualcomm Ath12k Linux 驱动准备新的 WiFi 8 硬件 — 内核侧正在为 ath12k 适配新一代 WiFi 8 硬件，18:40（北京时间）发布，属于值得关注的无线栈更新。\n  https://www.phoronix.com/news/Qualcomm-Ath12k-Linux-WiFi-8\n- SDL 已可对接 Linux 新的 Nintendo Switch 2 手柄驱动 — 18:22（北京时间）发布：SDL 支持 Linux 上新加入的 Switch 2 手柄驱动，游戏与模拟器输入栈跟进更新。\n  https://www.phoronix.com/news/SDL-Nintendo-Switch-2-Linux\n- 3mdeb 更新老旧 AMD Jaguar 平台 PC Engines APU2 的开源固件 — 19:00（北京时间）发布：3mdeb 为老 PC Engines APU2 主板提供新的开源固件，属于少见的嵌入式硬件维护进展。\n  https://www.phoronix.com/news/3mdeb-2026-Firmware-APU2\n\nSource: https://huggingface.co/papers/2611.23143",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2611.23143",
+    "verified_at": "2026-11-18T11:08:09Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

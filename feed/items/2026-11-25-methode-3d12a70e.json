@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-25-methode-3d12a70e",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-25T11:10:04Z",
+  "title": "RLVB：让 agent 按“自己相信的证据”再作答，而非提前下结论",
+  "summary": "今日最热新论文：RLVB 用可验证信念做强化学习，agent 不再“证据不足就抢答”，HF Daily Papers 已升至 51 赞。",
+  "summary_en": "Today’s note highlights RLVB, described as a hot new paper on Hugging Face Daily Papers, where it has reportedly reached 51 likes. Its central idea is to use verifiable beliefs for reinforcement learning, encouraging agents to answer based on the evidence they themselves believe, rather than rushing to a conclusion when evidence is insufficient.",
+  "body": "今日最热新论文：RLVB 用可验证信念做强化学习，agent 不再“证据不足就抢答”，HF Daily Papers 已升至 51 赞。\n\n论文\n- Lazy Agents Answer Against Their Own Beliefs（RLVB） — 用「可验证信念」替代结果奖励：训练时由模拟器给出答案后验，证据不足就继续取证、够了才提交，无需 judge/奖励模型。9 组设定平均提升 17.1%，比 LLM-judge 过程奖励高 9.3% 且少用 1.6 倍 GPU 时，HF 今日 51 赞上升最快。\n  https://arxiv.org/abs/2611.32884\n- Don't Sleep, Keep Watch（NightWatch，CUDA 主动感知） — 用一个 0.8B 的 System-1 监控模型给任意 computer-use agent 补上连续感知，OSWorld 上非推理耗时降 33%、空转降 53%，DynaCU-Bench 成功率 39.5%→44.2%，HF 今日 45 赞。\n  https://arxiv.org/abs/2611.28947\n- OmniAct: One Policy, One Million Embodiments — 用运动学图直接条件化策略，程序化生成 100 万种可行机器人形态统一训练；留出评测成功率 63.0%（π0.5 仅 17.8%），换到未见真机约为次优方法两倍。\n  https://arxiv.org/abs/2611.33158\n- iWAM：无需显式预测未来的世界动作模型 — 把生成未来帧换成单次视频骨干前向：用双向 flow map 摊销未来生成算力，推理时只需一次前传即可给策略提供条件特征，显著降低世界模型做实时控制的延迟。\n  https://arxiv.org/abs/2611.33141\n- Reinforcement Learning Can Be Recovered From Its Own Rollouts — 重放存档 rollout 做原始 RL 会崩，但对归档 rollout 做最大似然更新即可追平在线 RL 曲线；RL 的大部分算力似乎花在「发现更好的采样分布」而非从样本学习。\n  https://arxiv.org/abs/2611.33102\n- Embodied AI Fails the Mirror Test — RoboDojo-Mirror 基准：加一面镜子就让五类机器人策略（VLA、世界动作模型、agentic）平均成功率掉 10.8–56.7 个百分点，50–88% 的失败并无真实碰撞，指向「幻觉式抓取反射物体」。\n  https://arxiv.org/abs/2611.33010\n\nGitHub与基建\n- llama.cpp b12722（11-25 18:37 CST） — 为 OpenCL 后端新增 coopmat MoE kernel，覆盖 q4_0/q4_1/q4_k/q5_0/q5_1/q5_k/q6_k/mxfp4 等量化格式，扩大非 CUDA 加速卡的 MoE 推理可用性。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12722\n- Open WebUI v0.13.5（11-25 17:37 CST） — 新增文件夹工作区（把 cptr 独立应用并入）、AGENTS.md/CLAUDE.md 项目级指令与 skills；130MB 对话发消息从 10.9s 降到 0.32s（34 倍），并支持在模型选择器里放一个自动路由的 router。\n  https://github.com/open-webui/open-webui/releases/tag/v0.13.5\n\nSource: https://arxiv.org/abs/2611.32884",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.32884",
+    "verified_at": "2026-11-25T11:10:04Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

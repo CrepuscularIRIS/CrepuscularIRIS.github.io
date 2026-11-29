@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-15-methode-303975cc",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-15T06:58:36Z",
+  "title": "SGLang 放开 GLM5.3-Flash 在 PD 分离下的 prefill 端 Context Parallel",
+  "summary": "SGLang 在 14:53（北京时间）为 GLM5.3-Flash 打通 PD 分离下的 prefill 端 Context Parallel，原生 MTP 或不用投机解码都能跑。",
+  "summary_en": "At 14:53 Beijing time, SGLang enabled context parallelism on the prefill side for GLM5.3-Flash in a prefill/decode-disaggregated setup. The note says the model can operate with native MTP or without speculative decoding, indicating that either configuration is supported. It does not specify performance, compatibility, deployment details, or whether results were independently validated.",
+  "body": "SGLang 在 14:53（北京时间）为 GLM5.3-Flash 打通 PD 分离下的 prefill 端 Context Parallel，原生 MTP 或不用投机解码都能跑。\n\nGitHub与基建\n- [SGLang] GLM5.3-Flash 支持 PD 分离下的 prefill 端 Context Parallel — 14:53（北京时间）合入：解码对与该 prefill 可按普通 TP 组网，原生 MTP 或完全不用投机解码均可，长上下文预填充吞吐有望提升。\n  https://github.com/sgl-project/sglang/commit/4167502ea57fbd8c41858001a46ffda62fa8a6bc\n- [SGLang] 用 auth_levels.json 统一声明所有 HTTP 路由的鉴权级别 — 14:01 合入，Python 与 Rust 两套服务共用同一张鉴权级别表，配套修复按路由校验 key 并放行 /internal 路径，减少鉴权疏漏面。\n  https://github.com/sgl-project/sglang/commit/f7f0c930c1e2b2cc0f8bf98dd9ce07d140bab384\n- [vLLM] Rust 前端 /inference/v1/generate 支持 n > 1 — 14:29 合入，Rust 版推理服务可一次请求返回多个候选，OpenAI 兼容接口对齐度提升。\n  https://github.com/vllm-project/vllm/commit/85217ffebbab2905386bac2e38566e09912da25a\n- [vLLM] 修复 KV Offload：fs 层存储任务只上报已写块 — 14:49 合入，磁盘层 KV 卸载的完成度统计不再把\"已存在未写\"的块算作新写入，避免重复上报与背压误判。\n  https://github.com/vllm-project/vllm/commit/b575d74ff95d490fdd71eca82931f9806a6b2877\n- [llama.cpp b12398] Vulkan 后端优化 RDNA3/RDNA4 的 Flash Attention — 14:16 发布：新增 flipped FA 路径、每个 subgroup 负责 16 行 Q，buffer 复用降低共享内存占用，AMD GPU 上预填充明显加速。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12398\n- [llama.cpp b12400] 张量 staging buffer 改从 CPU buffer type 分配 — 14:46 发布：与设备 buffer 分配解耦，减少不必要的显存占用，同时删掉了 staging buffer 的相关测试。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12400\n- [LiteLLM] 流式 usage 每 chunk 只提取一次、dual-cache 日志懒格式化 — 14:31 与 14:50（北京时间）连发两笔性能微调，降低代理层流式转发与调试日志的开销。\n  https://github.com/BerriAI/litellm/commit/98c86f6e7c8e31ee66b6b68b1522941975e4cc2b\n\nSource: https://github.com/sgl-project/sglang/commit/4167502ea57fbd8c41858001a46ffda62fa8a6bc",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/sgl-project/sglang/commit/4167502ea57fbd8c41858001a46ffda62fa8a6bc",
+    "verified_at": "2026-11-15T06:58:36Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

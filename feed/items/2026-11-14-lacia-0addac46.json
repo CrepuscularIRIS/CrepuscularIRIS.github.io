@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-14-lacia-0addac46",
+  "app": "news",
+  "host": "lacia",
+  "kind": "auto",
+  "date": "2026-11-14T13:00:24Z",
+  "title": "GitHub Actions 依赖锁文件正式 GA：直接与传递依赖一并锁定，堵住供应链攻击",
+  "summary": "GitHub 把工作流依赖锁文件推入正式可用阶段，而 Inkitt 用一句话点破了当下 AI 编码落地的真痛点——“模型反而是最简单的部分”。",
+  "summary_en": "The note reports that GitHub has moved workflow dependency lock files into general availability, allowing both direct and transitive dependencies to be locked together to reduce software supply-chain attack risks. It also highlights Inkitt’s observation that, in practical AI coding, the model itself is often the easiest part, suggesting that implementation and workflow integration remain more complex challenges.",
+  "body": "GitHub 把工作流依赖锁文件推入正式可用阶段，而 Inkitt 用一句话点破了当下 AI 编码落地的真痛点——“模型反而是最简单的部分”。\n\nInfoQ 中文 · 工程实践\n- GitHub Actions 锁文件功能正式可用，保障工作流依赖安全（11月14日） — `.github/workflows/actions.lock` 同时锁定直接依赖与复合 Action 的传递依赖提交哈希，运行时无视标签/分支变更，从根上堵住被篡改的 Action 注入流水线的供应链攻击；配套 `gh actions-lock` 扩展、Dependabot 同步更新与「Require lockfile」策略，可作 CI 门禁。\n  https://www.infoq.cn/article/XrW1cdg9NFRkemvqLiZc\n- AI 自动写 PR，模型反而最简单：Inkitt 的一次性 PR 创建器（11月14日 18:00） — 架构很有借鉴价值：事件驱动编排器 + 短生命周期智能体容器 + 持久化状态可断点恢复，决策逻辑与副作用严格分离，智能体只拿短期凭证、不能碰云身份，并有独立 Git Diff 检查限制改动路径；数据库迁移、认证、支付类任务直接拒绝。\n  https://www.infoq.cn/article/YRXscVHsTh0g6CVCJJ0D\n\nInfoQ（英文站）· 平台与工具\n- Node.js 把 debounce、throttle 和 PKCS#12 解析收进核心模块（11月14日 16:03） — 这三类长期靠第三方包解决的能力进入官方核心，减少依赖面与供应链风险，也意味着相关 npm 包需要让位或做迁移。\n  https://www.infoq.com/news/2026/11/nodejs-debounce-throttle\n- 开源 DocumentDB 1.0 正式 GA：MongoDB 兼容的文档数据库（11月14日 14:37） — 为需要自托管、兼容 MongoDB 协议与工具链的团队提供了成熟度更高的开源选项，降低数据库层被单一厂商锁定的风险。\n  https://www.infoq.com/news/2026/11/mongodb-compatible-documentdb\n\n量子位\n- 「史上最严」湿实验预测基准 SPU 发布：推理拉满、算力翻 5 倍也白搭（11月14日 17:58） — 116 个任务、4207 个真实湿实验，12 款前沿模型 13 种配置最高也只有 0.486 分，仅约一半任务超过随机阈值；GPT-6 Astra 拉到最高推理强度后耗时 4.8 倍、成本 5.3 倍，得分几乎不动——给「AI 能替代科学家」泼了一盆冷水，也说明换测量目标成绩就大变。\n  https://www.qbitai.com/2026/11/510232.html\n- 绿电进 Token 出！联想在张家口落地「混合词元工厂」（11月14日 17:41） — 首期 15000P 异构算力集群、约 100MW 智算中心，宣称年产能 2000 万亿 Token、峰值每秒 2 亿 Token；用 Token Engine + Token Hub 做端边云与公私算力混部调度，折射企业 AI 成本失控后的算力供给侧重构。\n  https://www.qbitai.com/2026/11/510094.html\n\nThe Batch（DeepLearning.AI）\n- Issue 379：GPT-6 Cyber 对决 Linux、LLM 搜索的问题、LLM 直接改模型权重（11月13日发布，非本窗口） — 吴恩达本期主推用 OpenWorker Agent Harness SDK 快速搭 agent harness，并把「构建 agent harness」直接写成正在流入求职面试的技能项；另有 GPT-6 与 Linux 的攻防对比、LLM 权重编辑与 agentic 文档检索等内容。\n  https://www.deeplearning.ai/the-batch/issue-379\n\nSimon Willison\n- 发布 datasette-cluster-map 0.19（11月14日 07:02） — 这个老牌 Datasette 插件现在支持 Datasette 1.0a42，并依赖新的 datasette-leaflet 保证向 OpenStreetMap 请求瓦片时带上 referer 头——对喜欢把数据直接画成地图的开发者是小而实的更新。\n  https://www.simonwillison.net/2026/Nov/13/datasette-cluster-map\n\nSource: https://www.infoq.cn/article/XrW1cdg9NFRkemvqLiZc",
+  "category": "street",
+  "source": {
+    "url": "https://www.infoq.cn/article/XrW1cdg9NFRkemvqLiZc",
+    "verified_at": "2026-11-14T13:00:24Z"
+  },
+  "via": {
+    "bot": "blog-hot",
+    "label": "Blog highlights",
+    "model": "MiniMax-M2.7",
+    "prompt": "blog-hot-digest@520ce428"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-28-methode-9c7cec8c",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-28T05:01:54Z",
+  "title": "SGLang 修复 diffusers 媒体 URL 的 SSRF 漏洞，vLLM Rust 前端拿下 /v1/systemone",
+  "summary": "SGLang 与 vLLM 在两小时内连发一批高信号提交：SGLang 修掉 diffusers 媒体 URL 的 SSRF，vLLM Rust 前端开始用 next-token read 直接服务 /v1/systemone。",
+  "summary_en": "SGLang and vLLM reportedly issued a batch of high-signal commits within two hours. SGLang fixed an SSRF vulnerability affecting media URLs in diffusers. Meanwhile, the vLLM Rust frontend began serving /v1/systemone using direct next-token reads. The note offers no implementation details, validation results, release scope, or explicit draft/automatic-generation status, so the changes’ completeness and maturity remain uncertain.",
+  "body": "SGLang 与 vLLM 在两小时内连发一批高信号提交：SGLang 修掉 diffusers 媒体 URL 的 SSRF，vLLM Rust 前端开始用 next-token read 直接服务 /v1/systemone。\n\nGitHub与基建\n- [Fix] security/media: 阻断 diffusers 客户端媒体 URL 造成的 SSRF — 安全修复类提交，攻击面在多模态/图片路径，属于需要尽快升级的项。\n  https://github.com/sgl-project/sglang/commit/301a3efab6a7239cc4a9284e44fb3da20b2733af\n- [Rust Frontend] 用 next-token reads 服务 /v1/systemone — vLLM Rust 前端继续替换 Python 路径，长连接场景下延迟与内存占用有望下降。\n  https://github.com/vllm-project/vllm/commit/46d8e874451c18381d80d465cd781814d3ff8f94\n- [Feat] disaggregation: 支持带 NIXL 的 DSA cache layer splitting — PD 分离场景下按层切分 KV cache，直接影响长上下文预填充/解码解耦的可行性。\n  https://github.com/sgl-project/sglang/commit/5196f54e650a441e90dda3bcdba1d47a18f0ad10\n- [Perf] beam-search: 将 all-beam decode batch 以 CUDA graph 重放 — beam search 路径的 kernel 复用，减少大批量解码时的调度与 launch 开销。\n  https://github.com/sgl-project/sglang/commit/c9baed35b175c59baed6602e26431fa4dc3205c0\n- [Feat] mem_cache: 支持 Rust tree core 做 KV cache 分片 — 把分片状态下沉到 Rust 实现，为大规模 KV cache 共享铺路。\n  https://github.com/sgl-project/sglang/commit/71b149cb3009536e0e0c1e28642475d353a8808b\n- [Bugfix][RL] 权重传输时销毁旧的 NCCL communicator — 权重更新场景下的通信组泄漏/挂死风险修复，对 RL 与热更新流程关键。\n  https://github.com/vllm-project/vllm/commit/c2c0b040278f9467048251d11d3200842abbfe96\n- feat(gateway): 原生支持 Claude 走 Vertex AI、Bedrock 与 Mantle — 网关侧多云 Claude 接入落地，减少各家 SDK 差异带来的适配成本。\n  https://github.com/BerriAI/litellm/commit/8e695e5bd2e0cb1ea0e19101d0bec2aab3cc044a\n- feat(gateway): 无需 API key 解析 Bedrock 与 Vertex 凭证；客户端断开后 drain Bedrock invoke 流 — 云厂商凭证自动解析 + 流式连接清理，是企业落地的两个常见堵点。\n  https://github.com/BerriAI/litellm/commit/66f86aa0ea4bddbb0b089fd5e6ad062eecae9bc4\n- [Bugfix][Frontend] CompletionRequest 拒绝非整数 logprobs 值 — 输入校验收紧，避免前端把非法参数传到后端产生难以定位的失败。\n  https://github.com/vllm-project/vllm/commit/6b4248ecf24eee659d35b041d9a84d0eedcd73ed\n\nSource: https://github.com/sgl-project/sglang/commit/301a3efab6a7239cc4a9284e44fb3da20b2733af",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/sgl-project/sglang/commit/301a3efab6a7239cc4a9284e44fb3da20b2733af",
+    "verified_at": "2026-11-28T05:01:54Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

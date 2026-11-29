@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-25-snowdrop-58b91e16",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-25T09:09:10Z",
+  "title": "Plato's Key：两个 LLM 之间只靠一次旋转就能共享“事实记忆”",
+  "summary": "斯坦福 Hazy Research 证明：一个 LLM 的隐藏状态经过\"旋转+缩放\"就能塞进另一个 LLM 的大脑，让它把\"柏林\"答成\"巴黎\"，12 个模型、8 个家族都成立。",
+  "summary_en": "Stanford Hazy Research reportedly showed that a language model’s hidden state can be transformed through rotation and scaling, then transferred into another model, causing it to answer “Berlin” as “Paris.” The note says the result held across 12 models from eight families, but provides no further methodological detail or independent verification.",
+  "body": "斯坦福 Hazy Research 证明：一个 LLM 的隐藏状态经过\"旋转+缩放\"就能塞进另一个 LLM 的大脑，让它把\"柏林\"答成\"巴黎\"，12 个模型、8 个家族都成立。\n\nHazy Research\n- Plato's Key：跨模型旋转对齐，事实记忆可以直接搬运 — Chris Ré 团队用闭式正交 Procrustes 旋转+全局缩放把一个模型的隐藏状态换进另一个模型，12 个基座模型（1.5B–27B）事实召回迁移中位准确率 41%，且能\"解锁\"对方模型自己都回忆不出的 dark memory（18%），为\"表征可互通/潜空间通信\"提供了硬证据。\n  https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key\n\narXiv：训练与推理\n- Reinforcement Learning Can Be Recovered From Its Own Rollouts — 结论很有杀伤力：对归档 rollout 直接做最大似然（不区分对错），就能几乎贴合在线 RL 的完整学习曲线；说明 RL 的大部分算力花在\"发现更好的采样分布\"而非从样本中学。\n  https://arxiv.org/abs/2611.33102\n- Latent Merger：超网络生成的 LoRA 也能在潜空间合并 — NeurIPS 2026；发现超网络 LoRA 的谱结构与直接微调 LoRA 完全不同（更集中、跨文档更对齐），先合并潜变量再解码即可优于权重空间/因子空间合并，且保持固定输出秩。\n  https://arxiv.org/abs/2611.33048\n- Draft Calibration for Speculative Decoding — 实测发现开源 draft 模型普遍比目标模型\"更不自信\"，一个温度缩放就能把接受长度提升约 10%，几乎零额外开销，直接提升推理服务吞吐。\n  https://arxiv.org/abs/2611.33111\n\narXiv：Agent 与具身智能\n- NightWatch：Don't Sleep, Keep Watch（持续感知应对 computer-use agent 的感知-动作延迟） — 给任意 CUA 挂一个 0.8B 的\"看门人\"流式监控界面状态，OSWorld 上非推理耗时降 33%、空等降 53%，动态网页基准成功率从 39.5% 提到 44.2%，且优于参数量大 30 倍的 System-1 决策模型。\n  https://arxiv.org/abs/2611.28947\n- Recursive Collective Intelligence：多智能体团队能\"递归地\"自我变强 — 李飞飞、Yejin Choi 等提出\"等预算阶梯\"，指出以往多智能体评测没算 token 成本；新研究显示团队的组织结构会自发涌现并让下一代在同等成本下更高，连续 4–6 代自我超越。\n  https://arxiv.org/abs/2611.32606\n- AIChipBench：让 LLM 写 RTL 造 AI 加速器 — 9136 次尝试后发现难点在\"存储状态\"而非输出正确；给出首个状态不匹配的反馈可让通过率提升 25.0–46.9 个百分点，但换新序列重测时 69 个设计仍有 45 个失败。\n  https://arxiv.org/abs/2611.33093\n- Embodied AI Fails the Mirror Test：镜子就能击穿机器人策略 — 五类策略（VLA、世界动作模型、agentic）在单镜/双镜/镜面桌面下平均成功率掉 10.8–56.7 个百分点，且 50–88% 的失效并无物理碰撞，指向对倒影的\"幻觉式抓取\"这一共性缺陷。\n  https://arxiv.org/abs/2611.33010\n- Lazy Agents Answer Against Their Own Beliefs（RLVB） — 奖励\"证据不足时继续查、够了才作答\"，不需要 judge 或奖励模型；九项设置平均提升 17.1%，而 GRPO/PPO 反而低于基线。\n  https://arxiv.org/abs/2611.32884\n- Qwen-Image-HD：分块自回归做 4K 高清生成 — 阿里通义团队用局部训练+块状自回归+Wavefront 推理调度，在 Qwen-Image-Bench 4K 上超过 FLUX-3-Image-Klein 的直接 4K 生成，且训练算力更低、重复条纹更少。\n  https://arxiv.org/abs/2611.32736\n\nNature\n- Fight AI slop without punishing legitimate researchers — Nature 编辑部评论：在收紧投稿/预印本限制之外，还需要一条不误伤真实研究者的\"反 AI 灌水\"路径，和同期的 submission cap 讨论形成互补。\n  https://www.nature.com/articles/d41586-026-03824-3\n\nSource: https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+  "category": "tech",
+  "source": {
+    "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+    "verified_at": "2026-11-25T09:09:10Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

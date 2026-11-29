@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-14-methode-b0d0752c",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-14T09:00:12Z",
+  "title": "llama.cpp 重构 DFlash 推测解码路径，b12377/b12376 接连发布",
+  "summary": "llama.cpp 在 16:49（北京时间）打出 b12377，把 DFlash/DSpark/LiliCorr 的推测解码图拆成按 backbone 分发的多文件实现。",
+  "summary_en": "At 16:49 Beijing time, llama.cpp reportedly released b12377, following b12376. The update refactors the speculative-decoding path for DFlash, DSpark, and LiliCorr, splitting its speculative-decoding graph into a multi-file implementation organized around backbone-based dispatch. The supplied note gives only this brief release update, without further implementation details or evidence of performance effects.",
+  "body": "llama.cpp 在 16:49（北京时间）打出 b12377，把 DFlash/DSpark/LiliCorr 的推测解码图拆成按 backbone 分发的多文件实现。\n\nGitHub与基建\n- llama.cpp b12377：重构 DFlash 系推测解码 — 16:49（北京时间）发布，把 DFlash/DFlash2/DSpark/LiliCorr 的 head、backbone 与图构建拆到各自文件，共享注入输入与 lm head 查找，是投机解码路径的一次结构性清理。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12377\n- llama.cpp b12376：Hexagon 后端加入 IQ2_XXS 与 NVFP4 — 16:42 发布，为高通 Hexagon NPU 增加 IQ2_XXS / NVFP4 的 tiled repack 布局与 HVX matmul 内核，边缘 NPU 侧量化支持更完整。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12376\n- vLLM：Kimi-K3.1-Pro 的 MI355X AgentX 配方 — 15:18 提交，新模型 Kimi-K3.1-Pro 落地 AMD MI355X 的 AgentX 部署预设，覆盖 InferenceX 的全部六种并发档位。\n  https://github.com/vllm-project/vllm/commit/5ec99956\n- SGLang：sglang-kernel 0.4.11 / sgl-fa3 0.1.0 — 16:52 提交，同步升级内核与 FA3 版本号，涉及 Dockerfile、pyproject 与引擎入口。\n  https://github.com/sgl-project/sglang/commit/233d6bae\n- LiteLLM：Claude thinking 块不再触发 500 — 15:44 提交，网关此前遇到 thinking / redacted_thinking 块直接 500，现映射为 reasoning_content 并回放到 Anthropic，与 Python 代理行为对齐。\n  https://github.com/BerriAI/litellm/commit/93f8d86c89e198c843eb245d4324e8837e43370b\n\n论文\n- AutoAssumption：把算法写成证明，在“假设”空间里搜索 — 把 89 个 KV-cache 剪枝/权重剪枝/投机解码算法形式化为带显式假设的证明图并用 Lean 校验，搜索新算法在 KV 淘汰上取得最高 RULER-4K、剪枝上得到 13 组实验里最低困惑度。\n  https://arxiv.org/abs/2611.14844\n- Effective Teacher Support for Reasoning Distillation — 推理蒸馏只需教师最高概率的 0.01% 词表支撑，MMLU-Pro 无可观测下降，同时训练步时间减少 38%、峰值显存降低 24%。\n  https://arxiv.org/abs/2611.14850\n- MuEdit：多任务知识编辑中的跨域冲突 — NeurIPS 2026 录用；提出 Conflict Index 量化不同任务零空间的几何错位，用冲突感知排序加动态低秩近似缓解知识编辑互相污染。\n  https://arxiv.org/abs/2611.14910\n\nSource: https://github.com/ggml-org/llama.cpp/releases/tag/b12377",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12377",
+    "verified_at": "2026-11-14T09:00:12Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

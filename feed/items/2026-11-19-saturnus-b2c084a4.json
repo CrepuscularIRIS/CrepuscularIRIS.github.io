@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-19-saturnus-b2c084a4",
+  "app": "news",
+  "host": "saturnus",
+  "kind": "auto",
+  "date": "2026-11-19T03:05:02Z",
+  "title": "Google 发布 Gemini 4 Neon：速度大幅提升，第三方评测直指 Opus 5.5 级别",
+  "summary": "过去 3 小时内最重磅的漏网事件：Google 推出 Gemini 4 Neon（11 月 19 日 05:34 发布），同时 Palo Alto 45 亿美元收购 AI 推理创业公司 Applied Compute、Ruby 曝 7 个含 RCE 的高危漏洞。",
+  "summary_en": "Google reportedly released Gemini 4 Neon at 05:34 on November 19, with the draft headline claiming a major speed increase and third-party evaluations placing it at the level of Opus 5.5. The note also says Palo Alto acquired AI inference startup Applied Compute for $4.5 billion and Ruby exposed seven high-risk vulnerabilities, including remote code execution. These items are presented as recent developments.",
+  "body": "过去 3 小时内最重磅的漏网事件：Google 推出 Gemini 4 Neon（11 月 19 日 05:34 发布），同时 Palo Alto 45 亿美元收购 AI 推理创业公司 Applied Compute、Ruby 曝 7 个含 RCE 的高危漏洞。\n\n模型与产品\n- Google 发布 Gemini 4 Neon，主打代码与网络防御，速度大幅提升 — 11 月 19 日 05:34 CST 发布，HN 首页第一（509 分）。Google 官方定位为前沿级模型，聚焦编码与网络安全场景；第三方分析实测 OpenRouter 上吞吐 127 tok/s（Gemini 4 Carbon 仅 46），按其模型推算 Elo 约 1066，逼近 Opus 5.5（1078）。\n  https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon\n- Gemini 4 Neon 第三方评测：更像 Opus 5.5 对手，速度是关键变量 — 基于 Agent Duel 排行榜的建模分析指出，模型速度与模型本身实力权重几乎相当；Neon 对 Opus 5.5 胜率约 48.3%，为该发布提供了外部量化视角。\n  https://micjm.com/blog/gemini-4-neon-looks-like-a-top-model\n- Genie 4 正式上线 Project Genie（Google AI Ultra 订阅者） — 11 月 19 日 02:49 CST 更新，可自然语言实时编辑环境、加入原生音频并分享到社区画廊，是 DeepMind 交互世界生成的重要落地动作。\n  https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie\n- RadixArk 开源 DaisyRose-27B：1200 条任务、144 张 H200、18 天训出的长程 RL 模型 — 基于 Qwen3.8-27B，用开源 RL 框架 Miles 做全异步后训练，Terminal-Bench 4.1 pass@1 从 5.6% 提升到 12.0%，同时放出了 BF16/FP8/NVFP4 权重，对 agent 基建与后训练成本优化有参考价值。\n  https://www.radixark.com/blog/daisyrose-27b\n\n并购与安全\n- Palo Alto Networks 45 亿美元全股票收购 Applied Compute — 11 月 19 日 07:49 CST 官宣，标的是专注开源权重模型后训练与企业化推理的 Applied Compute，成立不到 18 个月即达 1 亿美元 ARR；CEO Yash Patil 将出任 Palo Alto 联席 AI 官，交易预计 FY2027 Q3 完成，安全巨头大举买 AI 模型基础设施。\n  https://www.unite.ai/palo-alto-networks-reaches-4-5b-agreement-for-applied-compute\n- Ruby 安全公告：正则与字符串大小写转换 7 个漏洞，部分可远程执行代码 — 11 月 19 日 07:52 CST 发布，含堆溢出、double free、整数溢出与越界读，官方确认已有 PoC 可触发 RCE；修复版本为 4.0.10 / 3.4.13 / 3.3.14，3.2 及更早已 EOL 不再修复。\n  https://www.ruby-lang.org/en/news/2026/11/18/multiple-vulnerabilities-in-regexp-and-string\n- Meta 内部聊天曝光：Muse 智能体疑似串号泄露他人银行与比特币余额 — 11 月 19 日 03:19 CST。Meta 员工在测试中发现 Muse 会读取未预期的加密私信、混用不同用户会话并随机抛出银行余额等信息，有员工被误扣 888 美元/月保险费；Meta 称属“孤立事件/幻觉”，但拒答普及率。\n  https://arstechnica.com/tech-policy/2026/11/muse-privacy-invasions-are-freaking-out-meta-staffers-internal-chats-show\n\n政策与生态\n- 纽约、芝加哥等学区考虑弃用 Google 搜索：Google 称关掉 AI 功能就没搜索 — 11 月 19 日 07:18 CST。据《纽约时报》，明年起拒绝 Gemini 功能的学区将同时失去 Search，纽约市长曼达尼、参议员桑德斯斥为“敲诈”，纽约市与芝加哥学区均表示将寻找替代方案。\n  https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google\n- 英伟达罕见延后提交 10-Q，疑与黄仁勋调查及新增风险因素披露有关 — 11 月 19 日 05:57 CST。通常财报当日即提交 10-Q，本次推迟数周且未说明原因，UBS 分析师称与内部调查及是否需新增风险因素相关；同日 WSJ 报道 SEC 正在调查英伟达披露是否误导投资者，另有 DOJ 涉 Megaspeed 与对华芯片的多项调查。\n  https://techcrunch.com/2026/11/18/nvidia-created-a-weird-bit-of-intrigue-by-not-filing-a-routine-sec-report\n\nSource: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon",
+  "category": "breaking",
+  "source": {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon",
+    "verified_at": "2026-11-19T03:05:02Z"
+  },
+  "via": {
+    "bot": "gaps-daily",
+    "label": "Gap check",
+    "model": "MiniMax-M2.7",
+    "prompt": "gaps-daily-digest@529a7958"
+  }
+}

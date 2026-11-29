@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-20-methode-74ce1624",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-20T05:02:18Z",
+  "title": "WeMM-Video 开源全模态视频模型登顶：35B-A3B 刷新开源 SOTA，并开放评测与复现流水线",
+  "summary": "最新一批 arXiv 论文与 vLLM / SGLang 提交集中在今天上午落地：WeMM-Video 开源全模态视频模型刷新开源 SOTA，NarrowSpec 用一半宽度的 draft 模型在 B200/GB10 上把投机解码再提速 1.06–1.44 倍。",
+  "summary_en": "A roundup of arXiv papers and vLLM/SGLang submissions landing this morning says WeMM-Video, an open-source fully multimodal video model, has reached a new open-source state of the art, with its 35B-A3B version reportedly refreshing prior results. NarrowSpec is described as using a half-width draft model to further accelerate speculative decoding by 1.06–1.44× on B200 and GB10 systems.",
+  "body": "最新一批 arXiv 论文与 vLLM / SGLang 提交集中在今天上午落地：WeMM-Video 开源全模态视频模型刷新开源 SOTA，NarrowSpec 用一半宽度的 draft 模型在 B200/GB10 上把投机解码再提速 1.06–1.44 倍。\n\n论文\n- WeMM-Video: Pushing the Frontiers of Open-Source Omni-Modal Video Understanding — 11月20日 00:58 CST 提交。中英双语全模态（文本/图像/音频/视频）2B–35B-A3B 系列，约 1.2 万亿 token 渐进预训练 + 多教师 OPD/MrDPO/专家 RL，全开源并附评测复现流水线。\n  https://arxiv.org/abs/2611.26409\n- NarrowSpec: Draft Hidden Width Need Not Match the Target in Speculative Decoding — HF Daily Papers 11月20日新上榜。DFlash/EAGLE-3 的 draft 模型残差流可只跑目标模型一半或四分之一隐藏宽度，接受率基本不掉，B200 上端到端加速 1.06–1.12 倍、GB10 上 1.13–1.44 倍。\n  https://arxiv.org/abs/2611.23835\n- AutoMaster: Autonomous Post-Training by Making the Same Model a Better Teacher — 11月20日 01:57 CST 提交。Agent 自动设计技能干预来改进 teacher 轨迹再蒸馏给目标模型，在 Terminal/Search/SWE 任务上比同样轨迹的 vanilla SFT 高 1.42–8.99 个百分点。\n  https://arxiv.org/abs/2611.26510\n- Frontier models need only one text to unmask its human or AI author — 零样本单段文本即可让前沿模型判断作者是人类还是哪家实验室，并能识别相当比例的真实公开作者；对以匿名写作保护身份的用户是重要风险信号。\n  https://arxiv.org/abs/2611.26216\n- Coda-DaVinci: Reimagining Video Generation with Code2Video — 11月20日 02:51 CST 提交。研究代理编写 3D 代理引导视频生成的粒度与物理仿真权衡，并给出任务自适应的多代理框架，VTR 指令跟随与 R2M 场景一致性领先同类 Code2Video 基线。\n  https://arxiv.org/abs/2611.26595\n- On-Policy Morphing into Hybrid Attention Models（FlashMorph2） — HF Daily Papers 11月20日新上榜。用 on-policy 方式把预训练 Transformer 转为全注意力+线性注意力混合架构，RULER 平均 +2.42、LongBench +1.08，层选择仅需 0.72–3.57 GPU 小时。\n  https://arxiv.org/abs/2611.24809\n\nGitHub 与基建\n- vLLM：修复 Qwen3-VL 视频裁剪后的 M-RoPE 输入位置 — 11月20日 12:50 CST 合入。修复裁剪视频后多模态位置编码错位，直接影响 Qwen3-VL 在 vLLM 上的长视频输入正确性。\n  https://github.com/vllm-project/vllm/commit/56adf393d564667eb85e9eecd1ad8524084afc04\n- vLLM：DeepSeek-V4.1 Engram 表跨引擎按 NVLink/RDMA 分片 — 新增分布式 Engram pool 特性，互访得到的 prefill/decode 引擎可按 peer_group_size 分摊表行，避免每引擎各存一份主机副本。\n  https://github.com/vllm-project/vllm/commit/e2881ce\n- LiteLLM v1.110.2 / v1.109.3 / v1.108.13 补丁发布 — 11月20日 12:06 CST 前后连发三个分支补丁版本（04:06 / 03:59 / 04:00 UTC），三条维护线同步修复。\n  https://github.com/BerriAI/litellm/releases/tag/v1.110.2\n- llama.cpp b12557：CUDA 支持重复 expert ID — 11月20日 06:21 CST 发布。CUDA 后端可处理 MoE 权重中重复的 expert ID，便于复用含冗余专家的检查点。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12557\n\n系统\n- LLVM 历时近十年完成整体重新授权 — 11月20日 05:02 CST 报道：LLVM 各组件许可证重新梳理完成，编译器生态的授权结构迎来长期变动的收尾。\n  https://www.phoronix.com/news/LLVM-Re-Licensing-Complete\n- Linux 7.5 或可选屏蔽 /proc/kcore 访问 — 11月20日 06:03 CST 报道：内核 7.5 提供可选配置禁止访问 /proc/kcore，进一步收紧内存泄露面。\n  https://www.phoronix.com/news/Linux-7.5-Restrict-proc-kcore\n\nSource: https://arxiv.org/abs/2611.26409",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.26409",
+    "verified_at": "2026-11-20T05:02:18Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

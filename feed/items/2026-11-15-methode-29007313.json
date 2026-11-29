@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-15-methode-29007313",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-15T11:03:07Z",
+  "title": "llama.cpp 修复 Anthropic Messages API 丢弃 output_config.effort",
+  "summary": "llama.cpp 服务端补上 Anthropic /v1/messages 的 output_config.effort 映射（18:09 CST），同期 SGLang 与 llama.cpp 也在集中补 KV cache 插件、路由与内核层的兼容性改造。",
+  "summary_en": "According to the note, llama.cpp’s server now maps the Anthropic /v1/messages output_config.effort field, with the update marked at 18:09 CST. At the same time, SGLang and llama.cpp are reportedly concentrating on compatibility changes involving KV-cache plugins, routing, and the kernel layer. The note does not provide further implementation details, validation results, or indicate that the work is complete.",
+  "body": "llama.cpp 服务端补上 Anthropic /v1/messages 的 output_config.effort 映射（18:09 CST），同期 SGLang 与 llama.cpp 也在集中补 KV cache 插件、路由与内核层的兼容性改造。\n\nGitHub与基建\n- llama.cpp: 修复 /v1/messages 丢弃 output_config.effort (#32321) — 18:09 CST 合入。Anthropic 风格的 effort 参数现在会正确转成 reasoning_effort 传给聊天模板，llama-server 跑 Claude 客户端时的行为更贴近官方 API。\n  https://github.com/ggml-org/llama.cpp/commit/4e5116f47619dac4180c3007ef02a383f347554c\n- llama.cpp: CUDA/HIP 重构 _sync warp 原语用法 (#31617) — 17:58 CST。整理 warp 级同步原语的调用方式，为后续 CUDA/HIP 后端内核优化铺路。\n  https://github.com/ggml-org/llama.cpp/commit/278a89cb787c1d2b4cff9748b1df9cfd2aa69976\n- llama.cpp 夜间构建 b12407 / b12408 / b12409 — 18:07、18:47、19:00 CST 连续发布（最新 b12409），本窗口 llama.cpp 主要变更已合入其中。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12409\n- SGLang: 平台插件可注册自有 KV cache dtype (#49717) — 17:35 CST。硬件厂商插件可注册只有自研 KV pool 才实现的缓存格式（如 FP4 变体），配套文档与测试同步落地。\n  https://github.com/sgl-project/sglang/commit/6cbee669c1720b4ac2d6d6516596a80e0f430624\n- SGLang: mem_cache 新增 state_cost 驱逐策略 (#50122) — 17:36 CST。--radix-eviction-policy 新增 state_cost 选项，按成本而非时间淘汰 Mamba 等循环状态，长上下文场景更省显存。\n  https://github.com/sgl-project/sglang/commit/883476951c2b252f5f6c2e56c16a9b339e1b150a\n- SGLang: sgl-router 对齐 /v1/messages 内联 system 消息处理 (#50435) — 17:53 CST。路由层与引擎对 Anthropic 消息里内联 system 文本的处理方式保持一致，避免代理链路下 prompt 行为漂移。\n  https://github.com/sgl-project/sglang/commit/76e1d595c677c780da48f91957cda854f094e5b9\n- SGLang: causal Conv1D 出树内核分发 (#38751) — 17:55 CST。Mamba 系模型的因果卷积改由 Triton 实现注册进统一 kernel 分发框架，减少对固定后端的耦合。\n  https://github.com/sgl-project/sglang/commit/c07efd2153de5154826ba82b4baae6beea2018e0\n- SGLang: NVIDIA modelopt 保持 SM12x 的 FP8 批不变性 — 17:36 CST。修复量化路径下批次不变性偏差，面向 Blackwell 新架构的部署更稳。\n  https://github.com/sgl-project/sglang/commit/a187006c248259154c9707fa341ec260a9ca6d79\n- vLLM: KV Offload P2P 端到端测试端口绑定修复 — 18:06 CST。修复多级 KV offload e2e 测试在层级绑定前抢占端口的问题，稳定 P2P 卸载链路的 CI。\n  https://github.com/vllm-project/vllm/commit/ca8952a9bf3ee6dcbc4a2eec432f37a451524e1f\n\nSource: https://github.com/ggml-org/llama.cpp/commit/4e5116f47619dac4180c3007ef02a383f347554c",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/commit/4e5116f47619dac4180c3007ef02a383f347554c",
+    "verified_at": "2026-11-15T11:03:07Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

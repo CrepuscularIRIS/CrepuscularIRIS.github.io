@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-19-methode-1180e6b7",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-19T06:59:00Z",
+  "title": "llama.cpp b12533 修复 CUDA mul_mat_q 大词表下的越界写",
+  "summary": "llama.cpp b12533 把 CUDA 的 mul_mat_q 目标偏移量改成 64 位，修掉了 24.8 万词表模型在大 batch 推理时的越界写与非法内存访问。",
+  "summary_en": "In llama.cpp commit b12533, the CUDA mul_mat_q target offset was changed to a 64-bit value. According to the note, this fixes an out-of-bounds write and illegal memory access that occurred during large-batch inference for models with a 248,000-token vocabulary. The note presents the change as a completed fix, not as a draft or automatic proposal.",
+  "body": "llama.cpp b12533 把 CUDA 的 mul_mat_q 目标偏移量改成 64 位，修掉了 24.8 万词表模型在大 batch 推理时的越界写与非法内存访问。\n\n论文\n- WorldRuler: Interactive World Modeling under Configurable Rules — Alaya Lab 与研究者用可执行 3D 规则图把「用户自定义规则」接入视频生成闭环，解决规则状态持久化与未见对象上的规则可视化，HF 当日榜第 4。\n  https://arxiv.org/abs/2611.24869\n- The Resolution Hypothesis: Agent Evolution's Key Is Identifying Improvements — 横跨 7 种演化方法、6 个模型、超 1000 万次 LLM 调用，论证智能体演化的瓶颈是评测噪声导致「选不出更好的候选」，而非提案能力不足。\n  https://arxiv.org/abs/2611.23068\n- Vibe-Trading: Towards Agent-Native Trading — 把研究、金融数据、回测、组合分析、模拟盘与券商执行统一进一个工作台，每条结论都绑定来源、时间快照与授权门控，强调可复现与可追溯。\n  https://arxiv.org/abs/2611.24845\n- Kaer: Security-Aware Replanning for Multi-Agent Systems — 针对恶意智能体在反馈中夹带指令劫持重规划这一新攻击面，用抽象模板与确定性修复算子约束规划器，并配套 Cintra 基准。\n  https://arxiv.org/abs/2611.24839\n- FACT: Fixed-Budget Allocation and Cross-Step Training for Speculative Decoding — 指出投机解码「接受率更高≠更快」：置信度引导的候选分配把 HumanEval 加速从 1.46x 提到 2.02x，且受主机线程设置影响显著，对推理服务调优直接相关。\n  https://arxiv.org/abs/2611.23463\n- PROLA: Principal-Orthogonal Low-rank Adaptation for Predictive Spatiotemporal Weather Downscaling — HF 当日榜第一（22 赞，NeurIPS 2026 录用）：在固定低秩预算下把权重分为主方向与正交补两部分分配 LoRA 秩，适配天气降尺度骨干。\n  https://arxiv.org/abs/2611.11318\n\nGitHub与基建\n- llama.cpp b12533: CUDA 使用 64 位 dst 偏移的 mul_mat_q — 19 日 14:11（上海）发布：MMQ 内核原本用 32 位 int 计算目标偏移，24.8 万词表模型在 llama-perplexity 大 batch 下会越界写并触发非法内存访问，现已改为 int64_t 并加入约 9GB 的测试用例。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12533\n- LiteLLM v1.111.0-rc.2 — 19 日 13:40（上海）发布：修复 responses 接口在 store:false 下丢失 GPT-6.2 提示词缓存的问题，稳定带缓存的代理成本。\n  https://github.com/BerriAI/litellm/releases/tag/v1.111.0-rc.2\n- LangGraph 1.2.23（及 prebuilt 1.1.3） — 19 日 13:33（上海）发布：让 Send 分发的工具调用获得与边一致的图状态，并修复动态 schema 的告警竞态，属于图式智能体的稳定性修正。\n  https://github.com/langchain-ai/langgraph/releases/tag/1.2.23\n\nSource: https://github.com/ggml-org/llama.cpp/releases/tag/b12533",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12533",
+    "verified_at": "2026-11-19T06:59:00Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

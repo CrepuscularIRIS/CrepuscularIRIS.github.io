@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-19-methode-eba1ef6c",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-19T11:05:41Z",
+  "title": "Jeveration 登顶 Hugging Face 今日论文：单次前向 78ms 出图，比同类统一模型快 122 倍",
+  "summary": "最热的是 Jeveration——冻结 VLM 改造出「单次前向并行出图」的统一模型，512×512 仅 78ms（最高 122 倍加速），登上 HF 今日论文第一（45 赞）；同时 SGLang/vLLM/Transformers 在两小时内各有实质提交。",
+  "summary_en": "The note reports that Jeveration topped Hugging Face’s “Today Papers” after adapting a frozen VLM into a unified model that generates images in parallel from a single forward pass. Reported performance is 78ms for 512×512 output, up to 122× faster than comparable models, with 45 likes. It also notes substantive commits to SGLang, vLLM, and Transformers within two hours.",
+  "body": "最热的是 Jeveration——冻结 VLM 改造出「单次前向并行出图」的统一模型，512×512 仅 78ms（最高 122 倍加速），登上 HF 今日论文第一（45 赞）；同时 SGLang/vLLM/Transformers 在两小时内各有实质提交。\n\n论文\n- Jeveration: System One Models Now Generate（HF 今日论文第一，45 赞） — 把冻结的视觉-语言模型改造成「一次前向并行生成」的统一模型，512×512 出图仅 78ms，最高比同类统一模型快 122 倍，同时统一文生图、图生图与稠密预测。\n  https://huggingface.co/papers/2611.24738\n- HINT-WAM: Hindsight-Informed Training for World Action Models — 首个 on-policy 自蒸馏框架：用示范动作的「后见视频」当特权信息监督动作专家自身采样轨迹，无需环境奖励或仿真器交互。\n  https://arxiv.org/abs/2611.24789\n- Late Entry in Looped Language Models（推理侧加速） — 递归解码改为「晚进入」：新 token 只走最后 K 层，配合 Wake 验证在静态 CUDA graph 下取得 5.2x–12.5x 贪心精确加速，直接压低逐 token 延迟。\n  https://arxiv.org/abs/2611.24576\n- Tideway: 消费级设备上的 MoE 推理分层内存管理 — 把宿主内存与显存当作统一内存池，配合 phase-aware 布局与专家分页下的 CUDA Graph 优化，端到端延迟 1.97x、TTFT 2.40x 提升。\n  https://arxiv.org/abs/2611.14848\n\nGitHub与基建\n- SGLang: 新增 --disable-multimodal，以纯文本方式服务多模态模型 — 部署侧实用开关：多模态权重可只走文本路径，省显存与预处理开销（北京时间 18:54 提交）。\n  https://github.com/sgl-project/sglang/commit/cb97061\n- vLLM: 修复负 stride 图像输入的多模态张量处理 — 多模态输入归一化 bug 修复，避免图像张量被错误 stride 解释（北京时间 19:00 提交）。\n  https://github.com/vllm-project/vllm/commit/2a55c28\n- LiteLLM: config.yaml 支持读取 LITELLM_ 前缀环境变量 — drop_params、modify_params、anthropic_prompt_caching_ttl 等分层配置键可从环境变量兜底，便于容器化部署（北京时间 18:33 提交）。\n  https://github.com/BerriAI/litellm/commit/8be5a27ebc8fe8219520654b1f35b3bf49ba9e57\n- Transformers: 修复 blockwise overlay 后的 packed attention 隔离问题 — 注意力掩码工具的 correctness 修复，关系到打包序列场景下的训练稳定性（北京时间 17:45 提交）。\n  https://github.com/huggingface/transformers/commit/de05253cf560d5072190b468e2ebb6aa6f3b51d3\n- llama.cpp b12534 发布 — 新构建：Vulkan 后端在仅存储的 FP16 场景改用浮点零值修正（北京时间 14:13 标签）。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12534\n\n系统\n- Mesa 26.3.1 发布：修复 Intel Jay 编译器与 RADV — 季度系列首个点版本：Jay shader 编译器小修、Dzn D3D12 修复、RADV 条件渲染与 RDNA2 VRS 修正、Zink 改为条件渲染门控（北京时间 18:32）。\n  https://www.phoronix.com/news/Mesa-26.3.1-Released\n\nSource: https://huggingface.co/papers/2611.24738",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2611.24738",
+    "verified_at": "2026-11-19T11:05:41Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

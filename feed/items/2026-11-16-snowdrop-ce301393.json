@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-16-snowdrop-ce301393",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-16T05:04:01Z",
+  "title": "WeightBench：LLM 开始当\"权重程序员\"，能读能改神经网络但还改不动大模型",
+  "summary": "新范式\"权重空间编程\"终于有了第一把尺子：42 项任务、2K 到 7B 参数的网络全测一遍，前沿模型能读小网络、能不跑就写出控制策略，但还修不动语言模型。",
+  "summary_en": "The note presents WeightBench as an initial benchmark for “weight-space programming,” covering 42 tasks and networks ranging from 2K to 7B parameters. It says frontier models can inspect small networks and produce control policies without running them, but still cannot effectively modify or repair language models. These findings suggest early capability and persistent limitations, though broader conclusions remain uncertain.",
+  "body": "新范式\"权重空间编程\"终于有了第一把尺子：42 项任务、2K 到 7B 参数的网络全测一遍，前沿模型能读小网络、能不跑就写出控制策略，但还修不动语言模型。\n\narXiv 新论文\n- WeightBench: Evaluating Language Models as Weight-Space Programmers — 首次系统评测\"权重空间编程\"：LLM 直接读写别的神经网络的参数，42 项任务覆盖 2K 参数控制策略到 7B 语言模型；Claude Opus 5.5 宏平均 0.535，GPT-6.1-sol 0.568，但都还修不动语言模型、无法无数据压缩，也分不清\"不可能的编辑\"和\"难任务\"。\n  https://arxiv.org/abs/2611.18553\n- ModHarness-RL: Recasting Harnesses as Learnable and Evolving Programs for Agentic RL — 把 agentic RL 里手写的\"脚手架\"（上下文压缩程序 + 行为纠偏程序）当成可学习、可随模型演化的程序来训练，1.5B–8B 模型在 CodeSearch/ALFWorld/BIRD SQL 上多数设置优于固定脚手架。\n  https://arxiv.org/abs/2611.18533\n- Can Mechanistic Interpretability Help Explain LLM Agent Failures? (Web Element Hallucination) — 诚实的负面结论：在 Qwen2.5-7B 上，线性探针能在生成前以 0.80 AUC 预测\"幻觉动作\"、按探针方向 steering 修正 85% 幻觉，但会误伤 7% 正常操作，且对 prompt 格式极度敏感——MI 方法用在 agent 上还没真正成立。\n  https://arxiv.org/abs/2611.18514\n- LECAT: Measuring LLM Category Learning from Pretraining Data — 把\"模型到底学到没有类别概念\"拆成记忆、泛化、灵活运用三种情况，并用 68M 小模型受控预训练证明：逐字重复的规则式文本会削弱灵活泛化，多样的知识表达方式才更稳健。\n  https://arxiv.org/abs/2611.18419\n- TradeGauntlet: Evaluating Compliance Controls for Autonomous Trading Agents — 用可重放的订单簿模拟器测交易 agent 的合规闸门，发现\"零告警\"并不等于合规：搜索方法找到了能绕开规则拆单排队的模式，同时闸门会让 Sonnet 双边成交下降约 15%。\n  https://arxiv.org/abs/2611.18493\n\nHugging Face Daily Papers\n- Envisioning Agentic Robotics: A New Era of Robotic Systems (Grid Robotics) — 当日点赞第一（22 赞）：GPT-6 Astra 之后\"agentic robotics\"成为新范式，文章提出\"Embodied System 2\"（基础模型 + 具身 harness）概念与评测框架，是这波机器人路线图的纲领性立场文件。\n  https://arxiv.org/abs/2611.18359\n- Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent — 当日第二热（17 赞）：用数万小时键鼠轨迹继续预训练 + 稀疏思维指令微调 + 多轮 RL，训出能同时玩 2D 与复杂 3D 开放世界的通才智能体，云边推理保证实时性。\n  https://arxiv.org/abs/2611.18397\n- Loopback Transformer: Towards a Unified View of Residual Looped Transformers — 把残差连接当\"深度记忆\"来解释循环 Transformer：只读单块更新、几何衰减控制更新权重，在 191M–3B 规模上用 40–75% 的参数量超过标准 Transformer 若干下游任务。\n  https://arxiv.org/abs/2611.07226\n- AI Reviews Are Biased Towards the Appendix — 在 ACL/EMNLP/COLM/ICLR 的 2000 篇论文上发现，最新 GPT 与 Claude 模型约 50% 以上的\"缺点\"来自附录，而人类只有 8.4%——AI 审稿重点明显跑偏。\n  https://arxiv.org/abs/2611.17811\n\nSource: https://arxiv.org/abs/2611.18553",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.18553",
+    "verified_at": "2026-11-16T05:04:01Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

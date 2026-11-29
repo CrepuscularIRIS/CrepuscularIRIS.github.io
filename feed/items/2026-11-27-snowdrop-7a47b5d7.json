@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-27-snowdrop-7a47b5d7",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-27T01:03:44Z",
+  "title": "传闘：AI 实验室可能已找到多项时间破解公钥密码学的算法",
+  "summary": "Scott Aaronson 称「几乎可以肯定，AI 实验室现在手里握着一枚或多枚炸弹」，多家实验室或已找到多项时间攻破 RSA 的算法——虽然细节仍未确认，但互联网安全根基第一次真正被摆上台面。",
+  "summary_en": "Nature reports (26 Nov 2026) that Scott Aaronson and other computer scientists say leading AI labs such as OpenAI and Anthropic may have discovered algorithms able to break public-key cryptography (RSA) in polynomial time, which would undermine internet banking, browsing and private messaging. The rumours are unconfirmed; Aaronson notes he has not seen details. Nature also ties them to AI's reported breakthroughs on the Riemann hypothesis this week.",
+  "body": "Scott Aaronson 称「几乎可以肯定，AI 实验室现在手里握着一枚或多枚炸弹」，多家实验室或已找到多项时间攻破 RSA 的算法——虽然细节仍未确认，但互联网安全根基第一次真正被摆上台面。\n\nNature\n- Has AI just cracked Internet encryption? Rumoured 'bombshell' stuns scientists — 德州大学奥斯汀的 Scott Aaronson 昨日在博客写道「几乎可以肯定，AI 实验室现在手里握着一枚或多枚炸弹」，多位计算机科学家称 OpenAI、Anthropic 等实验室可能已找到能在多项式时间内攻破 RSA 等公钥密码体系的算法——这将直接动摇网银、浏览器与私密通信的根基。虽然细节尚未证实、无法确认具体形态，但这是第一次把「AI 攻破互联网加密」摆到台面上，也和本周黎曼猜想相关进展…\n  https://www.nature.com/articles/d41586-026-03875-6\n\nHugging Face 热榜\n- Real2SimLab: A Unified Platform for Real-to-Simulation Transfer（北大 PKU-VaLuE-Lab） — 昨日 Daily Papers 票数第一（103 赞）。把「用视频生成仿真程序」这类编码智能体基准统一到一个平台上，已支持 47 个编码智能体、6 个基准，并提供训练数据与奖励标注流水线，还顺手做了防数据污染的过滤；配套开源了近 300 篇 real-to-sim 论文的地图。\n  https://arxiv.org/abs/2611.34849\n\narXiv 新论文\n- How Much Effort Does an AI Code Reviewer Need? Claude 5.5 审「看似合理但错误」的补丁 — 预注册研究，用更严格的 SWE-ABS 测试查出 90 个 Django 补丁里有 55 个是错的；即便调到 high effort，Opus/sonnet/Haiku 依然各自放行了至少 45% 的错误补丁。结论很扎心：AI 写代码的速度已经超过人工审查，而 AI 审查员目前还当不好一道闸门。\n  https://arxiv.org/abs/2611.33639\n- Failure Broadens, Success Sharpens: Dual-Polarity Memory（工具使用智能体的持续适应） — 把智能体的过程性记忆拆成「失败记忆」和「成功记忆」两种极性：失败记忆扩展覆盖面，成功记忆压缩执行路径，合并两者兼顾；无需检索、带周期性整合防记忆膨胀，跨领域可迁移。\n  https://arxiv.org/abs/2611.33612\n- Sparse-to-Sparse Feature Learning for Cross-Layer Analysis and Steering（Kaneko、Niwa、Baldwin） — 让相邻层的稀疏特征互相预测来训练可解释性特征，在 8 个语言模型上比匹配的稀疏特征基线有更强的层间对应关系，并把「特征操控」和「稀疏通路重建」两种效应分开评估——对 SAE 解读路线是实打实的方法论推进。\n  https://arxiv.org/abs/2611.33640\n- Off-the-Shelf Autonomous Agents for Game Playtesting：Buddy — 用现成大模型智能体在没见过的 3D 角色扮演游戏里靠探索通关，不给攻略、不做训练，还能自动提 bug 单、把成功轨迹转成可回归测试的层级任务网络，模型与框架可随时替换。\n  https://arxiv.org/abs/2611.31570\n- Learning to Reason in Real-Time：实时推理训练（RRT） — 现有智能体训练都是同步世界，而真实世界不等你；作者提出实时推理训练三件套（实时数据、观察与行动解耦、时间课程学习），在 Frogger 和 Snake 上比最强非 RRT 基线平均高 33%（分布外高 55%）。\n  https://arxiv.org/abs/2611.33513\n- Neighbor Crowding Predicts Feature Stability in Sparse Autoencoders — 判断 SAE 学到的特征是真实特征还是初始化噪声，通常要训练多个种子做余弦相似度比较；这篇发现只用一次训练得到的六个廉价统计量就能预测稳定性，其中「邻居拥挤度」是最强单项预测因子——省下大量算力。\n  https://arxiv.org/abs/2611.33182\n\nSource: https://www.nature.com/articles/d41586-026-03875-6",
+  "category": "tech",
+  "source": {
+    "url": "https://www.nature.com/articles/d41586-026-03875-6",
+    "verified_at": "2026-11-27T01:03:44Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

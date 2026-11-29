@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-28-methode-02e300e3",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-28T09:00:54Z",
+  "title": "SGLang 为 AMD GLM-5.3-Flash 加入小 M MoE 内核与 sort-fused MXFP4 量化",
+  "summary": "SGLang 在 16:35（北京时间）为 AMD 平台合入 GLM-5.3-Flash 的 Small-M MoE 内核与 sort-fused MXFP4 量化路径，vLLM 同窗口也在优化 Qwen4Exp 的 up-gate 内核。",
+  "summary_en": "This window's activity is concentrated in inference-engine repositories. SGLang landed an AMD-optimized Small-M MoE kernel plus sort-fused MXFP4 quantization for GLM-5.3-Flash, made MoE routing run eagerly for batch-invariant determinism, and fused SM120 block attention and SWA decode tiles for NVIDIA inkling2. vLLM restructured its Qwen4Exp hybrid up-gate kernel with early PDL trigger and added x86 int4/int8 MoE expert routing support for DeepSeekV3 on CPU. LiteLLM's Rust gateway gained budgeted-key serving and native auth-store lookups for key teams and end users.",
+  "body": "SGLang 在 16:35（北京时间）为 AMD 平台合入 GLM-5.3-Flash 的 Small-M MoE 内核与 sort-fused MXFP4 量化路径，vLLM 同窗口也在优化 Qwen4Exp 的 up-gate 内核。\n\nGitHub与基建\n- [Perf][AMD] GLM-5.3-Flash: Small-M MoE kernel and sort-fused MXFP4 quantization — 16:35（北京时间）为 AMD 后端新增 GLM-5.3-Flash 的小 M MoE 专家内核，并把 MXFP4 量化与排序融合，是该模型在 AMD 卡上落地推理的关键路径。\n  https://github.com/sgl-project/sglang/commit/965d4bf3517456b5f29f4136d50f6dac2f8b0c61\n- [Fix] deterministic: MoE 路由函数改为 eager 执行以保证 batch-invariance — 16:16 合入，修复 MoE 路由因批大小不同而给出不同结果的问题，让同请求在连续批处理下保持确定性输出。\n  https://github.com/sgl-project/sglang/commit/19ef10682e6ef7864c6b5fda78aa5ca2c9673645\n- [Perf][NVIDIA] inkling2: 融合 SM120 block attn_res 与循环控制 — 15:39 提交，针对 Blackwell（SM120）融合注意力残差与循环控制器内核，配合同窗口的 SWA decode/verify tile 尺寸调整一起提升解码吞吐。\n  https://github.com/sgl-project/sglang/commit/b38abf4280b4991d9b794bda0897b7f30229e357\n- [Perf][Qwen4Exp] HC up-gate kernel 重构 + 提前 PDL 触发 — 16:19 提交，重构混合注意力 up-gate 内核并引入提前 PDL 触发，是 vLLM 侧 Qwen4Exp 推理性能的主要改动。\n  https://github.com/vllm-project/vllm/commit/c6dbe55260baa2195983184e4287ff7da3a003d6\n- [CPU] 支持 DeepSeekV3 路由：x86 int4/int8 MoE 专家 — 15:14 提交，让 x86 CPU 上跑 DeepSeekV3 的 int4/int8 量化 MoE 专家成为可能，扩大纯 CPU 推理的可玩范围。\n  https://github.com/vllm-project/vllm/commit/cfbc42099afeb092a682d5344b86facbf883dac4\n- feat(gateway): Rust 网关支持带预算的 key — 14:56 提交，把预算化 key 的服务能力搬到 Rust 网关，是 LiteLLM 把流量与鉴权逻辑下沉到高性能网关的关键一步。\n  https://github.com/BerriAI/litellm/commit/530a4454bb4babc4287a0ecc24f4750983d1ccd4\n- feat(gateway): 通过 auth-store 原生读取 key 所属团队 — 16:34 提交，团队/项目/终端用户的归属信息改为原生鉴权存储读取，减少中间层数据库查询与鉴权偏差。\n  https://github.com/BerriAI/litellm/commit/7c27f28da326a6373d5177879bc6bb44e76873fe\n\nSource: https://github.com/sgl-project/sglang/commit/965d4bf3517456b5f29f4136d50f6dac2f8b0c61",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/sgl-project/sglang/commit/965d4bf3517456b5f29f4136d50f6dac2f8b0c61",
+    "verified_at": "2026-11-28T09:00:54Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

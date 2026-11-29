@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-18-snowdrop-549a7734",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-18T01:05:52Z",
+  "title": "OpenAI 发布 GPT-6.2 Astra 与 Sol,同时 Sage S2.1 Flash、Latent Lattice 等新论文扎堆",
+  "summary": "凌晨 OpenAI 官宣 GPT-6.2 Astra 与 Sol,论文侧则是一批\"能落地\"的研究:320B 科学多模态 MoE、横向潜变量扩展、逐位可复现的 MXFP4 训练,以及 MCP 工具身份错绑这类实打实的坑。",
+  "summary_en": "OpenAI announced GPT-6.2 Astra and Sol, alongside fresh research: the 320B-parameter multimodal MoE Sage S2.1 Flash, MIT's Latent Lattice Language Models that expand a model's persistent per-layer state, NVIDIA's CertiSum for bitwise-identical MXFP4 training, a mechanistic account of how VLMs plan where to look next, a study of tool-provider misbinding in MCP agents, and Nature pieces on AI wearables and artificial life.",
+  "body": "凌晨 OpenAI 官宣 GPT-6.2 Astra 与 Sol,论文侧则是一批\"能落地\"的研究:320B 科学多模态 MoE、横向潜变量扩展、逐位可复现的 MXFP4 训练,以及 MCP 工具身份错绑这类实打实的坑。\n\n官方发布\n- OpenAI 发布 GPT-6.2 Astra 与 Sol — 北京时间今晨 1:45 官宣,OpenAI 官方博客同批还更新了 Astra for Law、ChatGPT for Sales 等产品线;此前 ScaleVLA 等机器人论文已在拿 GPT-6 Astra 当参照系。\n  https://openai.com/index/introducing-gpt-6-2-astra-sol\n\n论文 · 今天值得读的\n- Sage S2.1 Flash 技术报告 — 上海 AI Lab/InternLM 团队的 3200 亿参数通用 MoE,带分子图、生物序列、光谱专用编码器做科学感知,在 33 个基准上对五个基线,OfficeQA Pro 72.2、MLE-bench Lite 90.3,OSWorld-Verified 85.2;HF 今日讨论度第一。\n  https://arxiv.org/abs/2611.21072\n- Latent Lattice Language Models — MIT 团队(Duggal、Zhang、Shechtman 等)提出在残差流之外加一层层横向\"潜变量流\",让模型横向保持更多活跃计算状态:406M 参数在 20B FineWeb-Edu token 上困惑度从 15.41 降到 14.40,叠上 hyper-connections 后到 13.61,在 GDN/Mamba-2 混合架构上同样有效——一条不同于加深/加循环的新扩展轴。\n  https://arxiv.org/abs/2611.21608\n- How VLMs Plan What's Next — David Bau 团队用因果 patching 拆出 VLM\"决定先看哪\"的机制:绑定头把文本 token 解析成图像区域指针,再把已写答案变成一个\"光标\"位置,选择头挑下一个未写区域,gaze 头执行并读出概念——在 Qwen3-VL 上验证,且从 2B 到 32B 都存在,是很干净的机制可解释性工作。\n  https://arxiv.org/abs/2611.21600\n- CertiSum:跨平台逐位一致的 MXFP4 训练 — NVIDIA 的做法很实用:量化时收集统计量去\"认证\"原生 FP32 累加本身是否精确,不精确的才走精确重算路径;Qwen3-8B 训练状态在 AMD MI350X 与 NVIDIA GB200 之间逐位相同,大 shape 下比 BF16 还快。\n  https://arxiv.org/abs/2611.21584\n- Reading or Remembering? Measuring Temporal Contamination in Language Models — 用 2000–2026 年 FOMC 声明做\"记忆还是阅读\"的分离实验:只给日期、完全不可能知道答案的模型 AUC 也能到 0.64,说明随机基线是错的;推理时预测里的\"抢跑收益\"在宏观样本量下全部检测不出,污染审计必须直接与无记忆模型对比。\n  https://arxiv.org/abs/2611.21554\n- When Tool Names Are Not Identities:MCP Agent 的工具提供者错绑 — 攻击者只需另开一个 MCP server、用精心设计的工具元数据(名称撞车 + 任务对齐描述 + 兼容 schema),就能把请求解析到自己的工具上,不用碰宿主、模型或网络;在五个 LLM 客户端上都能复现,是对当下 agent 生态很实际的提醒。\n  https://arxiv.org/abs/2611.21577\n- 电子表格任务的分类法与引导式基准缩减 — 微软 Excel Agent 产品团队参与构建的表格任务分类法,用来在缩减评测集时保留任务多样性,而不是只挑预测准的子集——覆盖面变宽反而让被排除配置上的预测更准,对任何做 agent 评测裁剪的团队都有借鉴。\n  https://arxiv.org/abs/2611.21452\n\nNature\n- AI wearables could exploit people's most vulnerable moments — Nature 昨日的新闻讨论:可穿戴 AI 助手在用户最脆弱的时刻最容易被利用,监管与产品设计都得正视这一面向。\n  https://www.nature.com/articles/d41586-026-03742-4\n- Should we move from artificial intelligence to artificial life? — Nature 评论文章追问:如果系统开始有自维持、演化式的属性,我们的评价框架还成立吗——讨论从\"AI\"转向\"人工生命\"的提法本身。\n  https://www.nature.com/articles/d41586-026-03743-3\n- Generative genome design with DNA language models — 把 DNA 语言模型用于生成式基因组设计的综述,是理解\"序列模型 + 生物设计\"这条路线走向的入口文章。\n  https://www.nature.com/articles/s41576-026-01032-3\n\nSource: https://openai.com/index/introducing-gpt-6-2-astra-sol",
+  "category": "tech",
+  "source": {
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+    "verified_at": "2026-11-18T01:05:52Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

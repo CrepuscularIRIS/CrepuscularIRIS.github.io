@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-26-methode-6cb54b6e",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-26T05:02:48Z",
+  "title": "PyRUA-Dex 登顶 Hugging Face 当日论文榜首：编码代理无示范学出灵巧双手操作策略",
+  "summary": "PyRUA-Dex 用编码代理「写程序而非示范」学灵巧双手操作，Bench2Dex 拿下 72.9 分登顶 HF 当日论文第一。",
+  "summary_en": "PyRUA-Dex is reported to have topped Hugging Face’s daily paper ranking by using a coding agent to “write programs rather than demonstrations” for dexterous bimanual manipulation. On Bench2Dex, the method achieved a reported score of 72.9, placing it first among that day’s papers according to the brief note. The concise note presents this as its main result, without further methodological detail.",
+  "body": "PyRUA-Dex 用编码代理「写程序而非示范」学灵巧双手操作，Bench2Dex 拿下 72.9 分登顶 HF 当日论文第一。\n\n论文\n- PyRUA-Dex：编码代理无示范学灵巧双手操作（HF 当日第一，19 赞） — 多代理并行探索后蒸馏成一个可程序化执行的动作库，Bench2Dex 得分 72.9 达 SOTA，真实 22-DoF 双手平台学新曲约 30 分钟。\n  https://huggingface.co/papers/2611.33144\n- Sage-Med：医疗多模态智能规模化（HF 当日第二，16 赞） — 上海 AI Lab 放出的多模态医疗模型工作，今日上升势头明显。\n  https://huggingface.co/papers/2611.34575\n- DyLoMo-DiT：动态循环 MoE 扩散 Transformer — 把循环结构与稀疏 MoE 组合进扩散 Transformer，是生成模型结构侧的新思路。\n  https://huggingface.co/papers/2611.30844\n- VibeVideoAgent：代码驱动的视频生成感知闭环（可灵） — 可灵团队提出的「写代码—看效果—再改」视频生成工作流，登上 HF 当日榜前列。\n  https://huggingface.co/papers/2611.34237\n- ContextLure：利用良性对话历史做间接提示注入 — 把「上下文里的正常内容」变成注入通道，对做上下文防护的工程团队有直接参考价值。\n  https://arxiv.org/abs/2611.31424\n- Antares-Smaug：净化器对未见泛化的攻击重写失效 — 对抗式命名与分词改写可绕过主流提示净化器，属安全评测向的新实证结果。\n  https://arxiv.org/abs/2611.31347\n- One Step, Four Clocks：GUI Agent 为什么会「掉出步调」 — 从多时钟角度拆解 GUI 智能体单步失败机制，便于定位线上卡点。\n  https://arxiv.org/abs/2611.31522\n\nGitHub与基建\n- SGLang：DFlash 投机解码把整块 commit 合并为一次 launch（12:58） — 新增 dflash_commit_block Triton kernel 与整块接受索引链，减少投机解码的 kernel 启动开销。\n  https://github.com/sgl-project/sglang/commit/1b38828feaae401bf1efeca6bf920cb609b7d009\n- SGLang：支持 Inkling-2-Mini（12:45） — 新模型接入落地，配合 vLLM 同期的 Inkling 工具参数流式解析修复。\n  https://github.com/sgl-project/sglang/commit/48177212585eeaabca4db7e434c00a9c8a7ae604\n- SGLang：MLU 注意力加入 GQA 与 MLA 支持（12:08） — 寒武纪后端的注意力能力补齐，国产卡部署路径更完整。\n  https://github.com/sgl-project/sglang/commit/aeb61a036f587ac3db1c05a690371d13b995be51\n- vLLM：Qwen4Exp 的 QSA 缓存在 prefill 与 decode 间保持布局一致（12:54） — 修复缓存布局不一致导致的推理结果偏差，是该模型上线的必修项。\n  https://github.com/vllm-project/vllm/commit/87ccca3d364c4623eacdff482510ab2b8093cc42\n- vLLM：logits soft cap 改为原地应用（11:53） — 少一次 logits 张量拷贝，省内存带宽。\n  https://github.com/vllm-project/vllm/commit/72fab49ea5bef3e1ea66c2e019aeaa0032ab7fb8\n- vLLM：ROCm 新增 gfx1170 / gfx1171 支持（11:02） — 覆盖新一批 RDNA 目标，AMD 卡可用性扩展。\n  https://github.com/vllm-project/vllm/commit/15c90d1a8dc0cc2cd2e045a13f9c521e92690ab5\n- llama.cpp：修复 CUDA MMF 矩阵偏移整数溢出（12:49） — 溢出会在大矩阵偏移下静默错算，属于正确性级别修复。\n  https://github.com/ggml-org/llama.cpp/commit/f8b7ed525013f64a1c691bb17b9d1850d878430f\n- llama.cpp：ggml 加入 TANH 反向传播（12:38） — 补齐算子梯度能力，为训练/微调侧实验提供基础。\n  https://github.com/ggml-org/llama.cpp/commit/55b2238be803a11835b20f4409e1af809895951d\n- llama.cpp 发布 b12755 构建（11:26） — 当日高频 nightly 构建之一，可用于快速验证上述 CUDA 与算子改动。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12755\n\nSource: https://huggingface.co/papers/2611.33144",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2611.33144",
+    "verified_at": "2026-11-26T05:02:48Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

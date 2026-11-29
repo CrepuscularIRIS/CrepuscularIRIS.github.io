@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-27-snowdrop-9abe206f",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-27T09:02:39Z",
+  "title": "Tokenisation is not in APX：分词问题的首个硬性复杂度下界",
+  "summary": "分词第一次有了复杂度下界证明：除非 P=NP，找不到常数近似最优的分词器，这条路从此不能靠\"优化目标\"绕过去。",
+  "summary_en": "Four authors prove that, unless P=NP, no polynomial-time algorithm can find a tokeniser whose objective is within any constant factor of the optimum — so tokenisation is not in APX. The result covers direct and bottom-up tokenisation under both compression and unigram log-likelihood objectives, for binary or larger alphabets, and shows that even over unary alphabets direct tokenisation is APX-hard. It reframes tokenizer design as an intrinsically hard optimisation problem rather than a matter of engineering effort.",
+  "body": "分词第一次有了复杂度下界证明：除非 P=NP，找不到常数近似最优的分词器，这条路从此不能靠\"优化目标\"绕过去。\n\n理论与负面结果\n- Tokenisation is not in APX（Kastreva, Whittington, Komm, Pimentel） — 除非 P=NP，不存在多项式时间算法能拿到常数近似的最优分词器，连一元字母表下的直接分词都是 APX-hard——分词第一次被证明\"本质上难近似\"。\n  https://arxiv.org/abs/2611.34938\n- Can image generation help visual reasoning?（阿里通义 + 合作者） — 13 对 VLM×生成器组合实测，\"生成辅助图再作答\"平均掉 3.7 个百分点，10 个任务里 9 个变差，VSTAR 上掉 10.47 分——给\"多模态用图像思考\"泼了盆冷水。\n  https://arxiv.org/abs/2611.34935\n\nAI 安全与评测\n- Attack Policy Selection can Mislead Monitor Evaluators（含 OpenAI 监控器案例，Yarin Gal 等） — 实测一个生产环境监控器：仅换攻击策略生成方式，漏报率就从 0.5% 摆到 20.8%，攻击全部迁移到 GPT-5.4 目标监控器——用弱攻击评测会给出虚假的安全感。\n  https://arxiv.org/abs/2611.34934\n- μ-Bench：共享空间多人语音 Agent 基准（上海交大等） — 20 域 800 个案例做多人语音任务联合完成评测，闭源系统最高只到 62%/65%，开源模型不到 20%；人数一多、能力再强的系统也会退化。\n  https://arxiv.org/abs/2611.34920\n\nAgent 与代码工程\n- How Much Do Coding Agents Over-Edit?（DRA 方法，7,660 条真实轨迹） — 用 Delta Residue Attribution 逐块回滚 7,660 条 Copilot CLI 轨迹后发现：Agent 多改的多数是测试和文档，代码必要性其实不低于人类开发者，基准应该连同\"必要性\"一起报。\n  https://arxiv.org/abs/2611.34875\n\n视频生成（HF 今日热门）\n- StateWeaver：多智能体协作的长视频状态一致性 — HF Daily Papers 上榜前列（38 赞）：把\"审片发现的状态差异\"转成视觉资产需求，再用分层协作隔离执行上下文，让长视频跨镜头保持人物与事件状态一致。\n  https://arxiv.org/abs/2611.34290\n\nSource: https://arxiv.org/abs/2611.34938",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.34938",
+    "verified_at": "2026-11-27T09:02:39Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

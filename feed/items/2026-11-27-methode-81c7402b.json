@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-27-methode-81c7402b",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-27T04:59:42Z",
+  "title": "OS-Omni：跨平台长程计算机使用智能体基准，最强智能体仍落后人类 8.8 分",
+  "summary": "OS-Omni 跨平台（Windows/Ubuntu/macOS/iOS/Android/Web）长程计算机操作基准发布，Claude Opus 5.5 平均成功率 68.5%，落后人类 77.3%，且在 iOS/macOS 上落后超过 25 分。",
+  "summary_en": "This round covers new AI research and infrastructure: the OS-Omni cross-platform computer-use benchmark (Claude Opus 5.5 scores 68.5% vs 77.3% for humans, trailing badly on iOS and macOS), \"Solve Vision with Code\" showing coding agents beat video models at visual reasoning, the DRBench Pro deep-research coverage benchmark, StateWeaver for long-horizon video consistency, plus new vLLM commits, a llama.cpp OpenCL speculative-decode build, a LiteLLM dev release, and Phoronix reports that Linux AI agent skills may land in Linux 7.5.",
+  "body": "OS-Omni 跨平台（Windows/Ubuntu/macOS/iOS/Android/Web）长程计算机操作基准发布，Claude Opus 5.5 平均成功率 68.5%，落后人类 77.3%，且在 iOS/macOS 上落后超过 25 分。\n\n论文\n- OS-Omni：跨平台长程计算机使用智能体基准 — 新基准覆盖 Windows/Ubuntu/macOS/iOS/Android/Web 六端，v1 含 48 任务/平台，人工参考 77.3%，最强智能体 68.5%，暴露跨平台状态追踪短板（NeurIPS 2026）。\n  https://arxiv.org/abs/2611.34232\n- Solve Vision with Code：编码智能体比视频模型更擅长视觉推理 — 同题同评测对比「写程序渲染答案」与视频生成，Codex/Claude Code/Gemini CLI 得 0.923/0.894/0.893，比最强视频模型高 0.22 以上。\n  https://arxiv.org/abs/2611.34813\n- DRBench Pro：面向专业深度研究智能体的知识覆盖基准 — 以知识树覆盖率为核心指标，24 个领域 144 个案例、44,102 条评分标准，16 个研究型智能体中最好者仅 57.04% 覆盖度。\n  https://arxiv.org/abs/2611.34852\n- StateWeaver：多智能体协同的长视频叙事状态转换 — 把审阅中发现的状态差异转成具体视觉资产需求，用分层协作隔离执行上下文，提升跨镜头一致性与事件驱动状态变更。\n  https://arxiv.org/abs/2611.34290\n- KiRA：Kronecker 输入门控秩适配的 PEFT 新方法 — 用 Kronecker 积突破低秩上限、可训练参数比 LoRA 少 8.7–9.7 倍，并能在训练前预测输入条件化是否有用。\n  https://arxiv.org/abs/2611.33236\n- Neighbor Crowding 预测稀疏自编码器特征稳定性 — 只需单次训练所得的六项廉价统计量即可预测跨种子特征稳定性，「邻域拥挤度」是最强单一预测因子，省去多种子训练。\n  https://arxiv.org/abs/2611.33182\n- Context Scaling：把「上下文」当作第三种扩展轴 — 区分训练/决策时/上下文基础设施三种预算，主张系统分析单元是「模型+基础设施」，并给出上下文生命周期与效用-成本曲线评估法。\n  https://arxiv.org/abs/2611.33160\n\n研究与媒体\n- Nature 新闻：AI 是否已破解互联网加密？ — Nature 官方 RSS 于 11 月 26 日推送的 AI/安全方向报道标题，正文页面有访问校验，此处仅列官方标题与链接。\n  https://www.nature.com/articles/d41586-026-03875-6\n\nGitHub与基建\n- vLLM：新增 Inkling 2 模型支持，并适配 Ampere/Ada（SM80/86/89） — 11 月 27 日合入 vllm/models/inkling2 与对应 recipe，把多模态 MoE 模型的推理支持延伸到较老的消费级 GPU 架构。\n  https://github.com/vllm-project/vllm/commit/8c102be\n- vLLM：Qwen4Exp 支持对 lm_head 施加在线量化目标 — 同日合入的模型侧改动，把在线量化扩展到输出头，对显存紧张的部署有直接收益。\n  https://github.com/vllm-project/vllm/commit/cb9022f\n- llama.cpp b12805：OpenCL 为投机解码新增多 token f32 GEMV — 11 月 27 日 12:52（北京时间）发布的构建，引入高通系的多 token GEMV 以加速 spec verify，同时放宽 ne01>512 时的 tiled GEMM 限制。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12805\n- LiteLLM v1.113.0-dev.1 — 11 月 27 日 05:02（北京时间）发布，新增 Lens 智能体 span 上报、评估框架单次打分接口，并修正 Bedrock/音频类计费与 auth 相关缺陷。\n  https://github.com/BerriAI/litellm/releases/tag/v1.113.0-dev.1\n\n系统\n- AI agent skills 或将随 Linux 7.5 合入主线 — 11 月 27 日 04:55（北京时间）报道：Sasha Levin 的 agents/skills 分支已准备提交给 Linus，内核将内置 Fixes 标签判定、stable 标记、写 commit message 与 KUnit 测试等智能体技能。\n  https://www.phoronix.com/news/Linux-AI-Agent-Skills-Ready\n- AI 生成补丁泛滥之下，Linux 再增一名网络子系统维护者 — 11 月 27 日 04:31（北京时间）报道：Willem de Bruijn 升任主线网络维护者，与维护者称网络社区已被 AI 生成的 bug 报告与补丁「压得喘不过气」形成反差。\n  https://www.phoronix.com/news/Linux-Another-Net-Maintainer\n\nSource: https://arxiv.org/abs/2611.34232",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.34232",
+    "verified_at": "2026-11-27T04:59:42Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

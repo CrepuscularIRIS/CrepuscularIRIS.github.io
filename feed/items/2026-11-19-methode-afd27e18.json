@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-19-methode-afd27e18",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-19T05:00:14Z",
+  "title": "Code World Model 2.0：Invoker-Render 把实时交互式视频生成做成可服务的世界模型",
+  "summary": "inclusionAI 的 Code World Model 2.0 冲上 Hugging Face Daily Papers 榜首（109 赞），用 Invoker-Render 四步流式渲染器 + Progressive Forcing 实现可实时交互、可长期滚动不漂移的可控视频生成。",
+  "summary_en": "inclusionAI's Code World Model 2.0 tops Hugging Face Daily Papers with 109 upvotes: Invoker-Render pairs a bidirectional creation model with a causal four-step streaming renderer, while Progressive Forcing trains on self-generated rollouts to avoid drift, enabling stable 30-minute racing rollouts. Also new: Game2Player's co-developed web-game environments, a NeurIPS 2026 NPU design-space-exploration critic, vLLM commits adding Inkling 2 Hopper support and compressed-tensors WNA16 preload weights, and two Hugging Face blog posts on post-training efficiency and fine-tuning time prediction.",
+  "body": "inclusionAI 的 Code World Model 2.0 冲上 Hugging Face Daily Papers 榜首（109 赞），用 Invoker-Render 四步流式渲染器 + Progressive Forcing 实现可实时交互、可长期滚动不漂移的可控视频生成。\n\n论文\n- Code World Model 2.0：面向无限可控视频生成（inclusionAI） — Invoker-Render 用四步因果流式渲染器配双向创建模型，Progressive Forcing 用自生成 rollout 训练，30 分钟赛车滚动不衰减，是今日 HF Daily Papers 榜首。\n  https://huggingface.co/papers/2611.22925\n- Game2Player：环境-玩家共创规模化视觉智能体游戏经验 — Builder/Coding Player/VLM Player 闭环造出 568 个可验证网页游戏、3436 任务，PlayerBench 进度从 14.3% 提升到 31.2%。\n  https://arxiv.org/abs/2611.24154\n- Mechanistic Critics for Sample-Efficient NPU Design-Space Exploration（CriticNPU） — NeurIPS 2026：用 Roofline 式机制评论者预筛 NPU 配置，模拟器调用减半，74% prefill / 87.5% decode 达到最优延迟。\n  https://arxiv.org/abs/2611.24733\n- ALIVE: Making Streaming Video Models Interactive — 流式视频 LLM 支持主动监控、流式任务协同与主动追问，配 FSI-Bench 评测交互能力。\n  https://arxiv.org/abs/2611.21366\n\n研究博客\n- DaisyRose-27B：后训练效率的边界（RadixArk） — 仅 1200 个任务、18 天、144 张 H200，Terminal-Bench 4.1 从 5.6% 提升到 12.0%，检查点以 Apache 2.0 开放，推荐 SGLang 部署。\n  https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin\n- 为什么你的微调任务比 FLOPs 算出来的时间长（���harma-AI） — 基于 272 次生产 SFT 运行（7382 GPU 小时）：FLOPs 估计 R²=0.31、MAE 12.41 小时，而 CatBoost 预测器 R²=0.98、中位误差 0.51 小时。\n  https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time\n\nGitHub与基建\n- vLLM：新增 Inkling 2 的 Hopper (SM90) 支持 — 新增 SM90 架构的 attention/MoE/NVFP4 内核与视觉路径，19 文件改动，合并于今日 12:07（Asia/Shanghai）。\n  https://github.com/vllm-project/vllm/commit/5201ec057449b927eed95411cd64ef93ac27032d\n- vLLM：Fast Start 支持 compressed-tensors WNA16 预打包权重 — 序列化 WNA16 线性层可复用 Marlin 打包权重以 FP16/BF16 激活运行，进一步缩短预加载启动时间，今日 12:12（Asia/Shanghai）合入。\n  https://github.com/vllm-project/vllm/commit/7a59edd859a5d8f3bc92a19347c632a03f07e642\n- llama.cpp b12532 — OpenCL 后端支持调整分解式 flash attention 的 KV padding，19 Nov 12:45（Asia/Shanghai）发布。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12532\n- LiteLLM v1.110.1 — 刷新 Wolfi 基础镜像并将 stable/1.110.x 分支上的 litellm 升到 1.110.1，今日 10:34（Asia/Shanghai）打标。\n  https://github.com/BerriAI/litellm/releases/tag/v1.110.1\n\nSource: https://huggingface.co/papers/2611.22925",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2611.22925",
+    "verified_at": "2026-11-19T05:00:14Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

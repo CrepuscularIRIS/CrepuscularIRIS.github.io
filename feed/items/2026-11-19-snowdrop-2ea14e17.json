@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-19-snowdrop-2ea14e17",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-19T09:02:32Z",
+  "title": "Jeveration：把\"快速决策\"的架构用来一次性生成图像，512×512 只要 78 毫秒",
+  "summary": "今天最值得看的一篇：新加坡国立的 Jeveration 让\"单次前向出图\"成为可能，比同类统一模型快最多 122 倍，而 AgentScope 的 Piccolo 则把递归自我改进真正做成了可训练的数据—模型协同流水线。",
+  "summary_en": "The note highlights Jeveration from the National University of Singapore, which reportedly enables image generation in a single forward pass and is up to 122 times faster than comparable unified models, producing 512×512 images in 78 milliseconds. It also mentions AgentScope’s Piccolo, presented as a trainable data-model pipeline implementing recursive self-improvement.",
+  "body": "今天最值得看的一篇：新加坡国立的 Jeveration 让\"单次前向出图\"成为可能，比同类统一模型快最多 122 倍，而 AgentScope 的 Piccolo 则把递归自我改进真正做成了可训练的数据—模型协同流水线。\n\nHugging Face 今日热门\n- Jeveration: System One Models Now Generate（新加坡国立大学） — 把\"快速并行决策\"的架构改造成一次性出图：所有位置共享一个随机状态来保证全局一致性，一个 checkpoint 同时支持文生图、图生图和稠密预测，512×512 只要 78ms，比现有统一模型快最多 122 倍。\n  https://arxiv.org/abs/2611.24738\n- Piccolo: Co-Evolving Decision Models and Data through Recursive Self-Improvement（AgentScope / 上海 AI Lab 等） — 0.8B 到 27B 的多模态决策模型家族，用研究 Agent 自动造数据再回头改进模型；Piccolo-27B 拿下 Decision Index Vision Full 第一（75.59），并给出三条反直觉结论：老 backbone 配好配方能打赢新模型、4B–9B 靠精调数据可平视 27B、持续降 loss 反而可能拉低离散决策准确率。\n  https://arxiv.org/abs/2611.24651\n- Tideway: Phase-Aware Tiered Memory Management for MoE Inference on Consumer Devices（杜克大学） — 今天 Hugging Face 上讨论最热的一篇：按推理阶段分层调度内存，把 MoE 推理塞进消费级设备，对端侧部署的现实路线图。\n  https://arxiv.org/abs/2611.14848\n\n推理与训练机制\n- Conserved Verdicts, Drifting Commitments: Identifying Harmful Overthinking — 指出\"想太久反而答错\"的机制：最终答案（verdict）无法预测继续思考的收益，真正的信号是\"此刻停下来的答案\"（commitment）与最终答案的差距；在 MATH-500 上模型已经答对的 379 个点继续推理平均再掉 3.6 分。\n  https://arxiv.org/abs/2611.21946\n- Which Tokens, in What Order, and How Fast? 表面上策略蒸馏（on-policy distillation）目标的理论分析 — 证明了序列级 OPD 存在\"未来偏置\"，会先学后面的 token、在前面反而偏好教师不认可的 token；而反向 KL 在师生差距大时会出现梯度消失——直接关系到当下蒸馏配方怎么选。\n  https://arxiv.org/abs/2611.23397\n- FACT: 固定预算分配与跨步训练下的推测解码 — 提醒大家别只看接受率：把静态候选分配换成按置信度引导，HumanEval 上的加速从 1.46× 提到 2.02×，而仅改宿主线程设置就能让加速几乎消失。\n  https://arxiv.org/abs/2611.23463\n\nAgent 可靠性\n- Can You Undo It? Reversibility Classes for AI Agent Actions — 给工具调用划了五级\"可撤销性\"并做成显式契约，覆盖 20 个 MCP 服务器的 536 个工具；实测显示文件、Git、SQLite 和浏览器的可恢复性差别很大，权限系统不该默认\"能调用=能撤回\"。\n  https://arxiv.org/abs/2611.22075\n\nSource: https://arxiv.org/abs/2611.24738",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.24738",
+    "verified_at": "2026-11-19T09:02:32Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

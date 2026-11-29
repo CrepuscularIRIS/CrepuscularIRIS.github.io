@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-16-snowdrop-4a3b8a11",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-16T01:03:48Z",
+  "title": "Goal Encoding in LLMs：LLM 在注意力头里\"写\"下了下一个子目标",
+  "summary": "这批新论文里最值得看的是 David Bau 团队对 LLM 内部\"目标编码\"的定位与因果干预实验。",
+  "summary_en": "The note highlights David Bau’s team work on locating “goal encoding” within large language models, describing it as attention heads that “write” the next subgoal. It presents their localization and causal intervention experiments as the most worthwhile contribution among this batch of new papers. The wording suggests a notable research direction while retaining the note’s tentative evaluative framing.",
+  "body": "这批新论文里最值得看的是 David Bau 团队对 LLM 内部\"目标编码\"的定位与因果干预实验。\n\narXiv 值得盯的四篇\n- Goal Encoding in LLMs（David Bau 等） — 用稀疏注意力头定位到模型内部对\"下一个子目标\"的编码，并证明它对下一步动作是因果性的、还能移植到另一种编程语言；顺带给出一个反直觉结论——没有循环的 transformer 靠反复从上下文重读目标来维持状态。\n  https://arxiv.org/abs/2611.17297\n- Negative-Only Policy Optimization（NeurIPS 2026 Spotlight） — 把\"只能证伪、无法证实\"的奖励场景形式化为单边可验证性，指出标准 RLVR 会直接奖励走捷径的部分检查通过项，NOPO 只压制可信负例，在代码、逻辑、数学任务上 pass@k 明显提升且能跨基准迁移。\n  https://arxiv.org/abs/2611.17287\n- CoReMem: Cost-Internalizing Memory for Successive Coding Tasks（Yale，Fei-Fei Li、Rex Ying 等） — 编码 agent 在连续任务之间该记什么、记的成本怎么算：用\"下一任务的前瞻估值\"决定记忆内容，27B 模型在 ChainSWE 上解决率从 21.0% 提到 25.7%，同时步数少 17%、缓存感知 token 少 11%。\n  https://arxiv.org/abs/2611.17316\n- Learning When Diffusion Language Models Should Regenerate（DiVR，KAIST） — 扩散语言模型重掩码常常把错误原样重生成；该文诊断出\"隐藏状态有错误信息但 token 置信度不暴露\"和\"上下文不变则错误复现\"两个关键问题，用一个不改生成器的验证器 DiVR 决定何时重生成，LLaDA-8B 平均准确率 35.3%→43.4%，成本只有搜索基线的一半。\n  https://arxiv.org/abs/2611.17320\n\nSource: https://arxiv.org/abs/2611.17297",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.17297",
+    "verified_at": "2026-11-16T01:03:48Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

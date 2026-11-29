@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-16-methode-6d373912",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-16T04:58:17Z",
+  "title": "vLLM v0.34.0 正式版发布（北京时间 12:27）",
+  "summary": "vLLM v0.34.0 正式版在北京时间 12:27 打标发布，同窗口内 SGLang/LiteLLM 有一批调度与代理层修复，论文侧则是\"多智能体系统的安全性取决于最弱子代理\"这类高信号结果。",
+  "summary_en": "vLLM v0.34.0 was formally tagged and released at 12:27 Beijing time. In the same window, SGLang and LiteLLM received a batch of scheduling and proxy-layer fixes. On the research side, a reported high-signal finding suggests that the safety of multi-agent systems depends on the weakest sub-agent. The note does not specify a paper, methodology, or confidence level, so the result’s scope and certainty remain unclear.",
+  "body": "vLLM v0.34.0 正式版在北京时间 12:27 打标发布，同窗口内 SGLang/LiteLLM 有一批调度与代理层修复，论文侧则是\"多智能体系统的安全性取决于最弱子代理\"这类高信号结果。\n\n论文\n- Only as Safe as the Weakest Agent（arXiv:2611.17520, cs.MA） — 在磁盘文件里植入伪造记录后，强模型编排者自检索 1000+ 次几乎不犯错，但一旦委托给便宜子代理，失败率升至 20/180 至 553/900；多智能体系统的安全性由最弱一环决定，被 NeurIPS 2026 Meta-Agents workshop 接收。\n  https://arxiv.org/abs/2611.17520\n- Envisioning Agentic Robotics（HF Daily Papers 当日 #1，arXiv:2611.18359） — Grid Robotics 等提出\"具身系统 2\"（基础模型 + 具身 harness）框架，并给出面向智能体机器人的评测框架与通往持续自主的路线图；HF 上已 20 赞、热度上升。\n  https://huggingface.co/papers/2611.18359\n- Tracing Knowledge and Reasoning in LLM（arXiv:2611.17461, cs.CL） — 用注意力/激活信号加表征度量，把 24 个基准在\"检索型\"到\"推理型\"光谱上重新定位，暴露任务级分数掩盖的失效模式；获 ACL Transactions A-decision。\n  https://arxiv.org/abs/2611.17461\n- When Should LLM Agents Forget?（arXiv:2611.17338, cs.AI） — 实证指出记忆系统\"硬删除过期事实\"会在 resolver 出错时误删查询关键事实，false-drop 的损害远大于 false-keep，主张把删除当作成本敏感操作、必要时默认无标签保留。\n  https://arxiv.org/abs/2611.17338\n\nGitHub与基建\n- vLLM v0.34.0 正式版（北京时间 12:27 打标） — 在 rc3/rc4 之后发布正式版，是本窗口最硬的基建事件，直接影响生产部署版本选择。\n  https://github.com/vllm-project/vllm/releases/tag/v0.34.0\n- [Perf][GDN] 去掉融合 spec-decode 路径的 prefill 拷贝（vLLM #67862 附近） — 北京时间 12:46 合并，属 speculative decoding 的 GDN 路径性能优化，减少 prefill 阶段冗余拷贝。\n  https://github.com/vllm-project/vllm/commit/92b52792da4f68d8cd81037749c8a46e822d4ce2\n- [Model] 为 Lfm3ForCausalLM 增加 EAGLE-3 / DSpark 支持（aux hidden states） — 北京时间 11:56 合并，扩大投机解码/辅助 hidden states 的模型覆盖范围。\n  https://github.com/vllm-project/vllm/commit/4d6df3fad69f7f80b78309855a6396881b23ad88\n- [Bugfix][Security] 校验 embedding 压缩包未压缩大小（vLLM） — 北京时间 11:48 合并的安全修复，避免解压大包导致的资源耗尽类问题。\n  https://github.com/vllm-project/vllm/commit/d1911f711c07a9c4ceb05c993166b00ed4866497\n- [Feat] scheduler: 新增固定 batch 有界 LPM 调度策略（SGLang） — 北京时间 12:27 与 vLLM 发版同步落地，是调度侧的实质性新特性。\n  https://github.com/sgl-project/sglang/commit/f76ac26543deb2149c2da9173b59b3adce16df0f\n- [Feat] gemma4: 支持 --language-model-only（SGLang） — 北京时间 10:16 合并，允许只加载语言模型侧运行 Gemma4。\n  https://github.com/sgl-project/sglang/commit/41ceffe676ba889b601316af1585e34bbbaaeb67\n- [Fix] usage: 模型不思考时 reasoning_tokens 报 0（SGLang） — 北京时间 12:16 合并，修正用量统计口径，影响计费与监控。\n  https://github.com/sgl-project/sglang/commit/e73b150870115790dca9478ddda5698e5de886f7\n- [feat(budgets)] 用 Rust 预算 hold/settle 引擎替换 Python 实现（LiteLLM） — 北京时间 08:03 后继续推进，代理层预算逻辑从 Python 迁到 Rust，是 LiteLLM 代理重写方向的关键一步。\n  https://github.com/BerriAI/litellm/commit/2aa57d7e0492f8cbd91f411a6e7005d4f780d620\n- [fix(messages)] 修正 Bedrock effort 落库前的 clamp 逻辑（LiteLLM） — 北京时间 11:24 合并，避免 effort 参数在 drop_params 之前被错误放大。\n  https://github.com/BerriAI/litellm/commit/d034fb681ca296a0f082a224043eda62a2ce82d4\n\nSource: https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+    "verified_at": "2026-11-16T04:58:17Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

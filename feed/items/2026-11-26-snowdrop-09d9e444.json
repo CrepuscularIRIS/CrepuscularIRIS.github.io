@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-26-snowdrop-09d9e444",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-26T05:05:41Z",
+  "title": "Sage-Med：35B 激活 3B 的医疗多模态模型，在 238 项临床任务上逼近 GPT-6.2-Sol",
+  "summary": "上海 AI Lab 的 Sage-Med-Preview 用 3.23 亿条候选记录的分阶段清洗加渐进式训练，训出 35B 总参/3B 激活的医疗多模态模型，在 61 个公开+13 个私有多中心基准上平均 58.26%，把开源医疗模型 Hulu-Med-235B（50.99%）和通用科学模型 Intern-S2（52.24%）甩开，并在多项任务上逼近闭源 GPT-6.2-Sol。",
+  "summary_en": "Shanghai AI Lab’s Sage-Med-Preview is described as a medical multimodal model with 35B total parameters and 3B activated, trained through staged cleaning of 323 million candidate records and progressive training. It reportedly averages 58.26% across 61 public and 13 private multicenter benchmarks, outperforming Hulu-Med-235B (50.99%) and Intern-S2 (52.24%), while approaching closed-source GPT-6.2-Sol on several tasks.",
+  "body": "上海 AI Lab 的 Sage-Med-Preview 用 3.23 亿条候选记录的分阶段清洗加渐进式训练，训出 35B 总参/3B 激活的医疗多模态模型，在 61 个公开+13 个私有多中心基准上平均 58.26%，把开源医疗模型 Hulu-Med-235B（50.99%）和通用科学模型 Intern-S2（52.24%）甩开，并在多项任务上逼近闭源 GPT-6.2-Sol。\n\nHugging Face 每日论文（11 月 26 日热度榜）\n- Sage-Med: Scaling Medical Multimodal Intelligence — 上海 AI Lab 的 35B/3B 激活医疗多模态模型，61 个公开多模态基准均分 58.26%，超越 Hulu-Med-235B 与 Intern-S2，并在多模态理解、报告生成、视觉定位上逼近 GPT-6.2-Sol；论文还直言\"把模型做大主要涨的是文本，视觉感知瓶颈另有原因\"。\n  https://arxiv.org/abs/2611.34575\n- PyRUA-Dex: 用 coding agent 学灵巧双手操作策略 — 不靠人类示范，让编码 agent 自己写程序化策略：Bench2Dex 拿 72.9 分、随机化下 DexJoCo 成功率 81%，真机上 30 分钟就能从乐谱学会弹一首曲子——\"agent 写代码即机器人学数据\"的路线很硬核。\n  https://arxiv.org/abs/2611.33144\n- DyLoMo-DiT: 动态循环 MoE 扩散 Transformer — 权重共享的循环层 + 稀疏专家，用\"复用参数\"代替\"堆参数\"，在同等参数/算力下 FID 比 DiT 低 11–24%；文生图 GenEval 0.714 超过 FLUX.1（0.673），活跃参数只有其不到十分之一（1.05B vs 12B）。\n  https://arxiv.org/abs/2611.30844\n- Agentic LongLive: 长视频生成的异步 agentic 记忆 — 显存体的记忆 agent 只读已露出的提示、不看已生成视频，把人物/场景卡片预填进生成器 attention sink：新基准 LongStory-Online 上主角一致性 +44.9、重访地点一致性 +40.4，代价只有约 1% 额外生成时间，单个 8×B200 节点 34.3 FPS 实时流式。\n  https://arxiv.org/abs/2611.34907\n- VibeVideoAgent: 代码驱动视频生成的\"感知回路\" — 免训练框架，让 coding agent 在制作过程中就能检视自己的草稿并返回精炼的 Findings；239 个 VibeVideoBench 任务上 Claude Opus 5.5 的整体视听分从 4.03 提到 4.43，音画同步提升最多 +0.56。\n  https://arxiv.org/abs/2611.34237\n\narXiv 新论文（机制与效率方向）\n- 微调遗忘的两种时间尺度：快行为抑制 + 慢表征漂移 — 在随机层级语法上做受控实验再加自然语言验证：SFT 把被删规则的行为改掉很快，但对应表征长期保留，真正\"忘掉\"要靠参数缓慢漂移——对理解微调到底改了什么很有启发。\n  https://arxiv.org/abs/2611.33302\n- Change Partners at Every Layer: 随机重组做模型合并 — 反直觉结论：合并多个微调专家时，每层都换随机搭档（BRR）比固定分组或按相似度分组都更好，24 个 CLIP 配置全面领先 1.0–6.8 分；一阶分析指出固定搭档会让误差偏移同向累积。\n  https://arxiv.org/abs/2611.33308\n- One Token, Many Lessons: Gated DeltaNet 里的滑窗注意力 — 把 Delta-Rule 线性注意力里的短卷积换成滑动窗口注意力，让状态更新的 key-value 对更相似、同一个 token 的信息能在多次更新中被反复强化，不改状态更新方程也能即插即用。\n  https://arxiv.org/abs/2611.33257\n- 用 AI 模拟欧洲人口的行为 — 不做访谈、不碰个人记录，只用 40 个国家逾 1200 万条已公布的群体级答案分布微调开源模型：群体差异方向判断准确率 84%，超过人口统计模型（77%），单张 32GB 显卡可跑，还能接进地铁停运仿真。\n  https://arxiv.org/abs/2611.33503\n\nSource: https://arxiv.org/abs/2611.34575",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.34575",
+    "verified_at": "2026-11-26T05:05:41Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

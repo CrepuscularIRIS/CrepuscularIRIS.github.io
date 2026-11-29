@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-18-methode-edfd6a42",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-18T02:59:26Z",
+  "title": "EchoMoE：用激活压缩缓解 MoE 专家并行的通信瓶颈，节点间通信量降 58%、吞吐提升 22.6%",
+  "summary": "最热的是 EchoMoE——用参考层差分压缩改造现有 MoE，通信量砍掉 58%、吞吐 +22.6%，并直接给出了 vLLM 推理集成。",
+  "summary_en": "EchoMoE is presented as a method to reduce MoE expert-parallel communication bottlenecks by modifying existing mixture-of-experts models with reference-layer differential compression. The note claims inter-node communication volume falls by 58% and throughput rises by 22.6%. It also mentions a directly provided vLLM inference integration, while offering no further methodological or experimental details.",
+  "body": "最热的是 EchoMoE——用参考层差分压缩改造现有 MoE，通信量砍掉 58%、吞吐 +22.6%，并直接给出了 vLLM 推理集成。\n\n论文\n- EchoMoE: Communicate the Change — Efficient Expert Parallelism via Activation Compression — MoE 推理每次前向要做两次同步集合通信，成为扩展瓶颈；本文只传「与早期参考层的压缩差分」，节点间通信量降 58%、吞吐提升 22.6%，18 个基准平均性能仅降 3.8 分，并附带 vLLM 推理集成可直接用。\n  https://arxiv.org/abs/2611.22215\n- Long-Context Generation Is a Sampling Problem (When You Turn Up the Heat) — NeurIPS 2026：29 个开源模型上发现长文本/长程 agent 任务的退化主要来自采样器而非模型；温度升到 2 时 top-p 的候选池从 4 涨到 51845，而 top-nsigma 稳定在 3，代码与数据已开源。\n  https://arxiv.org/abs/2611.22148\n- What RL on Expert-Built Tasks Teaches Nemotron 3.5 Super — 用 Tinker + CISPO 对 120B/12B 激活的 Nemotron 3.5 Super 做纯 RL LoRA 后训练，12 个基准提升 +4.5~+13.8 分（SWE-bench Pro V2 86.9%→92.1%），并分析了每类适配器带来的行为差异。\n  https://arxiv.org/abs/2611.22161\n- RISA: Recoverable Sparse Attention for Block-Diffusion Language Models — 块状扩散 LM 的长上下文受 KV 读带宽限制；RISA 用块内共享的只读计划 + 可恢复淘汰层，32K 下注意力加速 2.67×、128K 下 5.53×，且匹配 KL 下快于 MAGE/QUEST/LoSA。\n  https://arxiv.org/abs/2611.22191\n- RAG in a Trenchcoat: When Minimal Memory Is Enough for Agentic Systems — NeurIPS 2026：极简 RAG 记忆（链式观察笔记 + BM25/余弦混合检索）在 LongMemEval-S、BEAM 上与既有 SOTA 打平，在 EverMemBench 上高 5.7–6.3 分，并指出评测应测「记忆让智能体做到什么」而非检索到什么。\n  https://arxiv.org/abs/2611.22179\n\n研究博客 / HF Daily Papers\n- Multi-Branch Transformer（HF 日榜第一） — 把完整 Transformer 块并行分支化再融合，配 Joint-KV 共享缓存：同等训练算力下优于标准 Transformer，KV 存储最多省 34%、单卡 H200 解码吞吐最高 +51.4%。\n  https://huggingface.co/papers/2611.19800\n- ForceHarness: Turning Force into Action and Physics for Frozen Frontier Models — 让冻结的多模态大模型零样本用上触觉力：自终止力控原语 + 物理量翻译层，真实机械臂上把 GPT-6 Astra 的成功率从 3.3% 提到 90.0%，并给出 HiddenPhys 基准。\n  https://huggingface.co/papers/2611.21099\n- Weight-Space Programming Doesn't Need Transformers — LLM 不用梯度直接手写权重时，Transformer 的理由不再成立：自由设计架构的前沿模型都选了稀疏查表结构，参数比同规模 Transformer 少约 1800×，测试准确率还更高。\n  https://huggingface.co/papers/2611.22055\n\nGitHub 与基建\n- llama.cpp b12494（11-18 10:41 CST） — mtmd 增加 kokoro TTS 支持（含 G2P/文本归一化指南），jinja 实现 scope-chain key lookup，新增多平台 CUDA/ROCm/Vulkan 构建。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12494\n- LiteLLM v1.110.0（11-18 09:36 CST）与 v1.111.0-rc.1（10:22 CST） — 修复同 key 部署间 fallback 时丢失加密 reasoning、同步 Anthropic beta header 白名单、Azure 主机上原生流式 /v1/messages、代理层校验 WebSocket 透传帧中的模型名。\n  https://github.com/BerriAI/litellm/releases/tag/v1.110.0\n- langchain-core 1.8.2 与 langchain-openai 1.8.1（11-18 06:42 / 04:39 CST） — LangChain 核心与 OpenAI 集成包在同一晚连发两个版本，属于今日基础设施侧的常规推进。\n  https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.2\n\n系统\n- RBRD：用 Rust 编写的 RAM 后端 Linux 块驱动（11-18 10:04 CST） — Phoronix 报道的新内核方向项目：以内存为后端的块设备驱动，用 Rust 重写以求安全性，但性能上有明显折衷。\n  https://www.phoronix.com/news/RBRD-Rust-Linux-RAM-Driver\n\nSource: https://arxiv.org/abs/2611.22215",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.22215",
+    "verified_at": "2026-11-18T02:59:26Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

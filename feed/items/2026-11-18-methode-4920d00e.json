@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-18-methode-4920d00e",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-18T09:01:13Z",
+  "title": "TeleChat 到 Xing4：昇腾上训出 285B 智能体模型，登上 HF 今日榜首",
+  "summary": "Xing4 技术报告公布：285B 参数模型在 8192 张昇腾 910C 上完成预训练，配套 TeleGym 智能体后训练平台，成为 Hugging Face 今日热度第一。",
+  "summary_en": "According to the published Xing4 technical report, a 285-billion-parameter model was pretrained on 8,192 Ascend 910C chips. The work also introduces TeleGym, an agent post-training platform. The report says Xing4 became the most trending model on Hugging Face that day. These claims reflect the report’s stated results and rankings, whose details are not further substantiated here.",
+  "body": "Xing4 技术报告公布：285B 参数模型在 8192 张昇腾 910C 上完成预训练，配套 TeleGym 智能体后训练平台，成为 Hugging Face 今日热度第一。\n\n论文\n- TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks — Xing4 系列在 8192 张昇腾 910C 上完成 285B 参数预训练，稀疏激活+投机解码权衡算力与访存，并用 TeleGym 统一执行/评测/轨迹构建做智能体后训练；HF Daily Papers 今日第一。\n  https://arxiv.org/abs/2611.22115\n- FastFrames: Video Generation at Interactive Latency — 重做 VAE 解码与 KV cache 更新等环节，1.3B 版单张 B200 上 36ms/帧（28 RPS），画质追平慢 8 倍的 SOTA 模型。\n  https://arxiv.org/abs/2611.23226\n- π^4: A Foundation Model for 4D Scene Geometry and Motion — 从单图/视频等无标定观测统一恢复稠密几何、相机位姿与尺度并输出点轨迹，约 0.5B 参数单次前向即可处理上千张输入。\n  https://arxiv.org/abs/2611.23144\n- Language Models Can Rewrite Their Own Weights — 27B 模型无梯度、无训练地自诊断并改写自身权重，在预先固定的 490 道题上提升 6.6 分；能力随规模涌现，2B 完全失败。\n  https://arxiv.org/abs/2611.21885\n- Auditors Struggle to Catch Sabotage In End-to-End Transcripts of AI Safety Research — 人类审计员在安全研究记录中识别专家级破坏的 AUROC 仅 0.59，仅 17% 能定位具体破坏；最强前沿模型（AUROC 0.73）反超人类。\n  https://arxiv.org/abs/2611.21832\n- Self-Improvement Memory Enables Continual Recursive Self-Improvement — 为 harness 优化器引入记录理由与结果的“自改进记忆”，在跨基准/跨模型续跑中最终得分比仅复用 harness 平均高 2.36 分（p=0.003）。\n  https://arxiv.org/abs/2611.18856\n\nGitHub与基建\n- llama.cpp 90 分钟连发 b12500–b12504 — 15:08–16:32（北京时间）连发 4 个构建：b12500 用 fastdiv 去掉 conv2d 内积除法使长归约提速近一倍；b12502 让 CUDA 在 V100 上对 MoE 启用 MMQ。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12500\n- llama.cpp b12503：OpenVINO 后端大扩展 — 扩大模型支持、优化 NPU/GPU 与内存占用，并修复 SWA（滑动窗口注意力）掩码识别导致的图重编译问题。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12503\n\nSource: https://arxiv.org/abs/2611.22115",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.22115",
+    "verified_at": "2026-11-18T09:01:13Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

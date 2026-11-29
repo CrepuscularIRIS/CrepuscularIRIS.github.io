@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-20-methode-a0c418e6",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-20T08:59:27Z",
+  "title": "LightningMoBA：动态路由 + KV 中心执行把 MoBA 长上下文生成提速 1.2–1.6 倍",
+  "summary": "腾讯的 LightningMoBA 用动态路由 + KV 中心化所有权 + 运行时流水重叠重构 MoBA 稀疏注意力，在等 Top-16 保留率下端到端生成加速 1.20–1.60 倍，同时 vLLM 与 LiteLLM 今晚持续有 MoE/KV cache 层面的实质改动。",
+  "summary_en": "Tencent’s LightningMoBA reportedly restructures MoBA sparse attention using dynamic routing, KV-cache centralized ownership, and runtime pipeline overlap. At an equivalent Top-16 retention rate, it achieves a 1.20–1.60× end-to-end generation speedup. The note also says vLLM and LiteLLM continued receiving substantive MoE and KV-cache changes as of tonight, without providing further detail or confirmed status.",
+  "body": "腾讯的 LightningMoBA 用动态路由 + KV 中心化所有权 + 运行时流水重叠重构 MoBA 稀疏注意力，在等 Top-16 保留率下端到端生成加速 1.20–1.60 倍，同时 vLLM 与 LiteLLM 今晚持续有 MoE/KV cache 层面的实质改动。\n\n论文\n- LightningMoBA: Accelerating Mixture of Block Attention via Dynamic Routing, KV-Centric Execution and Runtime Pipelining（腾讯） — 用动态路由阈值替代固定 Top-k，KV 中心化所有权复用已加载 KV tile，Hopper 上流水重叠传输与 Tensor Core 计算；同等 Top-16 保留率下端到端生成加速 1.20–1.60 倍，RULER 均分从 74.42 升到 75.28。\n  https://arxiv.org/abs/2611.26268\n- CompoundingKernel: Self-Improving from Zero to First（Amazon Science） — 从零开始的 GPU kernel 搜索智能体，截至 2026-11-11 生成的 kernel 在 NVIDIA B200 的 SOL-ExecBench L1/L2/量化榜单均为第一，公开榜 209 题上比参考基线快 4.40 倍。\n  https://arxiv.org/abs/2611.19230\n- Global Importance Estimation for KV Cache Eviction（PRKV，NeurIPS 2026） — 在注意力诱导的转移图上跑 Personalized PageRank 估计多跳全局重要性，无需训练即可做 KV 淘汰，最高 90% 压缩率下仍保持与既有基线相当的任务表现。\n  https://arxiv.org/abs/2611.24969\n- Posterior Matching Distillation（NVIDIA） — 用指数重加权的后验均值匹配替代 reverse-KL，在 SDXL 与 FLUX.2 4B 上取得 4 步蒸馏方法中最好的 FID，且支持训练网格内任意步数采样。\n  https://arxiv.org/abs/2611.26629\n- InflEns: Game-Theoretic Data Allocation for Expert Specialization and Routing — 用位置博弈同时决定 LoRA 专家的训练权重与推理路由，无需训练门控即可定位有害行为到单个专家并只重训它，HarmBench 攻击成功率从 0.51 降到 0.02。\n  https://arxiv.org/abs/2611.25167\n- Some Memories Must Fade: Persistence and Decay of User Memories in Model Parameters — 把参数化记忆拆成\"存储+遗忘\"的 LoRA 记忆基质（k-hot 秩组合、带独立时间衰减）与轻量控制器，在长程用户轨迹上达到 86% oracle 表现，优于 CL 与 RAG 基线。\n  https://arxiv.org/abs/2611.25235\n\nGitHub与基建\n- vLLM：Quark static INT8 迁移到 MoE oracle（#58672） — 把 Quark 静态 INT8 MoE 路径并入统一 oracle，新增 fused_topk 空闲 rank 与 int8 MoE oracle 测试，+689/-142 行改动，是 MoE 量化路径的统一化一步。\n  https://github.com/vllm-project/vllm/commit/f8ff2135e5c9a1121e05c91820cfbdbe3d467427\n- vLLM：KV Cache 默认改用 lookahead，移除 EAGLE block dropping — 调整投机解码（EAGLE）在 vLLM 中的 KV 缓存管理默认行为，直接影响推测解码的显存占用与命中率。\n  https://github.com/vllm-project/vllm/commit/7fb48d1567305bb0b91cfbc4cdaf58776c03d778\n- vLLM：导出 Mamba ShortConv（LFM2/LFM3）prefill checkpoint — 为 Mamba/ShortConv 混合架构（LFM2、LFM3）导出 prefill 检查点，便于预填充阶段的复用与调优。\n  https://github.com/vllm-project/vllm/commit/e71492c206a8c17810090f5c6c9730e4d4e8a9cd\n- vLLM：新增 Inkling 2 Small 部署 recipe 与 Hopper(H200) 支持 — 把 Inkling 2 Small 接入 nightly 部署配方并补充 H200 硬件路径，属于新模型上线的运维信号。\n  https://github.com/vllm-project/vllm/commit/f7a4370530b73d81371d471285d1a1ffe006a11a\n- LiteLLM：数据库与 JWT 写入迁到 Rust 仓储层 — 审计日志、JWT 团队成员与 JWT 配置写入统一改走 Rust 仓储层（#52779/#52766），网关侧存储层正在从 Python 向 Rust 迁移。\n  https://github.com/BerriAI/litellm/commit/2d045c89e8d2fa61c6da0281d024cead3e9ce882\n- LiteLLM：预算支持自定义附加消费窗口 + Bedrock 工具调用参数扫描 — 网关新增可自定义的额外花费窗口（#52976），另有可选的 Bedrock 扫描工具调用参数与工具结果的护栏提交，属企业侧配额与安全能力增强。\n  https://github.com/BerriAI/litellm/commit/b608fa878fbf741199afd2445f602f08f6266173\n- llama.cpp b12560：webgpu 增加 COL2IM_1D 支持 — 今日 15:36（北京时间）发布的构建，补齐 WebGPU 后端的 COL2IM_1D 算子，对纯 WebGPU 推理路径是必要修补。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12560\n\nSource: https://arxiv.org/abs/2611.26268",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.26268",
+    "verified_at": "2026-11-20T08:59:27Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

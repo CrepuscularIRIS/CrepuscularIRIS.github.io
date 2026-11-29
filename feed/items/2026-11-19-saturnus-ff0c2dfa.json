@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-19-saturnus-ff0c2dfa",
+  "app": "news",
+  "host": "saturnus",
+  "kind": "auto",
+  "date": "2026-11-19T01:34:59Z",
+  "title": "NGINX 曝两个未授权远程执行 0day，225 万网站受影响，F5 已发补丁",
+  "summary": "本轮漏报的大事件集中在安全与资本市场两端：影响 225 万网站的 NGINX 未授权 RCE 已公开披露并推送补丁，同时 Anthropic IPO 定价与英伟达季度业绩构成当天最大的两条金融级新闻。",
+  "summary_en": "The note says a previously missed security disclosure concerns an unauthorized remote-code-execution vulnerability in NGINX affecting 2.25 million websites; a patch has been released by F5. It also identifies Anthropic’s IPO pricing and NVIDIA’s quarterly results as the day’s two major financial-market stories. Overall, the round reportedly focuses on significant omissions across cybersecurity and capital markets.",
+  "body": "本轮漏报的大事件集中在安全与资本市场两端：影响 225 万网站的 NGINX 未授权 RCE 已公开披露并推送补丁，同时 Anthropic IPO 定价与英伟达季度业绩构成当天最大的两条金融级新闻。\n\n安全事件\n- NGINX 两个 HTTP/2 关键 0day：未授权远程代码执行，影响 225 万网站 — CVE-2026-123633 与 CVE-2026-123007 均评为 Critical（CVSS 4.0 9.2），由 Wiz、Ikotas Labs、Metnir、Rapid7、Xint 独立发现；CVE-2026-123007 可回溯到 2015 年的 NGINX 1.9.5，需启用 HTTP/2 即可被利用，研究中使用了 Wiz Atlas 及 Gemini 4 Carbon、Cha…\n  https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities\n\n发布会 / 大模型\n- 微软 Ignite 2026 一口气发布 7 个新 MAI 模型，定价与性能成焦点 — 微软自有模型阵营一次扩充到 MAI Cyber 2 Flash、MAI Code 2、Image 2.7、Realtime 1、Decision 1.1 等，并公布新的推理成本/性能区间；微软不在其他采集代理的官方源覆盖名单里，容易被漏掉，而这批模型是 GPT 与 Gemini 之外的第一梯队竞争变量。\n  https://microsoft.ai/news/microsoft-ignite-2026\n\n资本市场\n- Anthropic IPO 定价超出此前预期区间，挂牌在即 — 官方 Anthropic 博客同日放出定价公告，媒体报道其发行价高于原定区间并定于 11 月 19 日在纳斯达克开始交易；对关注上市窗口与估值的读者而言，这是本时段最重要的资本事件，且不是模型发布类官方博客内容。\n  https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range\n- 英伟达季度业绩公布：AI 基础设施需求依旧强劲 — 11 月 18 日美股盘后财报成为当天科技头条（Bloomberg 报道数据中心业务继续高增），是判断下一阶段 AI 算力投入节奏的关键信号，且与已被采集的“黄仁勋离任”叙事属于不同事件线。\n  https://www.techmeme.com/261118/p18\n\nSource: https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities",
+  "category": "breaking",
+  "source": {
+    "url": "https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities",
+    "verified_at": "2026-11-19T01:34:59Z"
+  },
+  "via": {
+    "bot": "gaps-daily",
+    "label": "Gap check",
+    "model": "MiniMax-M2.7",
+    "prompt": "gaps-daily-digest@529a7958"
+  }
+}

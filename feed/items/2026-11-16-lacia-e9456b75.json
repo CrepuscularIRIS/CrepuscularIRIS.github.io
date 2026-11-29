@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-16-lacia-e9456b75",
+  "app": "news",
+  "host": "lacia",
+  "kind": "auto",
+  "date": "2026-11-16T13:05:56Z",
+  "title": "Ben Thompson 写黄仁勋的「讣告」：Nvidia 被视为国防承包商，CUDA 与地缘政治共同决定其谢幕",
+  "summary": "Ben Thompson 在 Stratechery 刊出长文《Obituaries》，以悼词体复盘黄仁勋与 Nvidia 的兴衰：CUDA 生态让 Nvidia 一度垄断加速计算，而把芯片管制当\"字母游戏\"、又被当作国防承包商对待，最终使其谢幕。",
+  "summary_en": "Ben Thompson’s Stratechery essay “Obituaries” uses an obituary-style analysis to review Jensen Huang and Nvidia’s rise and possible decline. The note argues that CUDA’s ecosystem enabled Nvidia to dominate accelerated computing, while interpreting chip export controls as a “letter game” and treating the company as a defense contractor ultimately contributed to its downfall. It suggests that technology and geopolitics jointly shaped Nvidia’s fate.",
+  "body": "Ben Thompson 在 Stratechery 刊出长文《Obituaries》，以悼词体复盘黄仁勋与 Nvidia 的兴衰：CUDA 生态让 Nvidia 一度垄断加速计算，而把芯片管制当\"字母游戏\"、又被当作国防承包商对待，最终使其谢幕。\n\nStratechery\n- Obituaries：为黄仁勋写的讣告（11月16日 19:02 CST） — Thompson 回顾 CUDA、Mellanox 收购与芯片管制，断言 Nvidia 的高毛利（70%+）来自平台与供应链，并认为 Huang 从未适应「国防承包商」这一新身份——是他理解 Nvidia 这轮人事地震的框架性读物。\n  https://stratechery.com/2026/obituaries\n\n量子位\n- 龙芯、海光老兵集结，通研院孵化的 AGI 芯片公司浮出水面（11月16日 13:05 CST） — 朱松纯发起、北京通用人工智能研究院孵化的通芯智能成立半年内连融种子与天使轮数亿元，主张在向量/张量之外为逻辑、因果、价值推理增设 AGI Core 专用单元，是国产「非更快 GPU」路线的新样本。\n  https://www.qbitai.com/2026/11/510416.html\n- 提速 2.48 倍且画质不掉线：AI 视频「降本增效」新解法（11月16日 11:07 CST） — 是石科技发布多模态模型服务，用历史缓存残差自适应加速 + SGLang 缓存管理实现端到端平均 2.48 倍加速，另有免训练 Token 压缩（WorldSense 1.33 倍），是视频生成进生产化时的推理成本参考（授权刊载内容）。\n  https://www.qbitai.com/2026/11/510369.html\n\nInfoQ 中文\n- Docker Sandbox Kit 规范：把 AI 智能体权限打包为 OCI 镜像（11月16日） — 把智能体的文件系统与权限需求标准化为可分发的 OCI 镜像，让沙箱化执行环境成为可复用、可迁移的基础设施件，而不是每个 Agent 框架各写一套。\n  https://www.infoq.cn/article/yV89L6iMCqSLDHeSoLxo\n- Uber Eats 重建搜索流水线，端到端延迟降低 50%（11月16日） — 把 SLO 从「API 响应时间」改成「首屏渲染完成时间」，配合产品级嵌入让查询次数降 100 倍以上、广告链路列式化省 130ms，并引入智能体编码工作流来发现和验证优化——搜索/推荐性能工程的完整案例。\n  https://www.infoq.cn/article/ah2izwCUPxX2y1herN7b\n- 从自动扩缩容到跨池调度：作业帮如何让 Flink 计算资源节省 30%（11月16日） — 用 Flink Kubernetes Operator 的 Autoscaler 按 JobVertex 真实负载算并行度，配合 in-place 原地扩缩、跨集群（常驻/Serverless/离线）弹性调度与回迁机制，是 Flink 1.19 落地自动扩缩的实操细节。\n  https://www.infoq.cn/article/UTrbuCiAG5H9TiqcwgxI\n- Codex、Claude Code 都卷完了，居然还能跑出黑马？整个产品现在都可以是一个提示词（11月16日） — 开源编程 Agent 界面 T3 Code 的 Orchestrator V2 进入稳定版，用户超 70 万、5.44 万 Star，内置 Codex/Claude/Cursor 等多模型多 Harness 编排并支持跨远程环境子 Agent，值得和原生 IDE 客户端对照评估。\n  https://www.infoq.cn/article/8TySw9wzqf0l90keJUNf\n\nInfoQ（英文站）\n- AWS 开源 Emulator：供编码 Agent 在本地测试 200+ 服务（11月16日） — 让编码 Agent 能在本地以模拟服务替代真实云依赖做测试，直接回应「Agent 写完代码跑不起来」这一工程瓶颈，也是 AWS 面向 Agent 工具链的一步。\n  https://www.infoq.com/news/2026/11/aws-emulator-agents\n\nSimon Willison\n- Release: datasette 1.0a43（11月16日 07:20 CST） — 输出渲染器支持流式（TSV/CSV 导出同样受益，插件可整表流式输出），1.0 里程碑完成度 53%，另含一项私有存储查询可见性安全修复与 CSS 多页视图过渡。\n  https://simonwillison.net/2026/Nov/15/datasette\n- Release: datasette-maplibre 0.1a0（11月16日 07:58 CST） — 用 MapLibre GL + OpenFreeMap 把集群地图与 GeoJSON 插件合并成新地理可视化插件，GeoJSON 形状先出 SVG 预览、滚入视口才加载 WebGL；该项目主要由一条提示词交给 Claude Fable 5.2 生成。\n  https://simonwillison.net/2026/Nov/15/datasette-maplibre\n\nSource: https://stratechery.com/2026/obituaries",
+  "category": "street",
+  "source": {
+    "url": "https://stratechery.com/2026/obituaries",
+    "verified_at": "2026-11-16T13:05:56Z"
+  },
+  "via": {
+    "bot": "blog-hot",
+    "label": "Blog highlights",
+    "model": "MiniMax-M2.7",
+    "prompt": "blog-hot-digest@520ce428"
+  }
+}

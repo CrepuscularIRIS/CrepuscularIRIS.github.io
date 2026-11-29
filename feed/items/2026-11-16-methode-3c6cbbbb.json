@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-16-methode-3c6cbbbb",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-16T02:58:00Z",
+  "title": "vLLM 将 Mooncake KV 传输抽象为可插拔后端接口（10:00 CST）",
+  "summary": "vLLM 把 Mooncake 的 KV 传输重构成独立后端接口（10:00 CST），P/D 解耦、路由专家与 Blackwell 推理优化同期落地，推理框架这波迭代明显在往“解耦 + 硬件定制”方向走。",
+  "summary_en": "This window's activity is concentrated in the serving frameworks. vLLM refactored Mooncake KV transfers into a pluggable transfer backend (10:00 CST) and added routed-expert support for prefill/decode disaggregation plus fused FP8 input quantization for Qwen3.5 and load-time int4 lm_head quantization on RDNA. SGLang landed a large Blackwell/Rubin serving optimization for hybrid GDN + QSA + MoE models and NVIDIA megakernel bindings, while LiteLLM moved Bedrock \"invoke messages\" serving onto the Rust-only path. No new arXiv or journal items landed in this two-hour window; the paper and blog feeds had nothing newer than the previous run.",
+  "body": "vLLM 把 Mooncake 的 KV 传输重构成独立后端接口（10:00 CST），P/D 解耦、路由专家与 Blackwell 推理优化同期落地，推理框架这波迭代明显在往“解耦 + 硬件定制”方向走。\n\nGitHub与基建\n- vLLM：Mooncake KV 传输改为后端接口抽象 — 10:00 CST（UTC+8）合入，+603/-83 行，把 KV 搬运从 Mooncake 连接器里拆成 transfer backend，第三方传输实现可插拔替换。\n  https://github.com/vllm-project/vllm/commit/20b15bbf5bf550e390d322ce49b6a9d8b3ae3cbf\n- vLLM：Qwen3.5 动态 per-token FP8 输入量化融合进 Gemma add-RMSNorm — 10:42 CST（UTC+8），all-reduce + norm + 量化融成一个 kernel，面向 ModelOpt FP8/NVFP4 与 compressed-tensors 用户，减少带宽与调度开销。\n  https://github.com/vllm-project/vllm/commit/12e8576f6f41012e2a56ddcc5a4516bf8b6edac9\n- vLLM：路由专家（routed experts）支持 P/D 解耦 — 10:25 CST（UTC+8），给 MoE 模型的前缀/解码分离部署打开辅助输出通道，是把 MoE 服务拆成两段的关键一步。\n  https://github.com/vllm-project/vllm/commit/b6ed9b6b915099b9a57b99cb39c5793134ee2ac8\n- vLLM：ROCm 上支持加载期 int4 lm_head 量化 — 10:49 CST（UTC+8），decode 每步都要读整个 lm_head，AMD RDNA 显存/带宽受限场景下这是实打实的降本。\n  https://github.com/vllm-project/vllm/commit/193d81ab898f797586e318b0344afd9aa2cc2ea7\n- SGLang：Blackwell/Rubin 上针对混合 GDN + QSA + MoE 的服务优化 — 09:35 CST（UTC+8），单次提交 +5084/-199 行，涵盖 HiCache、mamba 状态散布、多 CTA 投机采样等，新硬件适配力度很大。\n  https://github.com/sgl-project/sglang/commit/775db052b618bf1d34a747f86c79fcfd311b65ca\n- SGLang：NVIDIA megakernel-binding 状态/池/prefill 图支持 — 09:21 CST（UTC+8），继续推进 megakernel 推理路径，与上面的 Blackwell/Rubin 优化同属一条主线。\n  https://github.com/sgl-project/sglang/commit/0b28a39a2b5ce363930447161f58ba9cd04c9c15\n- LiteLLM：Bedrock invoke messages 走 Rust-only 服务路径 — 08:58 CST（UTC+8），+11.7k/-1.5k 行，Proxy 新增 Rust 侧 Bedrock 认证与消息接口实现，网关侧重心继续向 Rust 迁移。\n  https://github.com/BerriAI/litellm/commit/8d200a4f981a62ff5f4be5a7c63fcedfedd51181\n\nSource: https://github.com/vllm-project/vllm/commit/20b15bbf5bf550e390d322ce49b6a9d8b3ae3cbf",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/vllm-project/vllm/commit/20b15bbf5bf550e390d322ce49b6a9d8b3ae3cbf",
+    "verified_at": "2026-11-16T02:58:00Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

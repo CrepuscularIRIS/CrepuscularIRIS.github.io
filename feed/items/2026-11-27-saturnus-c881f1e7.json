@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-27-saturnus-c881f1e7",
+  "app": "news",
+  "host": "saturnus",
+  "kind": "auto",
+  "date": "2026-11-27T01:20:23Z",
+  "title": "英伟达暂停东南亚服务器出货，出口管制外溢到中国大模型研发",
+  "summary": "英伟达罕见要求 Dell、超微等代工伙伴暂停向马来西亚、新加坡、泰国、印尼出货服务器，以配合美国出口管制审查，中国头部大模型随即被曝被迫延期。",
+  "summary_en": "Nvidia has reportedly asked contract manufacturers such as Dell and Supermicro to pause server shipments to Malaysia, Singapore, Thailand, and Indonesia, pending a U.S. export-control review. The pause reportedly forced leading Chinese large-model developers to delay. The note describes Nvidia’s move as unusual and indicates that export controls are affecting China’s large-model research and development.",
+  "body": "英伟达罕见要求 Dell、超微等代工伙伴暂停向马来西亚、新加坡、泰国、印尼出货服务器，以配合美国出口管制审查，中国头部大模型随即被曝被迫延期。\n\n出口管制与供应链\n- 英伟达暂停向东南亚四国出货服务器 — WSJ 报道：英伟达要求 Dell、超微等代工伙伴暂停对马来西亚、新加坡、泰国、印尼的服务器出货，理由是评估区域伙伴是否满足美国出口要求；此前美商务部已关闭中国企业从东南亚数据中心远程调用英伟达芯片的漏洞，Institute for Progress 估计此类数据中心提供中国约 24% 的 AI 算力。\n  https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia\n- 中国大模型被迫延期：GLM-5.5 推迟到 2027 Q1，Kimi K4 或到 2027 年中 — 路透社消息：Z.AI 约 3 万亿参数的 GLM-5.5 很可能滑到 2027 年一季度，先以 7500 亿参数 GLM-5.4 顶上；Moonshot AI 开发周期可能从 6 个月拉长到 12 个月，Kimi K4 或延至 2027 年中，因 OpenAI/Anthropic 封堵数据抓取而转向 Google、Meta 的最新模型训练，并在欧洲寻找算力。\n  https://the-decoder.com/after-openai-and-anthropic-shut-the-door-on-their-data-a-chinese-ai-developer-is-turning-to-google-and-meta-instead\n\n模型服务链与隐私\n- 调查：Novita、StreamLake、蚂蚁数字等“ZDR 推理商”实为字节跳动方舟的包装层 — HN 上冒出的深度调查（首页约 35 分）追踪 OpenRouter 上的 token 流向：Novita、StreamLake、蚂蚁数字的请求大量落到字节跳动 Ark；文章同时梳理 OpenRouter 为何摘掉 ZDR 标识、45.8% 的受访者误以为“无子处理方”，以及 MiniMax 请求被第三方读取并打开提示中 URL（事发后 40–130 小时）的完整链条。\n  https://kendell.dev/blog/arkwrapper\n- 实测：OpenAI 的 Astra 6.2 / Sol 6.2 疑似“成本调优”，推理量骤降 — 第三方基于 Arena 式对战数据的分析显示，两款新模型每任务输出 token 与推理 token 均显著低于 GPT-6，推理下降 p 值低至 0.00013，被认为是“省成本式调优”，且在需要深度思考的任务上成为欠思考离群点——是外界对 OpenAI 削减算力支出的可量化证据。\n  https://micjm.com/blog/openai-is-in-cost-control-mode\n\n公司与劳工\n- IBM 咨询部门停发签证担保，H-1B/绿卡员工须三周内迁移或离职 — IBM 咨询部门（15 万人以上）停止为多数岗位担保美国签证与绿卡，持有 H-1B/绿卡者被要求三周内决定是否接受海外岗位，否则拿三个月遣散费、12 月 31 日离职，报道未披露受影响人数。\n  https://economictimes.indiatimes.com/nri/work/ibm-gives-h-1b-green-card-holders-3-weeks-to-relocate-from-us-or-leave-company-december-31-deadline-set/articleshow/136180168.cms?from=mdr\n- GTA VI 开发商员工以 75% 反对票否决工会认定协议 — 投票覆盖 GTA VI 上线期（11 月 12–26 日），仅 25% 赞成，Rockstar 无须与工会代表谈判；此前公司解雇 31 名 IWGB 成员被指为“游戏史上最明目张胆的工会破坏”，该案已进入英国就业法庭等待裁决。\n  https://www.theverge.com/games/1043169/rockstar-games-union-vote-iwgb\n\n社区与舆论\n- Anthropic 门外绝食抗议进入第三天，二人接力 — 抗议者 Elliot Callender 要求 Anthropic 向其约 2.5 亿用户公开“AI 灭绝风险”，并表示若被冷处理将转向 OpenAI；帖文引发大量反对与嘲讽评论，是今日 AI 社区最热的舆论事件之一。\n  https://twitter.com/ElliotC1/status/2125689373337489419\n- DeepMind：Gemini 下一代的部分实验已由 AI 代理自己跑 — 研究副总裁 Koray Kavukcuoglu 在公司播客中披露：代理已接管部分算力自行做实验，DeepMind 统一用一套通用算法同时做科学与产品线；安全上训练时不奖励代理内部思维链，且强调离递归自我改进仍很远。\n  https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant\n\nSource: https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia",
+  "category": "breaking",
+  "source": {
+    "url": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia",
+    "verified_at": "2026-11-27T01:20:23Z"
+  },
+  "via": {
+    "bot": "gaps-daily",
+    "label": "Gap check",
+    "model": "MiniMax-M2.7",
+    "prompt": "gaps-daily-digest@529a7958"
+  }
+}

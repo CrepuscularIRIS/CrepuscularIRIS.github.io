@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-25-snowdrop-2b05320a",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-25T05:05:43Z",
+  "title": "CoT-Proxy：不要老师的思维链也能蒸馏长程智能体，GPT-5.6 Luna 把 Qwen3-4B 的 AppWorld 成功率从 7% 拉到 48%",
+  "summary": "最新一批论文里最值得一看的是 CoT-Proxy——它证明闭源老师模型那条\"藏起来\"的思维链其实可以完全不要，只用动作轨迹就能把长程智能体的能力蒸过来。",
+  "summary_en": "The note highlights CoT-Proxy, suggesting that a closed-source teacher’s hidden chain of thought may be entirely unnecessary when distilling long-horizon agent capabilities; action trajectories alone may suffice. According to the title, GPT-5.6 Luna raises Qwen3-4B’s AppWorld success rate from 7% to 48%. It presents the work as one of the most noteworthy papers in a recent batch.",
+  "body": "最新一批论文里最值得一看的是 CoT-Proxy——它证明闭源老师模型那条\"藏起来\"的思维链其实可以完全不要，只用动作轨迹就能把长程智能体的能力蒸过来。\n\n今日 arXiv 新论文\n- CoT-Proxy: Cross-Format Transfer for Distilling Long-Horizon Policies — 学生模型的推理块直接留空，只学老师的动作，再用一段简短\"推理代理\"补上；蒸 Qwen3.6-27B 让 Qwen3-4B 在 AppWorld 从 7% 到 35%，蒸闭源的 GPT-5.6 Luna 更把 4B 拉到 48%、SWE-bench Verified 从 3% 到 28%——对拿不到 CoT 的一方等于打开了这条路。\n  https://arxiv.org/abs/2611.33148\n- OmniAct: One Policy, One Million Embodiments — 用运动学图直接条件化策略 procedurally 生成 100 万种可行机器人形态来训练；held-out 成功率 63%，远高于 pi 0.5 的 17.8%，在真实新机器人上约为次优方法的两倍，是\"通用机器人策略\"路线的一次硬核推进。\n  https://arxiv.org/abs/2611.33158\n- Language Models Steer on Injected Uncertainty Tokens, but Fail to Self-Monitor In Situ — 模型会顺从外部注入的不确定性 token 改变行为，却无法在真实情境中自发察觉自己的不确定——对\"AI 自我校准\"\"置信度可信度\"这类落地问题是个不太乐观的提醒。\n  https://arxiv.org/abs/2611.31228\n- Seeking in Space: Benchmarking Purposeful Active Exploration of Vision-Language Models — 把 VLM 会不会\"主动去看、去探索\"做成正式基准，指向空间推理里长期被忽视的一环：不是能不能答对，而是知道该看哪儿。\n  https://arxiv.org/abs/2611.31215\n- From Local Errors to System Failures: Modeling and Benchmarking Error Propagation in Multi-Agent LLM Systems — 把多智能体里的错误传播单独建模和量化，回答\"单个 agent 的小错怎么滚成系统级故障\"，对 agentic 系统的可靠性工程很实用。\n  https://arxiv.org/abs/2611.31063\n\nHugging Face Daily Papers 热榜\n- S-Mind: Internalizing Multi-View Geometry for Spatial Intelligence — 用少量\"空间 token\"把多视角几何内化进 MLLM，推理时比工具型 agent 快约 100 倍，平均准确率反超 GPT-6-Astra、Kimi-K3.1-Pro 等前沿通用模型（今日榜票数第一，21 票）。\n  https://arxiv.org/abs/2611.28649\n- Antom 3-in-1 Transformer: A Payment Foundation Model — 蚂蚁国际约 7B 参数、每任务激活 1.7B 的支付基础模型，统一序列/表格/图三种表示；在十亿级支付平台上四个多月线上实验把整体损失率相对 XGB-Online 降低 37.88%，是工业级\"预训练迁移\"少见的好数据。\n  https://arxiv.org/abs/2611.25403\n- PhyCoVE: Benchmarking Physical Counterfactual Video Editing across Diverse Material Dynamics — 533 个案例覆盖刚体/弹性/流体，评测七个开源与商用视频编辑模型：最好的模型也只复现了约七分之一的物理变化——现有模型能改\"长什么样\"，几乎改不了\"怎么演化\"。\n  https://arxiv.org/abs/2611.29184\n- Rewirable Circuits in Transformers with Loom Attention — 让 Transformer 每个 token 动态重连自己的电路（垂直注意力织入前序 head 输出），同 300B token、只多 2% FLOPs 就拿到 mHC 基线约 1.6 倍的下游增益，小模型打大模型的路子。\n  https://arxiv.org/abs/2611.30634\n- ACAP: Asynchronous Coding Agents for Efficient Robot Control — 把一个机器人组织成多个持久化 agent 的团队，加一个 hyper-agent 分配任务与协调依赖，72 次真机 rollout 平均时间成本降 28.2%，并开源了含观测、生成代码与反馈的数据集。\n  https://arxiv.org/abs/2611.31205\n- KMed-31B Technical Report — 面向医院本地部署的开源医学模型：用四类专精模型 + 多教师 on-policy delta 蒸馏合成，HealthBench Hard 非思考模式从 22.95 提到 41.87，在对比中 HealthBench Hard 未校正分最高。\n  https://arxiv.org/abs/2611.28719\n\nSource: https://arxiv.org/abs/2611.33148",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.33148",
+    "verified_at": "2026-11-25T05:05:43Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

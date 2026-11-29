@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-20-methode-210c1479",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-20T06:58:15Z",
+  "title": "GrepMem：只用「纯文本日志 + grep」做长时程 Agent 记忆，ContextBench 准确率 95–97%（有损基线最高 21%）",
+  "summary": "最热的是一篇用「随手丢弃、之后再 grep」替代向量检索记忆的 arXiv 论文：Qwen3.5-9B 强化学习后 ContextBench 达 95–97%，而有损压缩基线最高只有 21%。",
+  "summary_en": "An arXiv paper described as currently popular proposes replacing vector-retrieval memory with plain-text logs that can be discarded casually and searched later using grep. According to the note, after reinforcement learning, Qwen3.5-9B reaches 95–97% accuracy on ContextBench, while the best lossy-compression baseline reaches only 21%. These figures are reported, not independently verified here.",
+  "body": "最热的是一篇用「随手丢弃、之后再 grep」替代向量检索记忆的 arXiv 论文：Qwen3.5-9B 强化学习后 ContextBench 达 95–97%，而有损压缩基线最高只有 21%。\n\n论文\n- Forget Freely, Grep Later：无索引、无损的长时程 Agent 记忆（GrepMem） — 只用 append-only 纯文本日志 + 正则 grep，无需 embedding、检索索引或额外模型；Qwen3.5-9B 强化学习后 ContextBench 95–97%，有损基线最高仅 21%，且在准确率-成本 Pareto 前沿上。\n  https://arxiv.org/abs/2611.25123\n- Where the Tokens Go: Heat, Entropy and Error in Agentic Coding — 把编码 Agent 的 token 开销类比成软件热力学：约 80% 的 token 属于「改了又改回」的无用热量，可为按 token 计费的编码智能体提供新的成本分析工具。\n  https://arxiv.org/abs/2611.23375\n- HardwareDx：谷歌用于数据中心机器维修的图基础模型系统（NeurIPS 2026） — 已在谷歌生产环境部署，单模型跨 GPU/TPU 平台诊断硬件故障：GPU 平台停机时间降低 18.3%、TPU 降低 16.1%，QA 时间缩短 28.3%/25.1%。\n  https://arxiv.org/abs/2611.23398\n- GUARD：用遗憾引导稳定递归式自我改进 — 冻结基座模型 + 可编辑 harness 的无评分器闭环：用执行前自检与方向性遗憾只推进新破坏的行为，Soft-HURT 门控避免技能遗忘与记忆膨胀，并显著降低部署 token。\n  https://arxiv.org/abs/2611.23476\n- LLM Complexity：面向 LLM 推理的计算复杂度视角 — 证明「token 数 ≈ 经典时间复杂度」的类比不成立，改以准确率- token 曲线下面积定义难度度量，跨模型排序稳定，可用于生成既提升准确率又省 token 的 SFT 课程。\n  https://arxiv.org/abs/2611.24943\n\nHugging Face 每日论文\n- WeVisForensics：AI 生成视频的自进化检测智能体（腾讯，当日第一） — 主调查员智能体协调可自进化的视听取证子智能体，双时间尺度强化学习 DTPO；平均检测准确率 95.2%，比最强此前检测器高 9.0 个百分点，模型与数据已开源。\n  https://huggingface.co/papers/2611.21373\n- TuringSpace：用交互式 CAPTCHA 落地空间智能（Meta） — 125 个需点击拖拽的空间 CAPTCHA 全部程序化生成并可训练；GPT-6A 仍失败 25.9%、Kimi K3 失败 68.0%，微调 Qwen3.5-9B 后成功率由 1.6% 升到 33.1%。\n  https://huggingface.co/papers/2611.25387\n- Depth Pro 2：原分辨率、时序一致的公制单目深度（Apple） — 单一可扩展网络同时处理图像与视频、输出原生分辨率公制深度，在精度、边缘锐度、时序一致性上同时超越前作，并开放多档模型与权重。\n  https://huggingface.co/papers/2611.26603\n\nGitHub 与基建\n- llama.cpp b12558：修复高通 Adreno Vulkan 子群运算导致模型吐乱码 — 11 月 20 日 14:38（北京时间）发布：对高通专有驱动禁用 subgroupAdd，避免 ADD+RMS_NORM 融合路径产生错误范数，长 prompt 后模型输出游离 token；Adreno 850/ X2-90 后端算子测试全部通过。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12558\n- llama.cpp b12559：OpenCL 端为 f16 FlashAttention 折叠 GQA 头 — 11 月 20 日 14:56（北京时间）发布的小版本，面向移动/Adreno 端 f16 FA 路径的效率优化，来自高通作者的提交。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12559\n- LiteLLM v1.111.0-rc.3：修 Anthropic temperature=1 报 400 等一批问题 — 11 月 20 日 13:55（北京时间）发布，15 个 PR 修 11 项：修复去掉采样参数的 Claude 模型 temperature=1 返回 400、Responses API 流式重试重复计费、GPT-6.2 系统提示词未命中 prompt cache。\n  https://github.com/BerriAI/litellm/releases/tag/v1.111.0-rc.3\n- LiteLLM v1.109.3：向后移植的提示词缓存与鉴权修复 — 同一批修复回落到 1.109.3、1.106.12 与 1.108.13(LTS)：含 GPT-6.2 prompt cache 缺失、JWT key 映射需 5 分钟才生效、/key/info 可读取其他无用户 key 等安全修复。\n  https://github.com/BerriAI/litellm/releases/tag/v1.109.3\n\nSource: https://arxiv.org/abs/2611.25123",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.25123",
+    "verified_at": "2026-11-20T06:58:15Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

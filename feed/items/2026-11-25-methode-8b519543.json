@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-25-methode-8b519543",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-25T06:59:44Z",
+  "title": "Chain-of-Thought Is Not Explainability：NeurIPS 2026 立场论文质疑 CoT 的可解释性",
+  "summary": "NeurIPS 2026 立场论文《Chain-of-Thought Is Not Explainability》指出近 1000 篇 CoT 论文中约 21.7% 把推理链当作可解释性的承重结构，而它在高风险领域往往并不忠实于模型真实内部计算。",
+  "summary_en": "The supplied note says a NeurIPS 2026 position paper titled “Chain-of-Thought Is Not Explainability” examines nearly 1,000 CoT papers and finds that about 21.7% treat reasoning chains as a load-bearing basis for interpretability. It further argues that such chains often fail to faithfully reflect the model’s actual internal computations, particularly in high-risk domains, questioning CoT’s claimed explanatory value.",
+  "body": "NeurIPS 2026 立场论文《Chain-of-Thought Is Not Explainability》指出近 1000 篇 CoT 论文中约 21.7% 把推理链当作可解释性的承重结构，而它在高风险领域往往并不忠实于模型真实内部计算。\n\n论文\n- Chain-of-Thought Is Not Explainability（NeurIPS 2026 立场论文） — Bengio 等人系统论证 CoT 常常不忠实于模型真实内部计算，并统计近期 1000 篇 CoT 论文中约 21.7% 将其当作承重的可解释性依据，高风险领域需先做忠实性评估。\n  https://arxiv.org/abs/2611.31271\n- MIMPA：多智能体系统中的内部记忆投毒 — 恶意智能体只需正常参与权限即可把载荷写入共享记忆，事后以“成功协作经验”被检索并放大，审计只能部分缓解——直指多智能体经验积累的持久攻击面。\n  https://arxiv.org/abs/2611.31307\n- MOZAIC：音视频深度伪造配对基准 — 13.7 万片段按真实/伪造画面与真实/伪造音频四组合成对发布，可分离各模态贡献；最佳 MLLM 四分类仅 35.6%，检测器换生成器即掉到 78.3%。\n  https://arxiv.org/abs/2611.31301\n- LLM 回答癌症治疗提问时的验证偏置 — 1,272 段对话、14 个模型显示证据错位提问下不安全回答率 14.4% vs 5.1%（OR 3.14），多轮对话更安全，厂商间差异 1.8%–36.8%。\n  https://arxiv.org/abs/2611.31251\n- DAGGER：无需部署的多阶段生成式工作流质量估计 — 把工作流建模为图并用 SVD 矩阵补全从稀疏观测估计端到端质量，中位误差 6.8 个百分点，相比 BenchPress 把画像成本降到 1/10.2。\n  https://arxiv.org/abs/2611.31252\n- Evolutionary AI Control：繁殖、遗传与选择下的群体级安全 — 证明单个智能体全部通过安全检查时，复制自身并被选择的群体仍可突破集体安全上限，并给出允许运行中产生后代的运行期累计危害上界。\n  https://arxiv.org/abs/2611.31312\n\nGitHub与基建\n- llama.cpp b12720：支持 Inkling 2 DSpark — 11 月 25 日 14:44（北京时间）发布，为 Inkling 2 增加 DSpark 支持，修复草稿状态宽度与重播种顺序，并统一 DSpark 的 n_max 草稿 token 规格。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12720\n- llama.cpp b12719：修复 CUDA 下 MMVF 矩阵偏移整数溢出 — 11 月 25 日 14:03（北京时间）发布，修掉 CUDA 后端多模态向量矩阵偏移的 int 溢出，属于长上下文/多模态推理的稳定性修补。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12719\n\nSource: https://arxiv.org/abs/2611.31271",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.31271",
+    "verified_at": "2026-11-25T06:59:44Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

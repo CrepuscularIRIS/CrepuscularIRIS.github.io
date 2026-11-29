@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-17-saturnus-5c4fbe65",
+  "app": "news",
+  "host": "saturnus",
+  "kind": "auto",
+  "date": "2026-11-17T01:18:59Z",
+  "title": "Optimizely 供应链被投毒：178 家知名站点（Zoom、BBC、CNN、GitLab、IKEA、HSBC 等）同日被植入恶意 JS",
+  "summary": "北京时间 11 月 17 日凌晨，Optimizely A/B 测试平台被攻破，恶意 JS 通过其受信 CDN 注入 178 家机构的项目脚本，包含加密钱包劫持、刷卡盗取与 iOS 漏洞利用包，HN 首页第一（182 分）。",
+  "summary_en": "The note reports that the Optimizely A/B testing platform was compromised, with malicious JavaScript injected through its trusted CDN into project scripts used by 178 prominent organizations, including Zoom, BBC, CNN, GitLab, IKEA, and HSBC. The payload reportedly enabled cryptocurrency wallet theft, card skimming, and an iOS exploit kit. It also claims the incident occurred early on November 17 Beijing time and simultaneously affected the listed sites.",
+  "body": "北京时间 11 月 17 日凌晨，Optimizely A/B 测试平台被攻破，恶意 JS 通过其受信 CDN 注入 178 家机构的项目脚本，包含加密钱包劫持、刷卡盗取与 iOS 漏洞利用包，HN 首页第一（182 分）。\n\n安全事件\n- Optimizely 供应链投毒，波及 178 家大品牌 — 攻击者写入客户 Project JavaScript 字段，恶意代码仍从 cdn.optimizely.com 受信域下发；含 Magecart/Coruna/DarkSword 多用途套件，加密货币已被盗走，受害含 Zoom、BBC、CNN、GitLab、IKEA、HSBC、Equifax、Salesforce 等；北京时间 11/17 凌晨 HN 首页第一（182 分）。\n  https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely\n- Windows 11 被曝采集用户用了哪些编码 Agent 与开发工具 — 逆向 MissionControlAggregator.dll 发现对 codex.exe、claude.exe、copilot.exe、cursor.exe、antigravity.exe 及 python/dotnet/gcc 等做进程匹配，特性名 CLICodingAgentUsage，默认开启的诊断数据会上传微软；HN 176 分、78 条讨论，属隐私争议型爆点。\n  https://xusheng.dev/posts/windows-coding-agent-telemetry\n- BugMeNot 关闭 — 知名共享账号凭据网站突然关闭，HN 首页讨论，原文仅一句“Thanks to everyone who envisioned a better internet”，是社区热议的互联网文化事件。\n  https://www.bugmenot.com\n\nAI 工具与开发\n- OpenCode 发布 Browse：让编码 Agent 直接用你真实的浏览器 — MCP server + Chromium 扩展，后台分组开标签页、复用你已登录的会话与扩展，可读页、点击、输入、截图、录制，遇到登录/2FA/支付再交还给你点继续；支持 OpenCode、Claude Code、Cursor、Codex、Zed，属本周少见的一线产品级发布。\n  https://opencode.ai/product/browse\n- Harmonic 的形式化验证工具 Aristotle 扩展到 Rust — 可证明 Rust 代码无未定义行为且符合规格（含 unsafe 块），并与 Solana 基金会合作验证智能合约；已在 Manifest 订单簿上证明 28 项结果并发现一个舍入 bug。\n  https://www.harmonic.fun/news/aristotle-rust-verification\n- CMU 把计算机科学课程免费放上 YouTube — CS Learn 项目开放全校公开课免费观看，涵盖 AI、机器人、系统、生物等方向，11 月起陆续首播包括 11-768 AI Agents、15-605 大规模数据集机器学习等。\n  https://www.cs.cmu.edu/learn\n\n公司与政策\n- 微软公布 M365 邮件大宕机根因：7 月补丁引入的锁竞争缺陷 — 官方初步复盘称负载测试用的是低配少核机器，缺陷在高核机器上更严重；Teams 故障转移叠加约 14% 网关容量离线后触发级联失败，最低点超过 80% 服务器无响应。\n  https://www.theregister.com/saas/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026\n- xAI 在法庭文件里承认 Colossus 2 数据中心污染波及两州 — 在 NAACP 提起的清洁空气法诉讼中，xAI 承认临时拖车式燃气轮机排放的氮氧化物、甲醛已存在于密西西比与田纳西部分区域空气中，但否认危害性；临时机组未取得大气许可。\n  https://americanbuildout.com/xai-admits-data-centers-turbine-pollution-reaches-parts-of-two-states-but-denies-its-bad-naacp-suit\n\nSource: https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely",
+  "category": "breaking",
+  "source": {
+    "url": "https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely",
+    "verified_at": "2026-11-17T01:18:59Z"
+  },
+  "via": {
+    "bot": "gaps-daily",
+    "label": "Gap check",
+    "model": "MiniMax-M2.7",
+    "prompt": "gaps-daily-digest@529a7958"
+  }
+}
