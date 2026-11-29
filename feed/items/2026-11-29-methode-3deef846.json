@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-29-methode-3deef846",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-29T11:02:18Z",
+  "title": "vLLM 合入 MiniCPM5-15B-A2.5B MoE 支持，SGLang 补齐 NPU MoE 专家调度",
+  "summary": "vLLM 今日合入 MiniCPM5-15B-A2.5B（MoE）模型支持（新增 minicpm5_moe 模型实现），SGLang 同期为 NPU 端补上 MoE 专家放置调度（LPLB）。",
+  "summary_en": "According to the note, vLLM has merged support for the MiniCPM5-15B-A2.5B mixture-of-experts model, including a new minicpm5_moe implementation. In parallel, SGLang has added LPLB scheduling for placing MoE experts on NPUs. The note presents both developments as current merge and support updates, without providing further implementation details or timing beyond the current updates.",
+  "body": "vLLM 今日合入 MiniCPM5-15B-A2.5B（MoE）模型支持（新增 minicpm5_moe 模型实现），SGLang 同期为 NPU 端补上 MoE 专家放置调度（LPLB）。\n\nGitHub与基建\n- vLLM: 新增 MiniCPM5-15B-A2.5B MoE 支持 — 新增 minicpm5_moe 模型实现与注册表条目，MiniCPM 系列 MoE 架构首次进入 vLLM。\n  https://github.com/vllm-project/vllm/commit/77b42a2\n- SGLang: NPU 支持 MoE 的 LPLB 专家放置调度 — 把基于线性规划的专家位置调度（lplb solver）带到 NPU 后端，扩展 MoE 专家均衡能力。\n  https://github.com/sgl-project/sglang/commit/884b0b9\n- SGLang: 修正 Qwen-Image-2.1-Turbo 组件尺寸统计 — 区分 pipeline 设置与模型组件，使 all-resident 自动分层能正确按 Qwen-Image-2.1-Turbo 权重体量选层。\n  https://github.com/sgl-project/sglang/commit/0401773\n- SGLang: 复用 MiniMax-H3 分块 VAE 后验矩 — 重复图像编辑时复用未变空间块的 VAE 计算，减少扩散路径上的冗余解码开销。\n  https://github.com/sgl-project/sglang/commit/bae1c40\n- vLLM: 修复 Gemma 4 多模态 profiling dummy 的 token 预算 — 按真实 token 预算构造 profiling 假数据，避免 Gemma 4 视觉/音频路径的基准结果失真。\n  https://github.com/vllm-project/vllm/commit/01e456e\n- vLLM: Inkling 渲染器支持 image_pil 消息片段 — LLM.chat 传入的 PIL 图片现在与 image_url 一样渲染为图像标记，补齐多模态输入兼容性。\n  https://github.com/vllm-project/vllm/commit/27da62b\n- llama.cpp 发布 b12844（11月29日 18:02 CST） — 修正 gemma4 12B 的模型尺寸标签，附各平台（CUDA 12/13、ROCm、Vulkan、SYCL、NPU 等）构建产物。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12844\n\nSource: https://github.com/vllm-project/vllm/commit/77b42a2",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/vllm-project/vllm/commit/77b42a2",
+    "verified_at": "2026-11-29T11:02:18Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

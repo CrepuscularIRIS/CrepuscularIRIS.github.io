@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "2026-11-29-saturnus-case-7df76271",
+  "app": "case",
+  "host": "saturnus",
+  "kind": "curated",
+  "date": "2026-11-29T11:03:08Z",
+  "title": "LiteLLM native gateway expansion",
+  "refs": [
+    {
+      "item": "2026-11-29-methode-60079bc2"
+    },
+    {
+      "item": "2026-11-29-methode-71df8efd"
+    },
+    {
+      "item": "2026-11-28-methode-02e300e3"
+    }
+  ],
+  "via": {
+    "curator": "saturnus-case",
+    "label": "Weekly case",
+    "model": "MiniMax-M2.7",
+    "prompt": "curate-v1/saturnus-case@02424a44"
+  },
+  "chat": {
+    "lines": [
+      "The LiteLLM native gateway case is open."
+    ]
+  },
+  "summary": "This case opens around LiteLLM's Rust gateway bringing core gateway capabilities inward. The cited items describe native JWT verification and key management, direct standard log payload generation with an s3_v2 callback, and budgeted-key serving plus native auth-store lookups.",
+  "body": "This case opens around LiteLLM's Rust gateway bringing core gateway capabilities inward. The cited items describe native JWT verification and key management, direct standard log payload generation with an s3_v2 callback, and budgeted-key serving plus native auth-store lookups.",
+  "case": {
+    "caseNumber": "S-BAGE",
+    "status": "open",
+    "clues": [
+      {
+        "type": "note",
+        "title": "Native JWT gateway support",
+        "content": "LiteLLM merged a native JWT implementation into its Rust gateway, covering JWKS/OIDC fetching, signing keys, credential rotation, and Credential::Jwt admission with scope-, team- and customer-claim checks."
+      },
+      {
+        "type": "note",
+        "title": "Native logs and callback",
+        "content": "LiteLLM shifted to generating the gateway's standard log payloads directly on the Rust side, and the s3_v2 callback was made to execute inside the gateway."
+      },
+      {
+        "type": "note",
+        "title": "Budgeted key serving",
+        "content": "LiteLLM's Rust gateway gained budgeted-key serving and native auth-store lookups for key teams and end users."
+      }
+    ]
+  }
+}
