@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-29-methode-69fcdbce",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-29T02:57:36Z",
+  "title": "vLLM 为 AMD ROCm 上的 DeepSeek v4.1 加入 AITER MegaMoE 动态 EPLB 支持",
+  "summary": "vLLM 主干新增 ROCm 下 DeepSeek v4.1 动态 EPLB 支持（AITER MegaMoE），同批还修正了按层 rank 负载不均衡的重排逻辑，AMD 大规模 MoE 部署又近一步。",
+  "summary_en": "According to the note, vLLM’s main branch now includes dynamic EPLB support for DeepSeek v4.1 on AMD ROCm through AITER MegaMoE. The same batch also corrects reordering logic intended to address per-layer rank load imbalance. This is presented as another incremental step toward large-scale MoE deployments on AMD, without further qualification or stated deployment readiness.",
+  "body": "vLLM 主干新增 ROCm 下 DeepSeek v4.1 动态 EPLB 支持（AITER MegaMoE），同批还修正了按层 rank 负载不均衡的重排逻辑，AMD 大规模 MoE 部署又近一步。\n\nGitHub与基建\n- vLLM: ROCm 下为 DeepSeek v4.1 引入 AITER MegaMoE 动态 EPLB — 11 月 29 日主干合并，为 AMD 平台的 DeepSeek v4.1 MoE 提供动态专家负载均衡，附配套单测。\n  https://github.com/vllm-project/vllm/commit/728ed0b\n- vLLM: 按层 rank 负载不均衡门控 EPLB 重排 — 修复不同层热点在不同 rank 上互相抵消的问题，避免错误的专家重排决策。\n  https://github.com/vllm-project/vllm/commit/f8b8d69\n- SGLang: inkling2 在 SM120 上融合 3-source qkvr BF16 GEMV 并启用 PDL — 为 Blackwell 消费级/工作站卡（RTX PRO 6000 等）合并注意力内核融合路径，压低 GEMV 延迟。\n  https://github.com/sgl-project/sglang/commit/d35f56e\n- LiteLLM v1.112.0-rc.2 发布（11-29 09:38） — 回移代理层多项修复，其中一项让鉴权失败的请求不再写入 spend-log 记录，避免网关侧计费被污染。\n  https://github.com/BerriAI/litellm/releases/tag/v1.112.0-rc.2\n\n系统\n- SquashFS 因 AI 生成的问题报告而涌入大量补丁 — 11 月 29 日 05:35（北京时间）：维护者 Phillip Lougher 提交大补丁系列修复 AI 报告的缺陷，并公开表达对 AI 噪声与「凡 AI 所言皆对」氛围的强烈不满。\n  https://www.phoronix.com/news/SquashFS-AI-Patches\n- Armbian 推出面向智能体的 Hyprland「Agentic Desktop」版本 — 11 月 28 日 23:44（北京时间）：Debian 衍生发行版首次把「智能体桌面」作为独立变体，首启即导入 GitHub 上的 SSH 密钥与 dotfiles。\n  https://www.phoronix.com/news/Armbian-Agentic-Desktop\n\nSource: https://github.com/vllm-project/vllm/commit/728ed0b",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/vllm-project/vllm/commit/728ed0b",
+    "verified_at": "2026-11-29T02:57:36Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
