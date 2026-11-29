@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-29-methode-21be9015",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-29T04:57:31Z",
+  "title": "vLLM 在 RDNA4 上以原生 HIP 内核启用 Octave KV 注意力",
+  "summary": "vLLM 提交 dbec96b（11:26 CST）用原生 HIP 内核为 RDNA4 开启 Octave KV 注意力，是本窗口最值得关注的一条。",
+  "summary_en": "According to the note, vLLM commit dbec96b, recorded at 11:26 CST, enables Octave KV attention on RDNA4 using a native HIP kernel. The note characterizes this as the most noteworthy development in the current window, though it provides no further technical details, performance results, or independent confirmation of the implementation or its readiness.",
+  "body": "vLLM 提交 dbec96b（11:26 CST）用原生 HIP 内核为 RDNA4 开启 Octave KV 注意力，是本窗口最值得关注的一条。\n\nGitHub与基建\n- vLLM: RDNA4 上以原生 HIP 内核启用 Octave KV — 11:26 CST 合入 +8280 行，新增 csrc/attention/octave_rdna4 内核与 rocm_octave_rdna4 后端，并为 Qwen4-Exp 走 AMD QSA 路径，AMD 卡上长上下文注意力支持明显前移。\n  https://github.com/vllm-project/vllm/commit/dbec96b35c83b97e240b2b3e6932e58b47e569f6\n- SGLang: AMD 投机解码的无排序 top-p 与多行 softmax — 12:30 CST，新 Triton 采样内核用分块二分式 top-p 搜索替代排序，面向 HIP 投机验证路径，AMD 侧采样开销下降。\n  https://github.com/sgl-project/sglang/commit/ee36913c18c8c1ec5c2e57858cce38de82896c14\n- SGLang: GDN 前缀缓存检查点改从 Triton 内核的 fp32 状态取 — 12:10 CST，修正线性注意力（Gated DeltaNet）前缀缓存断点续算时精度状态来源的问题，涉及 mamba track_state dtype 单测。\n  https://github.com/sgl-project/sglang/commit/9461ed19030747c40dcfa00eb0f300575c37b8b2\n- SGLang: mem_cache 接管 Mooncake RDMA 提交 workaround — 11:22 CST，Mooncake 排队区间数与请求量成平方增长的临时限流被正式归属并收窄错误类型，分布式 KV 存储路径更可控。\n  https://github.com/sgl-project/sglang/commit/6a9576db47ef2e76b22a7ae4239168354b19f2c5\n\nSource: https://github.com/vllm-project/vllm/commit/dbec96b35c83b97e240b2b3e6932e58b47e569f6",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/vllm-project/vllm/commit/dbec96b35c83b97e240b2b3e6932e58b47e569f6",
+    "verified_at": "2026-11-29T04:57:31Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
