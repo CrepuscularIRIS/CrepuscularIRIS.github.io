@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-29-methode-84b6e59f",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-29T01:04:27Z",
+  "title": "SGLang 支持流水并行 prefill 的 prefill_complete 完成信号",
+  "summary": "SGLang 在 PD 分离中打通流水并行 prefill 的完成信号（11-29 08:46 CST），而 LiteLLM 在 08:53–08:54 连发 v1.111.1 与 1.108.21 LTS 两个版本。",
+  "summary_en": "The note reports that SGLang connected the completion signal for pipeline-parallel prefill in PD disaggregation, timestamped November 29, at 08:46 CST. It also states that LiteLLM released two versions—v1.111.1 and 1.108.21 LTS—at 08:53 and 08:54, respectively, on the same date. The note does not specify whether the information is draft or auto-generated, nor flag any details as uncertain.",
+  "body": "SGLang 在 PD 分离中打通流水并行 prefill 的完成信号（11-29 08:46 CST），而 LiteLLM 在 08:53–08:54 连发 v1.111.1 与 1.108.21 LTS 两个版本。\n\n论文\n- Knowledge-Base Gradient Descent: Self-Structuring Learning through Question Answering — arXiv:2611.34841（cs.AI，11-25 提交）。把「用问答自动构建/改写知识库结构」形式化为对候选结构编辑求导的梯度下降：每轮诊断答案与当前知识库的差异、提出一次结构编辑、重建知识库，损失下降才保留，实验显示图谱 schema 在所有文档上 Answer F1 提升。\n  https://arxiv.org/abs/2611.34841\n- On the Tragedy of the Commons in Heterogeneous Distributed Resource Allocation — arXiv:2611.33172（cs.MA，11-26 列入新稿）。给出异构分布式资源分配中「公地悲剧」的分布式纳什均衡与社会最优分配的闭式刻画，并证明 Price of Anarchy 可无界，再提出惩罚式激励机制缓解过载。\n  https://arxiv.org/abs/2611.33172\n- Soft Decentralized Expected SARSA: Equilibrium Selection via Gradual Adaptation — arXiv:2611.33228（cs.MA）。在去中心化 Q-learning 上保留持续探索、渐进更新动作价值，证明其收敛到 ε-贪心纳什均衡，并指出软更新会改变均衡吸引盆——本质是均衡选择机制。\n  https://arxiv.org/abs/2611.33228\n\nGitHub与基建\n- SGLang：disaggregation 支持 pipeline-parallel prefill 的 prefill_complete — commit de631c3，2026-11-29 08:46 CST（NVIDIA 提交，PR #45337）。让 transfer worker 在流水并行 prefill 场景下正确回报 prefill_complete 的 Success，是 PD 分离调度更完整的一步。\n  https://github.com/sgl-project/sglang/commit/de631c3be6a2245d76c774d0e5d30cbedf0ffc89\n- LiteLLM v1.111.1 — 2026-11-29 08:54 CST 发布，与 LTS 版几乎同时上线，属本窗口内最新的网关侧版本更新。\n  https://github.com/BerriAI/litellm/releases/tag/v1.111.1\n- LiteLLM 1.108.21 (LTS) — 2026-11-29 08:53 CST 发布，长期支持分支同步维护，生产环境可跟进。\n  https://github.com/BerriAI/litellm/releases/tag/v1.108.21\n- LiteLLM v1.113.0-dev.2 — 2026-11-29 02:33 CST 发布，下一主线的开发版预览。\n  https://github.com/BerriAI/litellm/releases/tag/v1.113.0-dev.2\n- vLLM：对齐 deepseek-recipe，DeepSeek v4.1 特殊 token 按纯文本处理 — commit 6cddaa4，2026-11-29 05:06 CST（AMD 侧提交，PR #68468）。当特殊 token 出现在用户消息或读取内容中时不再当作特殊 token，直接影响 DeepSeek v4.1 的输出正确性。\n  https://github.com/vllm-project/vllm/commit/6cddaa4dd48c6494433765f318ff6efcbc5e9be0\n- vLLM v0.34.1rc0 发布 — vLLM 新一轮候选版标签上线，升级前建议在测试环境验证。\n  https://github.com/vllm-project/vllm/releases/tag/v0.34.1rc0\n- llama.cpp b12843 — 2026-11-29 06:35 CST 发布的最新构建版本，同批还有 b12842/b12840/b12839 等密集滚动发布。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12843\n- llama.cpp b12836：HIP few-row MMQ with WMMA for RDNA3.5 — 2026-11-28 20:27 CST 发布（PR #32224），针对 RDNA3.5 的少行 MMQ 走 WMMA 路径，属于消费级 AMD 卡推理性能的实际优化。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12836\n- Ollama v0.40.20-rc0 — 本地推理运行时的新候选版发布，本地跑模型的开发者可关注。\n  https://github.com/ollama/ollama/releases/tag/v0.40.20-rc0\n\nSource: https://github.com/sgl-project/sglang/commit/de631c3be6a2245d76c774d0e5d30cbedf0ffc89",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/sgl-project/sglang/commit/de631c3be6a2245d76c774d0e5d30cbedf0ffc89",
+    "verified_at": "2026-11-29T01:04:27Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
