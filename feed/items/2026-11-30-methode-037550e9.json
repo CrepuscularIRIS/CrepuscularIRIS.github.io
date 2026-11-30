@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-30-methode-037550e9",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-30T09:02:36Z",
+  "title": "EponaX 登顶 Hugging Face 日榜第一：把驾驶世界-动作模型真正部署到车上",
+  "summary": "HorizonRobotics 的 EponaX 以 81 赞空降 HF 今日论文榜首——训练时预测未来外观与几何、车上只保留轨迹规划，在约 240 公里城市道路上维持 10Hz 规划。",
+  "summary_en": "A draft brief says HorizonRobotics’ EponaX reached the top of Hugging Face’s daily paper chart with 81 likes. The model predicts future appearance and geometry during training, while retaining only trajectory planning for deployment in vehicles. According to the note, it maintained 10 Hz planning over roughly 240 kilometers of urban roads, though these details are not independently verified here.",
+  "body": "HorizonRobotics 的 EponaX 以 81 赞空降 HF 今日论文榜首——训练时预测未来外观与几何、车上只保留轨迹规划，在约 240 公里城市道路上维持 10Hz 规划。\n\n论文\n- EponaX: Recipes for Training and Deploying World-Action Models in the Real World — HF 今日第一（81 赞，11:55 前后上榜）；训练时预测未来场景与几何、车上只留轨迹规划，NAVSIM v2 达 91.8 EPDMS navt，实地约 240 公里维持 10Hz。\n  https://huggingface.co/papers/2611.35081\n- TRACE: Tool-Relevance-Aware Cache Eviction with Conformal Guarantees for Agentic Inference — Agent 多工具时 schema 占 KV cache 前缀 77%~86%，按工具相关性保留可省 3.9~6.2 倍，并给出首个无分布假设的任务成功率损失证书。\n  https://arxiv.org/abs/2611.34954\n- Toward Social World Models: Emergent Stories and Playable Cinematic Worlds (Zoooo-WM) — Zoooo 团队（Lvmin Zhang 等）提出长时程社会演化+显式状态控制+多智能体交互的持久虚拟社会世界模型，面向可玩电影与游戏。\n  https://arxiv.org/abs/2611.35062\n- Trident: A Tri-LLM Architecture for Securing Dynamic Agentic AI Systems — 针对间接提示注入，用三模型架构做 agent 侧安全防护，是当下 agent 安全的高热方向。\n  https://arxiv.org/abs/2611.35150\n- Keeping the Agent Out of the Hot Loop: Self-Healing DFT Workflows Across HPC Centers (LeDFTBuddy) — AGENT4SC 收录：LLM agent 只读观测+出 PR，确定性外环自愈，示范 agent 不进生产热路径的正确工程姿势。\n  https://arxiv.org/abs/2611.34958\n- MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds — HF 日榜上升条目（12 赞），面向可编程世界的 agent 原生 3D 基础栈。\n  https://arxiv.org/abs/2611.36484\n- ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision — galbot 提出反向训练路径（动作→语言→视觉）提升全身智能，是具身 VLA 训练的新思路。\n  https://arxiv.org/abs/2611.37854\n\nGitHub与基建\n- llama.cpp b12858 夜间构建发布 — 北京时间 11-30 16:27 发布，紧接 b12857（15:54）、b12859（15:39），连续 nightly 含 CUDA 12.8/13.5 构建。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12858\n- ggml: clean up FA bias API — 15:39 合并：flash attention bias API 泛化为支持 dense 与 indexed bias，统一 CPU/CUDA/Vulkan 校验，为 DeepSeek-V4.1-Flash 类模型铺路。\n  https://github.com/ggml-org/llama.cpp/commit/aa631e031e8043809cc9e79ad0a1488dcd80c4db\n- SGLang: 统一 fused all-reduce 内核为 push/pull 模板 — 北京时间 16:55 合并，通信内核模板化重构，减少多卡 all-reduce 路径分叉。\n  https://github.com/sgl-project/sglang/commit/352956dc34f60d5be06cda7a2a8838034ed5b6de\n- vLLM: 导出 FlashInfer KDA 内部 prefill checkpoints — 北京时间 16:12 合并，KDA 注意力 prefill 阶段可观测性提升，便于性能调优。\n  https://github.com/vllm-project/vllm/commit/5c71eb4fe3598949626d9195facdf37d84c020e5\n- LiteLLM: 流式 Messages usage 支持 cost 字段 — 北京时间 16:35 合并，网关流式响应可直接带出成本计费字段，并支持 x-litellm-include-cost-in-streaming-usage 头。\n  https://github.com/BerriAI/litellm/commit/432555dc9720473d55ad596e1a7cdb299eab230b\n\nSource: https://huggingface.co/papers/2611.35081",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2611.35081",
+    "verified_at": "2026-11-30T09:02:36Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

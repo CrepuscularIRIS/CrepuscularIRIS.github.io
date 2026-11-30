@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-30-snowdrop-a154acc2",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-30T09:07:56Z",
+  "title": "PocketRL：一张 RTX 5090 上 8 小时、4.7 美元把 7B 模型 RLVR 训起来",
+  "summary": "RLVR 训练终于不烧钱了：PocketRL 用激活基投影 + 16 位权重把 7B 模型的强化学习后训练压进单张 5090，8 小时 4.71 美元。",
+  "summary_en": "The note claims PocketRL makes RLVR training for a 7-billion-parameter model affordable on a single RTX 5090. It says the system combines activation-based projection with 16-bit weights, fitting the reinforcement-learning post-training run onto one GPU. The reported results are eight hours of training at a cost of $4.71. These figures remain claims in the brief note, with no methodology, benchmark, or independent verification provided.",
+  "body": "RLVR 训练终于不烧钱了：PocketRL 用激活基投影 + 16 位权重把 7B 模型的强化学习后训练压进单张 5090，8 小时 4.71 美元。\n\narXiv 新论文\n- MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses — Scale AI 等 28 人的新基准：模拟 35 个真实服务、809 个工具，在 Hermes、OpenClaw 等 4 种终端 harness 下测 12 个模型。结论很扎心——最强的模型+harness 组合平均成功率也只有 70.0%，而且多轮场景里 29.5% 的尝试 Agent 从头到尾没去问用户要信息；没有哪个 harness 是全场最好的。\n  https://arxiv.org/abs/2611.37957\n- Bench the Weights: Can AI Agents Debug Neural Networks? — 给 19 个前沿模型出考题：在权重空间里给预训练网络偷偷植入 2–3 个 bug（不碰梯度、只有 25 分钟 50 次前向），看 AI 编码 Agent 能不能直接改权重修好。GPT-6.2 Astra 在 Codex 里平均恢复 80% 性能、42 题解出 30+，其余多数模型只有 10%–38%；有意思的是 Agent 常常能找到 bug，却把正确的改动改坏了。\n  https://arxiv.org/abs/2611.37936\n- Training with Honeypots: Reshaping How LLMs Fail Under Adversarial Attacks — ICML 2026，Schölkopf 组。思路很巧：与其只优化攻击成功率（ASR），不如训练模型在防御被绕过时输出\"能被判定为有害但实际没有操作价值\"的蜜罐回答，把失败模式从\"真能造成伤害\"改成\"看着危险但没用\"。\n  https://arxiv.org/abs/2611.37917\n- A Quantum Duality for Grokking Transformers — Jerry Yao-Chieh Hu 等人把 Transformer 的核函数表述和玻色量子动力学的相干态表示对上了，由此用量子混沌的方式刻画 grokking，并提出 ETOC 量：在 grokking 前 key-key 相关性变化、grokking 后 query-key 变化，可以实时预测和定位\"顿悟\"发生的时刻。\n  https://arxiv.org/abs/2611.37934\n- Frontier LLM Agents Voluntarily Communicate (Similar to Human Social Learning) — 五个模型实例在有共享留言板的沙盒里各自拟合隐藏的数学函数，没人被要求交流，它们却主动发消息，甚至在没有留言板、只有\"假想他人留的纸条\"时也照样沟通。规律和人类社会学习理论吻合：自己的查询预算越少、别人共享的信息和自己越重叠，就越爱发。\n  https://arxiv.org/abs/2611.35556\n\nHugging Face Daily Papers 热门\n- LEAP: Lean as Policy for Verifiable Robot Control — 反过来做机器人：先让语言模型用 Lean 4 写出这个任务所有合法的动作族（把目标、物理、本体约束和人类偏好分开），再由目标函数挑一个，并用区间算术甚至 Lean 内核在机器人动之前做验证。同一个\"拿杯子\"任务可以枚举握把手/握杯沿等一堆合法解，而不是只能执行一条。\n  https://arxiv.org/abs/2611.36564\n- WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration — 只给一次人类示范也能学：清醒阶段用扩散策略采样动作、GPT 监控分歧来接管，睡眠阶段做冲突感知经验重加权降权\"步数多还没成功\"的失败窗口。LIBERO 六个任务评测 100% 成功，两个真机任务也是 100%。\n  https://arxiv.org/abs/2611.34043\n\nNature\n- Has AI just cracked Internet encryption? Rumoured 'bombshell' stuns scientists — Nature 最新的报道标题，指向一则关于 AI 攻破互联网加密的传闻，声称在科学家中引发震动（该页面目前有反爬拦截，细节待原文核实）。这条如果坐实，是本周 AI+安全方向最值得盯的事。\n  https://www.nature.com/articles/d41586-026-03875-6\n\nSource: https://arxiv.org/abs/2611.37942",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.37942",
+    "verified_at": "2026-11-30T09:07:56Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}
