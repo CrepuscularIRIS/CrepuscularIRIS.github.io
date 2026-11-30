@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-30-methode-44753665",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-30T02:58:48Z",
+  "title": "SuperNav-1.5 登上 HF 今日论文榜首：让导航智能体自己建结构化空间记忆",
+  "summary": "浙大 zju3dv 的 SuperNav-1.5 刚以 8 赞登顶 Hugging Face 今日论文第一（北京时间 11-30 10:47 刚上榜），用「区域分割占据图 + 智能体自维护记忆节点」解决跨会话导航的地图复用问题。",
+  "summary_en": "The note reports that Zhejiang University’s zju3dv team’s SuperNav-1.5 has reportedly reached the top of Hugging Face’s daily papers ranking with eight likes as of 10:47 Beijing time on November 30. The proposed approach uses region-segmented occupancy maps and agent-maintained memory nodes to enable map reuse and navigation across separate sessions.",
+  "body": "浙大 zju3dv 的 SuperNav-1.5 刚以 8 赞登顶 Hugging Face 今日论文第一（北京时间 11-30 10:47 刚上榜），用「区域分割占据图 + 智能体自维护记忆节点」解决跨会话导航的地图复用问题。\n\n论文\n- SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems — HF 今日论文第一（8 赞，11-30 约 10:47 上榜）；用区域分割占据图+智能体自维护记忆节点，让导航记忆跨会话复用并能直接给出可执行路径，已在真实四足机器人上验证。\n  https://huggingface.co/papers/2611.29912\n- Endogenous and Exogenous Memory for World Action Models（商汤） — 今日第二（3 赞）；世界动作模型用「目标驱动的内生记忆 + 事件驱动的外生记忆」双记忆，无需额外监督，在 RMBench 达 81.7%、新基准 RMBench-Dynamic 达 58.8%，真机 60 次成功 57 次。\n  https://huggingface.co/papers/2611.35690\n- BaseRSI: Recursive Self-Improvement via Training-Free Harness Internalization — 今日第三（2 赞，代码已开源）；提出把 harness 改进通过逐层激活差（ReGap/ReKey）免训练写回基座视觉语言模型自身权重，递归自改进不再停留在 prompt 层。\n  https://huggingface.co/papers/2611.24578\n- VideoCoS: When Do Executable World States Help Video Reasoning and Generation? — UNC 团队用 Blender 可执行程序作为视频世界状态做读/写式推理与生成，结论是几何任务受益、物理真实感任务失效，指向代码+扩散混合世界模型。\n  https://huggingface.co/papers/2611.35375\n\nGitHub与基建\n- llama.cpp b12855：server 增加 Anthropic /v1/messages 各阶段耗时统计 — 11-30 10:07（北京时间）发布，暴露 Anthropic 兼容端点的计时信息，便于定位代理链路瓶颈。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12855\n- vLLM: Responses 前端支持客户端执行的 tool search — 11-30 10:55 合并：模型调用 tool_search、客户端回传检索到的工具再由模型调用其中之一，补齐 OpenAI Responses 的大规模工具检索语义。\n  https://github.com/vllm-project/vllm/commit/42e8d5bd901e68f69efa5f87be78ab6225dbd8a0\n- LiteLLM: Rust 网关接入 Prometheus 指标 — 11-30 10:29 合并（约 1.2 万行），网关侧直接写 prometheus_client 多进程指标文件，代理层可观测性不再依赖 Python 侧。\n  https://github.com/BerriAI/litellm/commit/d701b3f39bedaedde36a217d5eebd27d7f06d9f6\n- LiteLLM: 原生读取 Claude Code 列出的模型 ID — 11-30 10:08 合并，网关直接读 Claude Code 声明的模型列表，减少手工维护模型别名。\n  https://github.com/BerriAI/litellm/commit/48bdab34e0e9e501361532473378f758b27f22a7\n- SGLang: Intel CPU kernel 加入 INT4 GEMM/MoE 的 L2 反量化缓存 — 11-30 10:21 合并（#53508），同时优化 MoE block align 并拆分 MXFP4 kernel，CPU 后端低比特推理吞吐有望明显改善。\n  https://github.com/sgl-project/sglang/commit/36dfb751a17e4128c6aa597572104506a6a8d1ee\n- SGLang: AMD Qwen3.5/3.8 可选启用 AITER FlyDSL causal conv1d prefill — 11-30 09:23 合并（#41879），gfx950 + SGLANG_USE_AITER 下走 FlyDSL 路径，不可用时回落 Triton。\n  https://github.com/sgl-project/sglang/commit/64085326d5777d5471b9f3740404b752ad09a7b8\n- SGLang: DeepSeek-v4.1 NPU 路径融合 A3/A5 mHC pre-mix（CANN V2） — 11-30 09:27 合并，昇腾侧 DeepSeek-v4.1 推理的核心算子融合优化。\n  https://github.com/sgl-project/sglang/commit/e67f5cc7464a55ad2bb24b6f790a65773cbdd5b9\n\nSource: https://huggingface.co/papers/2611.29912",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2611.29912",
+    "verified_at": "2026-11-30T02:58:48Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
