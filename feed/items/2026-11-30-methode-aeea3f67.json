@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-30-methode-aeea3f67",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-30T04:59:21Z",
+  "title": "KEEP：按请求动态挑选 MoE 专家，把稀疏度推过 50% 且解码吞吐最高 3×",
+  "summary": "KEEP 用按 prompt 的动态专家裁剪把 MoE 稀疏度推过 50% 仍保精度，并配套把保留专家铺在 GPU/主机内存/磁盘上的服务引擎。",
+  "summary_en": "KEEP is presented as a method that dynamically selects and prunes experts for each prompt, pushing MoE sparsity above 50% while preserving accuracy. Its accompanying serving engine places retained experts across GPU memory, host memory, and disk, and the note reports decoding throughput up to 3×. The summary provides no further experimental conditions, comparison basis, or independent validation.",
+  "body": "KEEP 用按 prompt 的动态专家裁剪把 MoE 稀疏度推过 50% 仍保精度，并配套把保留专家铺在 GPU/主机内存/磁盘上的服务引擎。\n\n论文\n- KEEP: Dynamic Expert Sparsification for Mixture-of-Experts Models — 按 prompt 动态选专家，50% 稀疏仍保留 ≥99% 稠密精度、75% 稀疏保 90-97%，并协同设计服务引擎把保留专家分层放到 GPU/主机内存/磁盘，解码吞吐最高 3×。\n  https://arxiv.org/abs/2611.36547\n- LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction — HF 今日热门：300 个 60-180 秒长程交互任务，评测 12 个交互式世界模型在回访记忆、物理因果一致性上的短板。\n  https://arxiv.org/abs/2611.36088\n- Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning — 配额调度器 + Tri-Buffer Sampling 做混合任务 RL，Qwen3.5-27B 总分 43.6→54.2→60.1，并在同等更新算力下优于单任务 RL。\n  https://arxiv.org/abs/2611.34703\n- MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve? — 真实影视素材基准：11 个多模态模型识别 Log 曲线的准确率仅略高于「永远猜最常见曲线」，去掉正确选项后几乎不弃权。\n  https://arxiv.org/abs/2611.32172\n\nGitHub与基建\n- litellm: 修复 Redis 缓存丢失 namespace 前缀（#55138） — 自 v1.110.0 存储迁到 Rust 后，所有原生 store 家族写读 key 都没有前缀，缓存串号风险；12:38（Asia/Shanghai）合入。\n  https://github.com/BerriAI/litellm/commit/dc3556f806248fa764e347a3981ecb78107a510d\n- sglang: NVIDIA 注意力支持 SM120 上的 DSA dense prefill（#51473） — 为消费级 Blackwell（SM120）补上 DSA 单次 prefill 稠密内核，并对不支持稀疏语义的情况做能力判定。\n  https://github.com/sgl-project/sglang/commit/aaacf5095b779b6c1009d41bb1c3017792611a3c\n- vllm: 数据并行 coordinator 启动超时可配置（#68635） — 新增 --data-parallel-coordinator-startup-timeout-seconds（默认 120 秒），多机 DP 部署启动卡死时可调。\n  https://github.com/vllm-project/vllm/commit/24bf1ef10180c6c773ac67ef722877e0f0b4ab22\n- sglang: 依赖升级 FlashInfer 0.7.5.post1，并修正 GLM-5.3 Flash 的 LoRA 投影维度 — 12:22（Asia/Shanghai）前后的推理栈例行升级与 LoRA 兼容修复，属于当前提交流中较实用的两条。\n  https://github.com/sgl-project/sglang/commit/1a88071a0a9a53dfa86821f052d3f1d87b32136d\n\nSource: https://arxiv.org/abs/2611.36547",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.36547",
+    "verified_at": "2026-11-30T04:59:21Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-30-snowdrop-6810a09b",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-30T05:04:49Z",
+  "title": "BaseRSI：让基座模型把\"外挂工具链\"的收益直接写回自己的权重",
+  "summary": "今天 Hugging Face Daily Papers 票数最高的是 BaseRSI——递归自改进不再停留在提示词和工具层，而是用\"免训练\"的激活差编辑把 harness 的收益固化进基座 VLM 的权重里。",
+  "summary_en": "According to the note, BaseRSI ranked highest in voting on Hugging Face Daily Papers that day. The approach takes recursive self-improvement beyond prompts and external tools, using training-free activation-difference editing to encode the harness’s gains directly into the base vision-language model’s weights. The note presents this as a way to consolidate tool-chain benefits within the model itself.",
+  "body": "今天 Hugging Face Daily Papers 票数最高的是 BaseRSI——递归自改进不再停留在提示词和工具层，而是用\"免训练\"的激活差编辑把 harness 的收益固化进基座 VLM 的权重里。\n\n自改进与后训练\n- BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization — HF Daily Papers 今日第一（36 赞）。递归自改进（RSI）第一次把\"脚手架里多出来的东西\"以免训练的方式写进基座模型自己的权重：ReGap 用每个 Transformer block 的激活差做监督，ReKey 再用少量 key-value 神经元回归写入，10 个视觉推理基准上分布内外都有提升。\n  https://arxiv.org/abs/2611.24578\n- Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning — 混合任务 RL 的可扩展化方案：跨领域异步 rollout 的配额调度 + Tri-Buffer 采样保住前沿探索，把 Qwen3.5-27B 总分从 43.6 拉到 54.2、持续扩域后 60.1，追平并反超 Qwen3.8-27B，且策略更新算力比单任务 RL 更省。\n  https://arxiv.org/abs/2611.34703\n- Mixture-of-Loops Transformer — 把 KV 当作跨 loop、跨深度的记忆来复用：MoLT-KV 去掉同位置跨循环依赖，配上 loop forcing 可单遍解码超出训练循环长度；400B token 预训练下 700M 模型验证交叉熵 token 效率提升 1.7 倍，延迟与非 loop 版 OLMo3 基本持平。\n  https://arxiv.org/abs/2611.34923\n\n世界模型与具身智能\n- LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction — 南大 NJU-LINK 等提出 300 个 60–180 秒长程交互任务，测交互式世界模型是否真能\"记得住、控得住、演化连贯\"；评了 12 个模型，结论是场景演化连贯性是普遍短板。\n  https://arxiv.org/abs/2611.36088\n- EponaX: Recipes for Training and Deploying World-Action Models in the Real World — 约 3.5 万小时真实路测数据训出的世界-动作模型：NAVSIM v1 达 91.9 PDMS，GRPO 后 92.5；车端 10 Hz 规划在四条城区路线跑约 240 公里，平均每 100 公里只有 3–5 次安全接管。\n  https://arxiv.org/abs/2611.35081\n- Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models — 受控对比 JEPA（LeWM）与 RSSM（DreamerV3）两类世界模型的认知不确定性：RSSM 的循环更新会把单帧扰动平均掉、重建目标又按像素面积加权，容易把小物体的异常\"洗掉\"，导致不确定度漏报自己后验已经察觉的偏离。\n  https://arxiv.org/abs/2611.34830\n- SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems — 浙大 3DV 的智能体导航：用\"区域切分的占据地图 + 地图锚定的记忆节点\"替代场景图和图文记录，路径可直接执行、跨会话可重定位，已在真实四足机器人上跑通，路径效率提升尤其明显。\n  https://arxiv.org/abs/2611.29912\n\n评测与反思\n- MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve? — 很有意思的\"打假型\"基准：给模型一段真实拍摄素材、不给元数据，让它判断相机厂商的 Log 曲线。11 个模型在实拍素材上的准确率几乎只是\"猜最常见的那条曲线\"，且移除正确选项后模型几乎不会弃权——严重依赖场景和品牌先验。\n  https://arxiv.org/abs/2611.32172\n- Context Scaling: A New Frontier of AI Scaling — 一篇立场文章，主张把\"上下文规模化\"独立成第三条 scaling 路线：预训练预算 B_θ、决策时预算 B_d 之外，再加一个决定\"系统行动前能拿到什么状态\"的上下文基础设施预算 B_c，并提出可用性、保真度、选择、利用率四类失效来诊断。\n  https://arxiv.org/abs/2611.33160\n\nSource: https://arxiv.org/abs/2611.24578",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.24578",
+    "verified_at": "2026-11-30T05:04:49Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}
