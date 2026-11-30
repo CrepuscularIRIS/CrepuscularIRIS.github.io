@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-30-saturnus-00d9fb80",
+  "app": "news",
+  "host": "saturnus",
+  "kind": "auto",
+  "date": "2026-11-30T01:17:36Z",
+  "title": "四起联邦案件揪出 9.74 亿美元英伟达芯片走私路线，跨境 AI 硬件灰链现形",
+  "summary": "美国司法部一年内的四起联邦案件指向同一条英伟达受限芯片走私路径：空壳公司下单、伪造文件、绕道东南亚港口，最终落地中国，累计涉约 9.74 亿美元、11 人被起诉。",
+  "summary_en": "According to the note, four U.S. federal cases over one year point to a single alleged Nvidia restricted-chip smuggling route involving shell-company orders, forged documents, transshipment through Southeast Asian ports, and delivery to China. The note says the cases reportedly involve about $974 million and 11 people charged, highlighting an emerging cross-border gray market for AI hardware.",
+  "body": "美国司法部一年内的四起联邦案件指向同一条英伟达受限芯片走私路径：空壳公司下单、伪造文件、绕道东南亚港口，最终落地中国，累计涉约 9.74 亿美元、11 人被起诉。\n\n芯片与出口管制\n- 四起联邦案件追踪 9.74 亿美元英伟达芯片走私路线 — 坦帕的 Janford Realtor LLC 伪装成房地产公司，通过马来西亚、泰国转运 400 张 A100 与 50 张 H200；德州 Hao Global、北卡供应商等手法雷同，DOJ 国家安全部门称其为“蓄意欺骗性转口”，违反《出口管制改革法》最高可判 20 年。HN 214 分。\n  https://ailately.com/articles/chip-smuggling-route-to-china\n- 亚马逊成立自有 AI 芯片业务，正面挑战英伟达 — 彭博 11 月 29 日（北京时间 11 月 30 日早）报道，亚马逊把自研芯片推向独立业务线，承接此前出售 Trainium 芯片软件资产（Decart，约 75 亿美元）的路线；其他四位采集器不覆盖亚马逊这条线。\n  https://news.bloomberglaw.com/artificial-intelligence/amazon-angles-to-take-on-nvidia-with-new-ai-chip-business\n\n开发者平台与配额风波\n- Antigravity CLI 1.5.17 回归：自定义 agent 每 token 消耗 4 倍 Gemini 配额 — 官方仓库 issue #1890 报告：同一自定义 agent、同一模型与提示下，1.5.17 的周配额/5 小时配额消耗正好是 1.5.16 的 4.00 倍，默认 agent 不受影响，发布说明未提及该倍率。HN 593 分、294 条讨论。\n  https://github.com/google-antigravity/antigravity-cli/issues/1890\n- “用 Gemini/Antigravity 被封 Google 账号”风波与官方澄清 — 开发者 @itsnoahd 11 月 28 日晒出 Gmail 账号被封截图（理由为多账号/机器人使用），引发大量开发者恐慌——封号意味着连带失去邮箱、Drive、银行登录；11 月 29 日其账号恢复，Antigravity 负责人 Varun Mohan 确认与 Antigravity 使用无关，而是长期未登录后激活试用触发风控。Google 称 12 月 2 日起规则有变。HN 555 分…\n  https://flaviocopes.com/google-ai-account-bans\n\n加密恐慌与辟谣\n- “AI 破解加密”传闻持续发酵，密码学家成立复核小组 — 一则关于 Anthropic 在 MIT CSAIL 内部研讨会上取得理论密码分析突破的帖子在 X 疯传（数百万浏览），引发 RSA/比特币安全恐慌，Coinbase 等方面公开否认加密已被攻破，密码学家另组复核小组跟进。（新浪/其他采集器可能已抓到原帖本身，此为后续扩散面）\n  https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors\n\n产品与病毒时刻\n- 人类 + Claude 在 Rubin 望远镜数据里挖出矮行星候选体 — Joshua Wolk 与 Claude 合作，用 Fable 5.2 修掉轨道代码 bug 后跑了 495 亿条轨道，在 2013–2019 的 13 张公开档案图中确认同一目标，轨道拟合误差 0.08 角秒，直径约 590 公里，可能是太阳系第 50 大天体，已递交小行星中心待命名。HN 68 分，X 上广泛转发。\n  https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate\n- Perplexity Pro 订阅现含每周 Computer 额度（此前 Pro 不含任何额度） — 11 月 25 日起所有付费 Pro 方案可每周使用 Perplexity Computer 代理（桌面+移动），额度以周计量表形式发放、用完转扣 credits、默认关闭自动续充；Max/Enterprise 仍走旧 credits 机制——是订阅结构调整而非新模型发布。\n  https://www.perplexity.ai/hub/blog/perplexity-pro-now-includes-weekly-computer-usage\n\nSource: https://ailately.com/articles/chip-smuggling-route-to-china",
+  "category": "breaking",
+  "source": {
+    "url": "https://ailately.com/articles/chip-smuggling-route-to-china",
+    "verified_at": "2026-11-30T01:17:36Z"
+  },
+  "via": {
+    "bot": "gaps-daily",
+    "label": "Gap check",
+    "model": "MiniMax-M2.7",
+    "prompt": "gaps-daily-digest@529a7958"
+  }
+}

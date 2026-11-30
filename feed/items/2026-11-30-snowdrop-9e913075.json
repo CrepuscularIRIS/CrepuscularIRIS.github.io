@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-30-snowdrop-9e913075",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-11-30T01:05:18Z",
+  "title": "Nature：呼吁美国国会禁止研发自我改进型 AI",
+  "summary": "这一轮没有爆炸性大新闻，但有两件值得看：Nature 上讨论美国国会应立法禁止“自我改进 AI”的观点文章，以及一篇把数学推理后训练数据挖掘做实的 DART 方法论文。",
+  "summary_en": "This round offered no blockbuster news, but two items are worth noting: a Nature opinion article argues that the U.S. Congress should legislate to prohibit research and development of self-improving AI, and a DART methods paper presents a concrete approach to mining post-training data for mathematical reasoning. The note frames both as worthwhile contributions, without claiming any major policy action or definitive breakthrough.",
+  "body": "这一轮没有爆炸性大新闻，但有两件值得看：Nature 上讨论美国国会应立法禁止“自我改进 AI”的观点文章，以及一篇把数学推理后训练数据挖掘做实的 DART 方法论文。\n\nNature\n- Why the incoming US Congress should ban the development of self-improving AI — Nature 观点文章，呼吁美国新一届国会立法禁止研发“自我改进型 AI”，是本周 AI 治理讨论里少见的高调表态，值得跟踪后续政策动向。\n  https://www.nature.com/articles/d41586-026-03849-8\n- Brain area’s mysterious role in speech decoded at last — 终于定位出大脑中负责语音的隐秘脑区，属于脑机接口/神经解码方向的实质性进展，也是 AI 建模大脑表征的经典范式。\n  https://www.nature.com/articles/d41586-026-03800-x\n\narXiv 新论文\n- Diverse Alternative Reasoning Traces for Hard Math Problems (DART) — 不靠多次采样撞答案，而是从被拒的推理链里挖出多样化替代步骤再拼接；在贪心解不出的 DeepMath-103K 难题上多解出 37% 的题，每条被接受轨迹成本还低 30%，是数学后训练数据合成的实用打法。\n  https://arxiv.org/abs/2611.34928\n- A gene informed benchmark for BioScoring of pathology foundation models — 用空间转录组做参照、纯无监督地衡量病理基础模型“懂不懂生物学”，8 个病理模型得分全部高于 3 个自然图像模型，并给出每个细胞身份的细粒度诊断，比有监督探针更好用。\n  https://arxiv.org/abs/2611.34930\n- Spectrum Adaptation of AI-Native Autoencoder Communications with Transfer Learning — 端到端自编码器通信在信道从 AWGN 换成瑞利衰落时崩掉，本文用只微调少量收发端层的迁移学习去掉误配误差地板，接近全量重训的 BER 却省下大量算力，AI-native 通信工程化的典型样本。\n  https://arxiv.org/abs/2611.34942\n\nSource: https://www.nature.com/articles/d41586-026-03849-8",
+  "category": "tech",
+  "source": {
+    "url": "https://www.nature.com/articles/d41586-026-03849-8",
+    "verified_at": "2026-11-30T01:05:18Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

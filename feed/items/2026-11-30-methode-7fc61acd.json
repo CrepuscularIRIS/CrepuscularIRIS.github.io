@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-11-30-methode-7fc61acd",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-11-30T01:12:12Z",
+  "title": "MoLT：把「循环」变成 KV 记忆，ByteDance 的 U-MoLT 拿下 HF 当日论文第二",
+  "summary": "ByteDance Seed 的 Mixture-of-Loops Transformer 登上 Hugging Face 当日论文榜第二（83 赞），用 KV 记忆在循环与层间复用信息，700M 模型上 token 效率提升 1.7 倍。",
+  "summary_en": "The note reports that ByteDance Seed’s Mixture-of-Loops Transformer (MoLT) ranked second on Hugging Face’s daily papers list with 83 likes. Its design turns recurrence into KV memory, reusing information across recurrent steps and layers. According to the note, a 700M-parameter model achieved 1.7× greater token efficiency. The title also links the work to ByteDance’s U-MoLT.",
+  "body": "ByteDance Seed 的 Mixture-of-Loops Transformer 登上 Hugging Face 当日论文榜第二（83 赞），用 KV 记忆在循环与层间复用信息，700M 模型上 token 效率提升 1.7 倍。\n\n论文\n- Mixture-of-Loops Transformer (MoLT / U-MoLT) — ByteDance Seed 提出用 KV 作为跨循环/跨层记忆的 MoLA 注意力，配合「U 形」结构跳过无用解码遍历；400B token 预训练中 700M 模型验证 CE token 效率提升 1.7 倍，3B MoE 上困惑度改善 0.75，HF 当日论文榜第二（83 赞）。\n  https://huggingface.co/papers/2611.34923\n- Tokenisation is not in APX — 除非 P=NP，否则任何多项式时间算法都无法找到常数近似最优的 tokenizer；直接/自底向上分词、二元及以上字母表均成立，Unary 字母表下也为 APX-hard，为分词器的近似界给出否定答案。\n  https://arxiv.org/abs/2611.34938\n- Diverse Alternative Reasoning Traces (DART) for Hard Math Problems — 从被拒绝的推理轨迹出发，按位置加权不确定性排序步骤并生成「刻意不同」的替代轨迹；相同轨迹预算下比蒙特卡洛采样多解出 37% 的题目，单条被接受轨迹成本降低 30%。\n  https://arxiv.org/abs/2611.34928\n- AutoRSP: An AI Agent for Radar Sensing Pipeline Design — 把雷达系统五层结构编码进智能体，用真实射频仿真＋边缘设备实跑作为反馈（而非 LLM 打分），生成的流水线在机器人成像、自动驾驶与生命体征感知上达到或超过人类专家方案。\n  https://arxiv.org/abs/2611.34754\n- Do We Still Need Reinforcement Learning When We Can Read the World Model? — 让 LLM 编码智能体直接读环境源码，把世界模型知识翻译成可执行决策规则并在线迭代，无需任务特定 RL 训练即在多基准上匹敌或超过传统 RL，所需交互经验大幅减少。\n  https://arxiv.org/abs/2611.34656\n\nGitHub与基建\n- sglang: NPU HiCache 支持 Mooncake 的 layer-first split MLA pages — 11-30 09:05（北京时间）合入，扩展 NPU 侧 HiCache 对 Mooncake 共享前缀分页布局的支持。\n  https://github.com/sgl-project/sglang/commit/086ebbd5ff945f41d2c26fcefd70dbe8cdda9146\n- llama.cpp 发布 b12854 — 11-30 09:01（北京时间）发布，把 KV 参数解析器与 llama-bench 共用，减少两处命令行参数实现漂移。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12854\n- llama.cpp: ggml-cuda 新增 GCN HIP sparse fattn — 11-30 07:02（北京时间）为 AMD GCN 架构补上稀疏 flash-attention 内核，扩大 HIP 后端在新卡上的可用算子覆盖。\n  https://github.com/ggml-org/llama.cpp/commit/bb5aacd61dd8e3dd3ab500e8ea5ecdae40b25823\n- llama.cpp: 新增 MiniCPM5 MoE 支持 — 11-30 01:38（北京时间）合入，本地推理侧对 MiniCPM5 混合专家架构的支持落地（vLLM 同日也加入了 MiniCPM5-15B-A2.5B）。\n  https://github.com/ggml-org/llama.cpp/commit/e18d1b21505423004e48b85403e3c699407e97c1\n- LiteLLM: 原生 messages 请求向 Azure AI 转发 anthropic-beta — 11-30 04:00（北京时间）合入，与同日 Bedrock inline-tools beta 转发配套，解决 Azure/Bedrock 上 Claude 特性开关丢失的问题。\n  https://github.com/BerriAI/litellm/commit/505f16fe8c6c6bb01ac64bd330b7c816ddcb7aab\n\n系统\n- AI 逆向工程的 NVDRIVER v0.1 发布：Rust 写的 NVIDIA 开源内核驱动 — 11-30 01:58（北京时间）发布，支持 Maxwell 至 Rubin，宣称兼容 libcuda/nvidia-smi/PyTorch/llama.cpp；Tesla V100 上部分内存受限测试比官方 R580 驱动快至 1.23 倍。\n  https://www.phoronix.com/news/NVDRIVER-0.1\n- Linux 7.4-rc5 发布：“又是巨大的 RC”，AI 改动持续刷屏 — 11-30 06:38（北京时间），Linus 称其为“Another Huge RC”，内核本轮 RC 的 AI 相关改动仍是主线。\n  https://www.phoronix.com/news/Linux-7.4-rc5-Released\n- Linux 大改内核安全漏洞上报文档 — 11-30 05:02（北京时间），重写如何向内核报告安全问题的流程文档，配套 7.4-rc5 周期落地。\n  https://www.phoronix.com/news/Linux-7.4-Security-Bugs-Doc\n- AMD 发布 GAIA 0.27，附带轻量 Python 替代品 gaiacpp — 11-29 22:51（北京时间），AMD 的开源 AI 栈更新，并加入更轻量的 Python 替代实现以降低部署依赖。\n  https://www.phoronix.com/news/AMD-GAIA-0.27\n\nSource: https://huggingface.co/papers/2611.34923",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2611.34923",
+    "verified_at": "2026-11-30T01:12:12Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
