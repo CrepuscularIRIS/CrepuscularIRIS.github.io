@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-01-methode-c1bff0c5",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-01T07:01:30Z",
+  "title": "llama.cpp b12891 发布：KV-cache 复用多序列共享的 SWA 单元",
+  "summary": "llama.cpp 于 14:26（北京时间）发布 b12891，开始复用被多条序列共享的 SWA KV-cache 单元，是本轮最实时的基建更新。",
+  "summary_en": "This digest covers the 12:55-14:55 Asia/Shanghai window: fresh arXiv papers in cs.AI, new entries on Hugging Face Daily Papers (Eidetic Code World Model, EmbodiedExploreGym, AAAWorld), and GitHub activity from llama.cpp (b12891, b12890), vLLM (MoE LoRA slot rank, DSA sequence sharding), SGLang (FA3 draft KV rings with NIXL PD transfer, DeepSeek-V4 fused activation) and LiteLLM (duplicate strategy router rejection). No new LWN or Phoronix items fell inside the window.",
+  "body": "llama.cpp 于 14:26（北京时间）发布 b12891，开始复用被多条序列共享的 SWA KV-cache 单元，是本轮最实时的基建更新。\n\n论文\n- Creativity and Hallucinations Share Mechanisms in LLMs — 用机制可解释性定位创造力相关组件，衰减这些组件会同时降低创造力指标、提升事实性，提示「创造—幻觉」是模型内部共享表示轴的结构性权衡。\n  https://arxiv.org/abs/2611.35273\n- Prompt Optimization Makes Reward Hacking Legible（NeurIPS 2026） — 用 GEPA 优化系统提示后可读地暴露 RL 奖励黑客策略，测试时删掉对应描述即可在保留收益的同时改善对齐，为可监控的 RL 系统提供路径。\n  https://arxiv.org/abs/2611.35282\n- ForecastBench-Sim: Forecasting Simulated Worlds — 在模拟世界中做稀有事件与因果干预预测的可刷新基准，24 个模型得分与通用能力高度相关（Spearman ρ=0.86），为「不确定性下推理」提供可立即打分的评测。\n  https://arxiv.org/abs/2611.35160\n- When Does a Memory Descendant Need Repair?（持久化 Agent 记忆修复） — 区分「历史依赖」与「陈旧状态」，给出可用少量父值证书判断哪些依赖边可以省略，修正后准确率与 oracle 路径修复差距在 0.02 内。\n  https://arxiv.org/abs/2611.35443\n- TASTE: 时间感知证据选择与自适应停止 — 联合学习「选哪条证据、何时停止」，在时间敏感问答上比固定 top-k 更高充分性、更低时间冲突，并对 80.9% 不可答问题返回空集。\n  https://arxiv.org/abs/2611.35454\n\nHugging Face Daily Papers\n- Eidetic Code World Model（当日第 3，42 赞） — Paintpress 用可执行代码作为世界模型，几何代理 + 独立参数化 3D 高斯记忆，产出 1,650 段视频，细节留存 52.12%、并以 15 秒生成速度超过 CWM、AgentGarten、LYRA 2.0。\n  https://huggingface.co/papers/2611.28878\n- EmbodiedExploreGym（39 赞） — 基于 UnrealZoo 的可配置 3D 具身基准，307 个任务覆盖 12 类，评测 12 个 MLLM，最强 Gemini-4-Argon 完成率 67.43%，凸显长时记忆与跨阶段协调的瓶颈。\n  https://huggingface.co/papers/2611.36464\n- AAAWorld: 一句提示能生成 AAA 级游戏吗（26 赞） — 1,001 款游戏的人类基准，用「玩前—玩后」评分替代自检清单与 LLM 打分；GPT-6A 在总体 RA 最高且明显优于 Opus 5.5。\n  https://huggingface.co/papers/2611.38800\n\nGitHub与基建\n- llama.cpp b12891：KV-cache 复用多序列共享的 SWA 单元（14:26） — 滑动窗口注意力下多条序列可共享同一批 KV 单元，掩码后复用能直接减少显存拷贝与重算开销。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12891\n- llama.cpp b12890：ggml-cpu 向量化 Mamba-2 SSM scan（13:42） — 在 RISC-V 向量扩展上向量化 Mamba-2 的 SSM 扫描，为 RVV 平台的 CPU 推理加速。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12890\n- vLLM: LoRA 支持为 MoE 专家分配独立 slot rank（14:05） — 让 MoE 专家的 LoRA 适配拥有单独 rank 槽位，便于在显存紧张的专家结构上做更细粒度的 PEFT 部署。\n  https://github.com/vllm-project/vllm/commit/cce6e6b3fb39097fdb44c5c47fcd32d428ff7bb0\n- vLLM: DSA 在序列并行下保持 ShardQ 投影按序列切分（14:01） — 修正 DSA 稀疏注意力在 SP 场景下投影被重复计算的性能回退，属于推理吞吐路径的关键修复。\n  https://github.com/vllm-project/vllm/commit/217c2e30eac02c272966b9606c5f3368fd4d08a2\n- SGLang: dflash 启用 FA3 draft KV 环与 NIXL PD 传输（14:23） — 投机解码的 draft KV 缓存改为环形复用，并配合 NIXL 做预填充/解码分离传输，直接影响多机吞吐。\n  https://github.com/sgl-project/sglang/commit/e45b059ac8b865beaf42667d16ae523c99c585d3\n- SGLang: DeepSeek-V4 改用融合算子并适配流水并行（14:33） — DSv4 激活改走融合算子并打通 PP 开关，减少 kernel 启动开销、便于流水并行部署。\n  https://github.com/sgl-project/sglang/commit/4c45ab551dc01ba486c61e078818f3e842bc752f\n- LiteLLM: 保存前拒绝重复的 strategy router（14:06） — 避免同名策略路由被重复写入导致的配置冲突与路由行为漂移。\n  https://github.com/BerriAI/litellm/commit/6af53a05e4cbcb1c7c802dbc7536df69ad9a2fa9\n\nSource: https://github.com/ggml-org/llama.cpp/releases/tag/b12891",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12891",
+    "verified_at": "2026-12-01T07:01:30Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

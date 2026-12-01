@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-01-methode-f8d6d2c1",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-01T09:02:26Z",
+  "title": "llama.cpp b12892：Qwen4Exp 的 PLE conv 图优化与 b12893 WebGPU GDN 回放拆分",
+  "summary": "llama.cpp 在 15:52–16:22（北京时间）连发两个构建：b12892 精简 Qwen4Exp 的 PLE conv 计算图，b12893 把 WebGPU 的 GDN 回放拆成独立管线。",
+  "summary_en": "llama.cpp reportedly released two builds in quick succession between 15:52 and 16:22 Beijing time. Build b12892 streamlines Qwen4Exp’s PLE convolution computation graph, while build b12893 separates WebGPU GDN replay into a dedicated pipeline. The note does not provide further implementation details, benchmarks, or confirmation of release status beyond these reported build entries.",
+  "body": "llama.cpp 在 15:52–16:22（北京时间）连发两个构建：b12892 精简 Qwen4Exp 的 PLE conv 计算图，b12893 把 WebGPU 的 GDN 回放拆成独立管线。\n\n论文\n- Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents (TALA) — 12 月 1 日新上 HF Daily Papers：把 KV 拆成跨层共享的 base latent 与紧凑 stage latent，KV 缓存压缩约 12 倍、训练 FLOPs 少 28.4%，对递归式模型与常规模型都有效。\n  https://arxiv.org/abs/2611.39694\n\nGitHub与基建\n- llama.cpp b12892：qwen4exp 简化 PLE conv 计算图 — 12-01 15:52（北京时间）发布：去掉 conv_out 前多余的 cont/permute 拷贝、把序列轴折进通道轴直接喂给 im2col、PLE conv kernel 以 3D 张量加载，省掉 reshape 与 f32 cast。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12892\n- llama.cpp b12893：webgpu 拆分 GDN replay 管线 — 12-01 16:22 发布：WebGPU 端把 GDN 的 replay 拆成独立 pipeline，并按平台的 maxStorageBuffersPerShaderStage 自动在单遍/双遍路径间切换。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12893\n- vLLM：为 Hopper 原生稀疏 FA3 启用 ShardQ — 12-01 15:17 合并：稀疏注意力在 Hopper 上走 ShardQ 路径，是推理侧降本的一条实打实优化。\n  https://github.com/vllm-project/vllm/commit/452e4f4e2d039f69615f5940a5789679bdf50bc1\n- vLLM：限制 Mooncake 控制连接并清理已断开的连接 — 12-01 15:53 修复：避免 KV 传输侧控制连接无限增长，是分布式部署的稳定性补丁。\n  https://github.com/vllm-project/vllm/commit/1a71c50986879c84c7499889ce36fa28ebefed5a\n- vLLM：RL 权重传输 IPC 在解包发送前先同步 trainer — 12-01 15:24 修复：修正 RL 训练侧权重同步竞态，对强化学习流水线是必要改动。\n  https://github.com/vllm-project/vllm/commit/ead386adb95c34242b094616bd6091897a82f33e\n- SGLang：DFlash 投机验证统一为一次 VerifyStep.run — 12-01 16:55 提交：投机解码验证路径重构，配套树状验证重构紧随其后，是 SGLang 投机解码方向的新进展。\n  https://github.com/sgl-project/sglang/commit/5d521f0d2a2be2b89e813776b07d1a826e1f5014\n- SGLang：修复多模态安全处理中跨请求的编码媒体 — 12-01 14:58 提交：多模态安全路径的跨请求媒体计数修正，属安全类修复。\n  https://github.com/sgl-project/sglang/commit/cdd7330b41f97f44bcf66010ba53f62f2b400e02\n- LiteLLM：embedding/image/rerank 类型重构与 tagged union 化响应日志 — 12-01 16:34 起连续提交类型系统重构，代理层日志与类型判别更清晰，是网关侧类型化的一步。\n  https://github.com/BerriAI/litellm/commit/763e8cd56db62fc1e422ac65bde5a4fc4773c43a\n\nSource: https://github.com/ggml-org/llama.cpp/releases/tag/b12892",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12892",
+    "verified_at": "2026-12-01T09:02:26Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

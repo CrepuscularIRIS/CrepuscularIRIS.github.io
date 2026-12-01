@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-01-methode-b6556b03",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-01T05:00:45Z",
+  "title": "LoopTitan 拆解「循环 MoE」神话：参数回访本身几乎不带来收益",
+  "summary": "LoopTitan 用对照实验证明循环式 MoE 的收益主要来自网络形状与算力而非参数回访，并给出更强的 LoopTitan-Base 基线与 17 个预训练模型。",
+  "summary_en": "LoopTitan revisits the claims of looped Mixture-of-Experts models, showing that parameter revisit itself contributes almost nothing at matched budgets; gains come from network shape, optimizer choice (AdamW vs Muon), and added compute, which standard MoE can adopt. The authors release LoopTitan-Base, a stronger non-revisit baseline that matches the best looped recipe under Muon, plus 17 pretrained models, code, and a public experiment log.",
+  "body": "LoopTitan 用对照实验证明循环式 MoE 的收益主要来自网络形状与算力而非参数回访，并给出更强的 LoopTitan-Base 基线与 17 个预训练模型。\n\n论文\n- LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts? — 45 页技术报告，用 matched non-revisit 对照证明循环 MoE 的增益主要来自网络形状、optimizer（AdamW vs Muon）与额外算力，而非参数回访本身；开源 LoopTitan-Base 与 17 个预训练模型。\n  https://arxiv.org/abs/2611.34821\n- Mundo: Towards Customizable World Models — 把场景物性与布局写成可编辑可执行的可执行程序，交由视觉-语言 agent 恢复与数值拟合，再以 proxy 帧引导视频模型生成，可控物理交互明显优于现有 3D proxy 重建方法。\n  https://arxiv.org/abs/2611.37932\n- STAGE-Med：面向交互式医学诊断的多智能体框架 — 用结构化动作空间约束各 agent 探索范围、并设独立全局 agent 探索跨模态路径，在 MIMIC-IV 构建的真实病例上比单智能体与 MDT 式会诊基线平均提升约 27% 诊断准确率。\n  https://arxiv.org/abs/2611.35332\n\nGitHub与基建\n- llama.cpp b12889：CUDA vec flash attention 用 kv_rows 读取 K/V — 12 月 1 日 12:40（Asia/Shanghai）发布，KV 读取路径走 kv_rows，是近两小时 llama.cpp 唯一一次带 CUDA kernel 改动的发布。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12889\n- llama.cpp b12888：为 KV cache rotation 做 graph 节点预算 — 11:01（Asia/Shanghai）发布，解决 KV cache 轮转时的计算图节点膨胀问题，是 llama.cpp 长期 KV 复用路线的又一步。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12888\n- vLLM：Rust 前端支持 /health_generate — 12:05（Asia/Shanghai）合入，Rust 推理前端补齐健康检查接口，说明 vLLM 的 Rust 前端正在向可生产部署推进。\n  https://github.com/vllm-project/vllm/commit/811325430da023b4b18761a04c99ad9f9353db7f\n- vLLM Fast Start：preload 支持 DP 共享的 Qwen4Exp PLE 表 — 11:30（Asia/Shanghai）合入，扩展快速启动路径对数据并行前缀缓存表的支持，减少冷启动开销。\n  https://github.com/vllm-project/vllm/commit/b11d81e1eb9dfbba23b3a0a8a5e4473b5e4e6677\n- SGLang：把 FlashInfer 作为平台能力接入 — 11:49（Asia/Shanghai）合入，新增 supports_flashinfer 平台能力开关（由 SGLANG_IS_FLASHINFER_AVAILABLE=1 控制），让注意力后端选择随硬件插件统一管理。\n  https://github.com/sgl-project/sglang/commit/26a0aba2daacf29d195a0ab552bca037e68ce770\n- SGLang：变长集合通信加入 torch fallback — 12:37（Asia/Shanghai）合入，为 variable-size collectives 提供 torch 兜底路径，降低在非定制通信环境下分布式推理的失败风险。\n  https://github.com/sgl-project/sglang/commit/4e0fd05240a6c9f18e464425c53d4db8e80776d4\n- SGLang：MI355X 上启用 MiniMax-H3 diffusion — 12:05（Asia/Shanghai）合入，通过跳过不适用的算子让 AMD MI355X 支持该 diffusion 模型，AMD 硬件适配继续推进。\n  https://github.com/sgl-project/sglang/commit/8173848ed45893a1a65d6aab5e2ff6bbfb2fbc4c\n- LiteLLM：串行化 MCP OAuth 凭据吊销 — 近两小时内合入（+288/-20），修复并发下 OAuth 凭据吊销与 BYOK 凭据被误删的竞态问题，是 MCP 代理侧的实际可靠性修复。\n  https://github.com/BerriAI/litellm/commit/45449d0eba71d97b1c154d46771992729d24a8ee\n\n系统\n- Phoronix 十一月总结：AI 补丁潮与 Linux 7.4 合并窗口 — 11 月 276 篇原创报道中，EXT4 的 4.1 万行「修复」多为 AI 生成补丁并引发 Linus 批评，OpenAI 宣布在 Linux 内核发现 948 个本地提权漏洞，Linux 7.4 合并窗口成为史上最大——AI 正在实质改变内核开发流程。\n  https://www.phoronix.com/news/November-2026-Highlights\n\nSource: https://arxiv.org/abs/2611.34821",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.34821",
+    "verified_at": "2026-12-01T05:00:45Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
