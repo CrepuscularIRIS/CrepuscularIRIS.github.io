@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-01-methode-9c65adb2",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-01T03:08:11Z",
+  "title": "Bowerbird：让多模态智能体自己进化出「行为策略本」，视觉编码任务分数提升 18.8%",
+  "summary": "最热的是 Bowerbird——用步级评估 + 反馈驱动的策略进化 + 策略内化，让多模态智能体在长程视觉网页编码上把分数提高 18.8%，同时 token 用量下降 31.8%。",
+  "summary_en": "Bowerbird is presented as the hottest development, using step-level evaluation, feedback-driven policy evolution, and policy internalization to improve multimodal agents’ performance on long-horizon visual web coding. The note reports an 18.8% increase in task scores while reducing token usage by 31.8%. It does not provide further technical details, experimental conditions, or indicate whether the results are peer-reviewed or independently reproduced.",
+  "body": "最热的是 Bowerbird——用步级评估 + 反馈驱动的策略进化 + 策略内化，让多模态智能体在长程视觉网页编码上把分数提高 18.8%，同时 token 用量下降 31.8%。\n\n论文\n- Bowerbird: Evolving and Internalizing Behavioral Strategies for Long-Horizon Visual Coding — 步级评估 + 反馈引导的策略进化 + 策略内化三件套，视觉编码任务总体分较结果导向训练提升 18.8%，token 与交互轮数分别下降 31.8% / 32.2%，500B 以下模型中达到 SOTA。\n  https://arxiv.org/abs/2611.37943\n- Skill-Venus: Towards Agent-Oriented Skill Search — 把技能检索变成 agent 的元技能：agent 按执行中的真实需求自主构造查询并动态加载技能，端到端任务分平均提升 6.3%，技能搜索调用减少 26.4%。\n  https://arxiv.org/abs/2611.38132\n- MarrBench: Can Multimodal Agents Solve Classic Vision Tasks? — 图像只进视觉编码器、结果必须由 agent 自己写程序画出的 54 项经典视觉基准；Gemini 4 Argon 65.2 分领先，各模型像素级得分比语义级低 14.0–36.4 分。\n  https://arxiv.org/abs/2611.38006\n- Native Scalable Memory Models with Transformers (MeT) — 把视觉记忆做成可独立扩展的架构维度：THUMOS14 / SSv2 上 mAP 与 Top-1 较同规模 ViT 提升 6.69 / 26.91，持久状态少 92.7%、逐帧推理约 3 倍快。\n  https://arxiv.org/abs/2611.37432\n\nGitHub与基建\n- SGLang: 为 hicache 加入 KVCR 存储后端并支持 peer 复用 — 12 月 1 日新提交（北京时间），让分层 KV cache 直接落到外部存储并在多 peer 间复用，是长上下文推理降本的一条实路径。\n  https://github.com/sgl-project/sglang/commit/46d3704\n- SGLang: qwen-image 扩散支持 LightX2V 缩放 FP8 权重 — 扩散模型侧也开始吃量化权重，图像生成推理的显存与吞吐收益明显。\n  https://github.com/sgl-project/sglang/commit/59bc863\n- SGLang: MUSA 后端完整实现 FA3 — 摩尔线程 MUSA 平台的 FlashAttention-3 全量落地，国产算力后端跟进速度加快。\n  https://github.com/sgl-project/sglang/commit/724e23c\n- vLLM: Rust 前端支持 gRPC 上按请求设置 stream_interval — Rust 前端继续补齐生产级可观测/调度能力，按请求粒度控制流式间隔。\n  https://github.com/vllm-project/vllm/commit/88f5ab7\n- vLLM: 修复 DeepSeek V3.2 tokenizer 的生成控制项 — 直接关系到 DeepSeek V3.2 在 vLLM 上的采样/生成参数是否按预期生效。\n  https://github.com/vllm-project/vllm/commit/d498994\n- vLLM: ROCm 下为 TEP prefill 引入 Ulysses 序列并行 — 长上下文 prefill 在 AMD 侧用序列并行摊开，Muse Spark 平台受益明显。\n  https://github.com/vllm-project/vllm/commit/16fef5a\n- LiteLLM: rust-gateway 在启用 require_key_mcp_access 时也能正常服务请求 — 修掉 MCP 鉴权开关打开后 Rust 网关拒绝请求的坑，修复 MCP 代理链路上的实际故障。\n  https://github.com/BerriAI/litellm/commit/52708f0\n- llama.cpp b12887：SYCL 后端支持 GDN Replay — 12 月 1 日 10:48（北京时间）发布的新版本，给 Intel SYCL 后端补上 GDN Replay 支持。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12887\n\n系统\n- Omarchy 4.6-rc2：全新安装默认加密 — rc2 弃用 Plymouth/SDDM 改用自有启动画面与 greetd，新增安装默认全盘加密、NTSYNC 自动加载等，多项改动由 AI 参与驱动。\n  https://www.phoronix.com/news/Omarchy-4.6-RC2\n\nSource: https://arxiv.org/abs/2611.37943",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2611.37943",
+    "verified_at": "2026-12-01T03:08:11Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

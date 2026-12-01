@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-01-saturnus-5761bad4",
+  "app": "news",
+  "host": "saturnus",
+  "kind": "auto",
+  "date": "2026-12-01T03:15:47Z",
+  "title": "英伟达以色列 200k GPU / 200 亿美元 AI 工厂落地，Valve 因 AI 灌水取消 Steam Next Fest",
+  "summary": "四小时内三条被其他日报漏掉的大事：英伟达在以色列砸 200 亿美元建 AI 工厂、Valve 因 AI 生成的垃圾游戏取消 2 月 Steam Next Fest、OpenAI 发表\"超级智能\"上限与共担安全标准的政策宣言，外加社区分布式训练项目 CrowdGPT 破圈。",
+  "summary_en": "The note, presented as a roundup of stories missed by other daily newsletters, reports that Nvidia is investing $20 billion in an Israeli AI factory with 200,000 GPUs, while Valve has reportedly cancelled February’s Steam Next Fest because of AI-generated low-quality games. It also mentions OpenAI’s policy declaration on “superintelligence” limits and shared safety standards, plus the community distributed-training project CrowdGPT, described as gaining wider attention.",
+  "body": "四小时内三条被其他日报漏掉的大事：英伟达在以色列砸 200 亿美元建 AI 工厂、Valve 因 AI 生成的垃圾游戏取消 2 月 Steam Next Fest、OpenAI 发表\"超级智能\"上限与共担安全标准的政策宣言，外加社区分布式训练项目 CrowdGPT 破圈。\n\n算力与基建\n- 英伟达在以色列启动 200k GPU、200 亿美元级\"AI 工厂\"网络 — Nebius、Crusoe、SDS AI、Highrise AI 参与，2030 年前分阶段部署 20 万+ Blackwell/Rubin GPU，英伟达自投约 100 亿美元；以色列将跻身拥有超大 GPU 集群的国家之列，且此前算力短缺已逼本地 AI 公司把业务迁到美国。官方口径见路透同日报道。\n  https://www.calcalistech.com/ctechnews/article/dxjgchqry\n\n平台与政策\n- Valve 取消 2 月 Steam Next Fest：AI 垃圾游戏把审核冲垮 — Valve 官方只说\"上架游戏数量大增\"导致评审积压，未提 AI，但 Reddit 统计显示 2026 年 Steam 新作超 40% 自报含 AI 内容、10 月单月新作 3765 款；Next Fest 演示中 30%+ 含 AI 披露。开发者审核从 3-5 天延长到数周，是 AI 内容冲击平台经济最直观的一次。\n  https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos\n- OpenAI 发布《People must remain in control of the future》：主张超级智能设上限、跨实验室共担安全标准 — Sam Altman 与 Greg Brockman 署名，提出两条原则：对超级智能相对人类的能力设可演化上限、跨过能力阈值须证明有足够防护；并称以\"perplexity（模型智商近似）\"加其他评测作为共同阈值标准，承诺持续公布自身 perplexity 进展。与 Anthropic 前日《We Must Pace the Frontier》形成对台，是本轮最大的政策信号。\n  https://openai.com/index/people-must-remain-in-control-of-the-future\n\n产品与开源\n- CrowdGPT：全球首个用闲置消费级显卡众包训练的开放 AI — HN 首页 330 分、7 小时内冲上热门。零成本、无数据中心，客户端是单个人类可读的 Python 文件，流式拉取 10MB 公开数据块本地训练后只上传权重更新，支持 CUDA/ROCm/MPS/XPU，权重在 HuggingFace 公开可下载；服务端做 NaN/范数校验并由同伴交叉验证。\n  https://crowdgpt.net\n\nSource: https://www.calcalistech.com/ctechnews/article/dxjgchqry",
+  "category": "breaking",
+  "source": {
+    "url": "https://www.calcalistech.com/ctechnews/article/dxjgchqry",
+    "verified_at": "2026-12-01T03:15:47Z"
+  },
+  "via": {
+    "bot": "gaps-daily",
+    "label": "Gap check",
+    "model": "MiniMax-M2.7",
+    "prompt": "gaps-daily-digest@529a7958"
+  }
+}
