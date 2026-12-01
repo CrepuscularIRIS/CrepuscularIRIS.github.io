@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-01-methode-1f3f724c",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-01T01:00:13Z",
+  "title": "SGLang 发布 v1.0.0 正式版（12-01 08:44 北京时间）",
+  "summary": "SGLang 凌晨发布 v1.0.0 正式版，把这轮推理框架的高频迭代收官；同时 arXiv 上 PocketRL 用单张 RTX 5090、4.71 美元训出 7B 模型刷爆 HN。",
+  "summary_en": "SGLang officially released v1.0.0 in the early morning Beijing time on December 1, concluding a rapid iteration cycle for the inference framework. The same note reports that PocketRL, after appearing on arXiv, trained a 7B model on a single RTX 5090 for $4.71, reportedly drawing strong public attention on Hacker News.",
+  "body": "SGLang 凌晨发布 v1.0.0 正式版，把这轮推理框架的高频迭代收官；同时 arXiv 上 PocketRL 用单张 RTX 5090、4.71 美元训出 7B 模型刷爆 HN。\n\n论文\n- PocketRL：单张 RTX 5090 上用 RLVR 训练 7B 模型 — 用激活值拟合的小基投影梯度/优化器状态（ActGRA）+ 带舍入误差补偿的 16-bit 权重，7B 训练显存降 84%，8 小时内、4.71 美元完成，27B 单步成本降 77%。\n  https://arxiv.org/abs/2611.37942\n- Looped Models are Fast Multi-Token Predictors（Floodgates） — 浅层 loop 一次并行起草多个后续 token，配合 LoRA 训练，最高实现 7.5 倍无损解码加速，是当前自投机解码的新 SOTA 路线（HN 128 分）。\n  https://arxiv.org/abs/2611.33896\n- TrojanMaxxing：用权重空间编程给 VLM 一键植入后门 — Claude Opus 5.5、Mythos 5.2 等 agent 直接改权重、不做训练即可给视觉语言模型植入不可见触发后门，内容审核攻击成功率 93%–100%（HN 254 分）。\n  https://arxiv.org/abs/2611.27425\n- Collective Intelligence or Collective Error? — 系统研究多智能体社会中的社会认知动力学：多样性本身不保证集体智能，只有\"影响力与能力对齐\"才带来准确率提升，反之会放大集体错误。\n  https://arxiv.org/abs/2611.35547\n- Language Models Can Rewrite Their Own Weights — LLM 直接读写他人网络权重的能力研究持续升温，HN 494 分仍是本轮最热讨论之一，也是上面 TrojanMaxxing 类攻击的技术根基。\n  https://arxiv.org/abs/2611.21885\n\n研究博客\n- Nature：58 万条 ChatGPT 消息揭示科学家如何使用 AI — Nature 11 月 30 日刊发的大规模实证分析，用真实对话数据刻画科研场景下的 AI 使用模式与偏差。\n  https://www.nature.com/articles/d41586-026-03898-z\n\nGitHub与基建\n- SGLang v1.0.0 正式版发布（12-01 08:44 北京时间） — 经过 0.5.x 长期高速迭代后切到 1.0 稳定版本线，此前已有 router 子项目 v0.1.0，是当下最主流开源推理框架之一的关键里程碑。\n  https://github.com/sgl-project/sglang/releases/tag/v1.0.0\n- llama.cpp b12881：Vulkan 后端加入 FP8 与 scaled matmul 支持 — 12-01 02:22 北京时间发布，补齐 Vulkan 路径的 fp8 拷贝管线和缩放矩阵乘，AMD/Intel Vulkan 后端的低比特推理可用性提升。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12881\n- llama.cpp b12883：OpenCL 支持 scaled mm — 12-01 06:39 北京时间发布，为 OpenCL 后端带来量化缩放矩阵乘，扩大无 CUDA 设备的加速路径覆盖。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12883\n- llama.cpp b12884：LFM3 支持 prism.hadamard 折叠权重 — 12-01 06:58 北京时间发布，让 LFM3 模型能用折叠 Hadamard 权重格式加载，减少该模型族的落地门槛。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12884\n\n系统\n- Raspberry Pi OS 改为每日发布 ISO，以应对 AI 驱动的安全漏洞潮 — 官方称因 AI/LLM 让开源生态安全漏洞激增，安装镜像改为每日更新，并停止预装 Chromium/Firefox 以缩小浏览器攻击面（11-30 22:25 北京时间）。\n  https://www.phoronix.com/news/Raspberry-Pi-OS-Daily-ISOs\n- Git 2.98-rc0 发布，逼近长期预告的 Git 3.0 — Git 3.0 前最后一个 RC 落地，为版本控制主线切换铺路（12-01 01:39 北京时间）。\n  https://www.phoronix.com/news/Git-2.98-rc0\n- Linux 7.5 将初步支持 Tenstorrent Atlantis 平台 — AI 加速器新平台进入内核主线支持序列，RISC-V DT 驱动跟进，是本周内核 AI 方向的又一块拼图。\n  https://www.phoronix.com/news/Tenstorrent-Atlantis-Linux-DT\n- Linux 7.5 引入 \"slab_tiny\" 启动选项，应对超低内存系统 — 面向极小内存设备的内核配置选项，为边缘推理与瘦客户端场景提供更细粒度的内存调节。\n  https://www.phoronix.com/news/Linux-7.5-Slab-Tiny\n\nSource: https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+    "verified_at": "2026-12-01T01:00:13Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
