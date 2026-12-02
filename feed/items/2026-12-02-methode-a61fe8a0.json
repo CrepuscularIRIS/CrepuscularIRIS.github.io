@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-02-methode-a61fe8a0",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-02T05:00:49Z",
+  "title": "BAIR 发布 FrontierCS 2：删掉论文核心贡献让智能体重写，Claude Opus 5.5 通过 48 题中的 28 题",
+  "summary": "BAIR 12 月 2 日（北京时间 12:00 前后上线）发布 FrontierCS 2 基准：把 48 篇已发表论文仓库里的核心贡献删掉，让智能体限时 5 小时重写并必须在隐藏测试集上全面超过原作者，Claude Opus 5.5 以 28/48 通过率领先（北京时间 12:00 发布）。",
+  "summary_en": "BAIR released the FrontierCS 2 benchmark on December 2, around 12:00 p.m. Beijing time. It removes the central contributions from repositories containing 48 published papers, then gives agents five hours to rewrite them and fully outperform the original authors on hidden test sets. Claude Opus 5.5 reportedly leads by solving 28 of the 48 tasks.",
+  "body": "BAIR 12 月 2 日（北京时间 12:00 前后上线）发布 FrontierCS 2 基准：把 48 篇已发表论文仓库里的核心贡献删掉，让智能体限时 5 小时重写并必须在隐藏测试集上全面超过原作者，Claude Opus 5.5 以 28/48 通过率领先（北京时间 12:00 发布）。\n\n论文\n- Zero-Data On-Policy Self-Evolution (OPSE)：零数据自进化，Qwen3-4B 准确率 55.7%→62.6% — 12 月 2 日 HF Daily Papers 榜首（15 赞）。模型自己当合成器出题并只给教师看提示，GRPO 奖励按提示引起的师生分歧缩放；无需外部数据，单轮提升 1.5–3.3 分，远超零数据基线（≤0.7）与人工数据 GRPO（0.3）。\n  https://huggingface.co/papers/2612.00577\n- EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training — 把工具智能体的环境生成变成闭环数据改进流程：可追溯行为图 + 迭代式环境构造 + 目标条件上下文精炼，在 τ²-Bench、BFCL-v4、AppWorld 上明显提升目标模型，而原始 agent 基线无稳定增益。\n  https://arxiv.org/abs/2611.41901\n- Do Language Models Rethink After Retraction?（撤回证据后模型能否保留正确结论） — 10 个开源模型上，证据被撤回时答案本应保持不变的简单选择任务，准确率从 100% 跌到 46.7%；显式指令几乎无帮助，定向微调可显著修复——直指智能体推理的稳定性缺口。\n  https://arxiv.org/abs/2611.37980\n- The Right Solver at the Right Time: Amortised Nash Equilibrium Computation — 多智能体方向：不再固定求解器，而是学习一个随优化轨迹动态切换求解器的控制器，在 3×3/4×4/5×5 博弈上把 C=200 时算子调用的可利用性 AUC 降低 26.5%–43.8%。\n  https://arxiv.org/abs/2611.38333\n- After 15 Years of a Sleeping Beauty: Revitalizing and Extending the GPU Planner — 重启并扩展十五年未动的 GPU Planner，给出当代 GPU/编译器栈下的新设计，值得做推理内核与算子调度的人对照阅读。\n  https://arxiv.org/abs/2611.35069\n\n研究博客\n- Delete the Paper, Beat the Authors: Introducing FrontierCS 2 — 今日研究博客头条：48 个任务、13 个 CS 领域、每个任务都来自真实论文仓库且抹掉其贡献；智能体需在开发负载上逐项打分并在隐藏套件上一次通过，Top 3 模型差距在 1 分以内，论文/排行榜/代码/HF 上的运行记录全部公开。\n  http://bair.berkeley.edu/blog/2026/12/02/fcs2\n\nGitHub与基建\n- llama.cpp b12920: model: add clef-omni (#33354) — llama.cpp 今日连发 b12911–b12921，本条为其中带明确特性的版本：新增 clef-omni 模型支持，落地本地推理 folks 可直接跟进。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12920\n- llama.cpp b12921: llama : refactor decision model api (#33305) — 最新一次发布（北京时间 08:53）重构了 decision model API，属于接口级变更，依赖旧接口的下游需留意。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12921\n- vLLM: [Perf][KV Offload] 避免异步加载中不必要的 store fence — 北京时间 12:16 提交，直接优化 KV offload 异步加载路径的内存屏障开销，针对高并发长上下文推理的带宽与延迟敏感场景。\n  https://github.com/vllm-project/vllm/commit/bf6047487bd35730f1d22c0f74c9609bd3b39505\n- vLLM: [Perf][GLM-5.3-Flash] 在 Hopper 上启用全专用 decode，吞吐 +11.8% — 北京时间 09:30 提交，为 GLM-5.3-Flash 在 Hopper 上打开完整的专用 decode 路径，官方给出 11.8% 的性能提升。\n  https://github.com/vllm-project/vllm/commit/ad1b88ff18cbc13eb86d7468cb77b5a48d3112ec\n- vLLM: [ROCm][Perf] 为 Qwen3.8-Flash-Next 新增 MI325X TP4 FP8 融合 MoE 配置 — 北京时间 11:41 提交，为 AMD MI325X 上跑 Qwen3.8-Flash-Next 提供 TP4 FP8 融合 MoE 配置，补齐 AMD 侧的部署选项。\n  https://github.com/vllm-project/vllm/commit/5fafe9cda8b46b8a157786eb3fe67d0f1a8e2597\n\n系统\n- NVIDIA 620.85.02 Linux 驱动发布，变更说明依旧只有“微小修复与改进” — 北京时间 09:15 发布的 R620 分支最新稳定修复版，但沿袭上月 620.73.04 的做法，未列出任何具体改动，Linux 驱动用户需自行验证。\n  https://www.phoronix.com/news/NVIDIA-620.85.02-Linux\n- LWN: Final 5.x stable kernels — LWN 汇总 Linux 5.x 系列最后一批稳定内核\n  https://lwn.net/Articles/1110634\n\nSource: http://bair.berkeley.edu/blog/2026/12/02/fcs2",
+  "category": "tech",
+  "source": {
+    "url": "http://bair.berkeley.edu/blog/2026/12/02/fcs2",
+    "verified_at": "2026-12-02T05:00:49Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

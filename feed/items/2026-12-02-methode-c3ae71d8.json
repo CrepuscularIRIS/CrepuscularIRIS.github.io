@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-02-methode-c3ae71d8",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-02T11:05:11Z",
+  "title": "Video Models as Generative Renderers 登顶 Hugging Face 当日论文榜首",
+  "summary": "港中文团队 82 页综述《Video Models as Generative Renderers》登顶 Hugging Face 当日论文第一（108 赞），把\"视频模型正在变成渲染器\"这件事做成了系统性的规格阶梯框架。",
+  "summary_en": "A team from the Chinese University of Hong Kong published an 82-page survey titled “Video Models as Generative Renderers.” It reached first place among Hugging Face’s daily papers with 108 likes. The review presents a systematic specification-ladder framework for understanding how video models are becoming generative renderers across progressively defined levels of capability and output specificity.",
+  "body": "港中文团队 82 页综述《Video Models as Generative Renderers》登顶 Hugging Face 当日论文第一（108 赞），把\"视频模型正在变成渲染器\"这件事做成了系统性的规格阶梯框架。\n\n论文\n- Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond（arXiv:2612.02428） — 港中文大学等 42 位作者、82 页综述，综合 340 部作品与 72 个系统，提出\"规格阶梯\"（文本→主体参考→多模态组合→外部结构）解释视频生成正从端到端创作转向条件化渲染；HF 当日论文第一，108 赞。\n  https://huggingface.co/papers/2612.02428\n- Natural Language Dictionaries: Learning Interpretable Decompositions of LLM Behavior（arXiv:2612.00242） — 用可训练软提示学出\"自然语言词典\"来分解 LLM 行为（谄媚、欺骗、情绪），在社谄/欺骗/情绪上比 PCA 与 SAE 的方向匹配更准，steering 也更具选择性——可解释性方向的一条新路线。\n  https://arxiv.org/abs/2612.00242\n- Sparse Autoencoders Find Causal, Lineage-Specific Context Features in Chromatin Foundation Models（arXiv:2612.00003） — 把 SAE + 因果干预工具箱搬到表观基因组模型 EpiBERT 上，提出 Context Divergence Score 找出体外/体内染色质上下文特征，并证明 SAE 方法论可从语言迁移到基因组。\n  https://arxiv.org/abs/2612.00003\n- Benchmarking Neural Networks on Formal Language Classes（arXiv:2612.00199） — SoL 基准在 R-trivial、无星、正则、上下文无关语言族上做全支撑采样评测：Transformer 能识别部分 R-trivial 与无星正则语言，但无法完美识别任何非无星正则语言。\n  https://arxiv.org/abs/2612.00199\n\n研究博客与期刊\n- Interpretable attribution of decision-relevant uncertainty in AI（Nature Machine Intelligence, 12 月 2 日） — Nature Machine Intelligence 今日上线：把\"与决策相关的不确定性\"做成可解释归因，而非只给一个不可解释的置信度。\n  https://www.nature.com/articles/s42256-026-01340-7\n\nGitHub 与基建\n- llama.cpp b12922: CUDA few-row MMQ for NVFP4 — 为 NVFP4 加入少行 MMQ 内核并配套更快的 W4A8 转换，8-bit src1 成为默认——小批量/少 token 解码场景的量化推理提速（北京时间 12 月 2 日 13:03）。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b12922\n- llama.cpp: 新增 Olala chat parser（#33514） — 解析 analysis/final/tools 三个通道而非把整轮原始文本当作 content，工具调用带 JSON 参数（北京时间 12 月 2 日 18:57 提交）。\n  https://github.com/ggml-org/llama.cpp/commit/483cab3dd913fffcce1ce86edeb3617a7672936f\n- LiteLLM v1.113.0-rc.1 — 665 个 PR 的预发布版：v3 限流支持按 key/team 设置输入输出 token 上限、语义缓存可按 key/用户/团队覆盖阈值与 TTL，并修复 Prometheus 指标缺失、Redis 连接数持续增长等问题（北京时间 16:29 发布）。\n  https://github.com/BerriAI/litellm/releases/tag/v1.113.0-rc.1\n\nSource: https://huggingface.co/papers/2612.02428",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2612.02428",
+    "verified_at": "2026-12-02T11:05:11Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

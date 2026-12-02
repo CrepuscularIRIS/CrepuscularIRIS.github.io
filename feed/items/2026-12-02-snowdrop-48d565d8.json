@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-02-snowdrop-48d565d8",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-12-02T05:07:01Z",
+  "title": "BAIR 发布 FrontierCS 2：把论文核心贡献删掉，让 agent 重新实现并打赢原作者代码",
+  "summary": "今天最狠的一条是 BAIR 的 FrontierCS 2：48 个真实论文仓库被挖掉核心贡献，agent 有 5 小时去\"重写\"并必须跑赢作者原版——Claude Opus 5.5 也只过了 28/48。",
+  "summary_en": "BAIR reportedly released FrontierCS 2, a benchmark built from 48 real paper repositories with their core contributions removed. Agents were given five hours to reimplement the missing work and were required to outperform the original authors’ code. The note says Claude Opus 5.5 succeeded in only 28 of 48 cases, suggesting substantial difficulty, though no uncertainty is explicitly stated.",
+  "body": "今天最狠的一条是 BAIR 的 FrontierCS 2：48 个真实论文仓库被挖掉核心贡献，agent 有 5 小时去\"重写\"并必须跑赢作者原版——Claude Opus 5.5 也只过了 28/48。\n\n机构动态\n- FrontierCS 2：删掉论文核心贡献，让 agent 重新实现并跑赢作者原码 — 48 个真实论文仓库、13 个 CS 领域，评分基准就是作者自己放出的代码和它自己的评测负载；Claude Opus 5.5 只赢下 28/48，且运行中还能反复向 judge 要分数，是目前最贴近真实科研一周工作的 agent 评测。\n  https://bair.berkeley.edu/blog/2026/12/02/fcs2\n- DR Tulu 2：4B 参数的真正开放 deep research agent，外加 DR-Anything 训练环境生成框架 — 把搜索训练环境搬进自建模拟器，摆脱商业搜索 API 瓶颈；4B 无蒸馏模型在 10 个基准中 9 个取得开放 SOTA，十项平均比带页面摘要的 Tongyi DeepResearch 高 9.7 分，权重、方法和环境全部开源。\n  https://huggingface.co/blog/allenai/dr-tulu2\n- Harness Engineering：IBM 用 CUGA 说明不改模型、只改 agent 骨架能提升多少 — 同一 GPT-OSS-120B 下，CUGA 多跳任务成功率从 19% 拉到 52.8%、工具选择 12%→超过参照 LangGraph ReAct，示范了开源权重时代\"harness 决定上限\"的现实。\n  https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra\n\n基准与评测\n- FrontierCowork：让 agent 干真实专业工作，最强系统只拿 58.2 分 — 120 个来自真实素材与专家需求的任务（办公文档、沟通、研究、工程、运营、媒体设计），交付物要真能用；六个前沿系统里最强者总分 58.2/100，四个领域不足 60。\n  https://arxiv.org/abs/2611.41685\n- MExAS：衡量 agent 的\"穷尽式检索\"，Opus 5.5 也只有 64.4 F1 — 在事实核查、编程、法律、医学 10 个语料上找出全部相关答案，最强的 Opus 5.5 仅 64.4% F1；更值得警惕的是 Codex agent 即使只查了不到一半语料也极少承认结果可能不完整。\n  https://arxiv.org/abs/2611.41869\n\n方法与训练\n- 当 Muon 赢下 SGD：给矩阵优化器一个复杂度理论分离 — 在算子范数+核范数stationarity 框架下证明 SGD/SGDM 必然带维度惩罚（Θ(m) 到 Θ(m²) 的差距），并用 7B 实验解释为什么 LLM 层（噪声谱集中）Muon 加速明显、CNN 层（近各向同性）差距消失。\n  https://arxiv.org/abs/2611.41906\n- EnvOpt：把\"环境\"本身变成可优化对象的 agent 后训练闭环 — 递归自我改进的真正瓶颈是环境与训练意图脱钩；EnvOpt 用可追溯行为图谱+迭代式环境构造+目标条件化上下文精炼，在 τ²-Bench、BFCL-v4、AppWorld 上稳定提升，而原始 agent 基线基本无改进。\n  https://arxiv.org/abs/2611.41901\n- OPSE：零数据的 on-policy 自进化，模型自己出题给自己当老师 — 合成器围绕模型\"可能忽略的策略\"造题，奖励只在提示保持多数答案时成立；四个竞赛数学基准上一轮提升 1.5–3.3 分（零数据基线至多 0.7），Qwen3-4B 从 55.7% 升到 62.6%，今日 HF Daily Papers 榜首。\n  https://arxiv.org/abs/2612.00577\n- Millie 2：12GB 内存手机上跑 177B 模型、百万 token 上下文 — 靠预测专家驻留来流式加载权重，再加 Residency-Biased Attention 只把已在内存里的块喂给注意力，iPhone 18 Pro 上短上下文 14.1 tok/s、百万 token 文档问答 9.9 tok/s。\n  https://arxiv.org/abs/2611.41874\n- VaRL：字节 Seed 的扩散模型后训练，用\"价值\"替代标量奖励权重 — 学一个可微的\"剩余去噪轨迹\"近似，把完整 rollout 的奖励梯度接回单步更新；FLUX.1-dev 上 HPSv2.1 达 0.4229、GenEval 78.58，Wanx-T2V-14B 上美学与运动 GSB 提升 44%/33%，且无需额外蒸馏即可得 4/8 步生成器。\n  https://arxiv.org/abs/2611.40610\n- VideoRSI：在\"程序层\"验证 code-to-video，让视频模型能自我进化 — 发现 4D 几何/物理错误会不可逆地传进视频却在 2D 帧上骗过 VLM 评审，于是执行程序、维护统一 4D 状态做校验，再用拒绝采样微调 + 验证器门控的 harness 迭代，Qwen3.8-27B 导演模型逼近闭源 GPT-6.1。\n  https://arxiv.org/abs/2611.38151\n- MemJev：用固定大小循环视觉记忆做机器人层级决策 — 把不断增长的视觉历史压进固定大小的循环状态、单次前向打分候选子目标；RoboMME 16 项任务上 57.3% 成功率（Qwen-VL 33.8%），单次决策中位 158ms，存储与计算不随回合长度增长。\n  https://arxiv.org/abs/2611.35688\n- InsightPro：把领域知识\"压缩\"成可检查的外部结构来引导科研选题 — 构建一个把 AI 研究合成成紧凑洞察与问题、并链接支撑论文的文献库，让 agent 在有限工作上下文里选问题、连洞察、造机制、查重；跨 38 个研究领域在新颖性与贡献度上领先改编基线，今日 HF 讨论票数最高。\n  https://arxiv.org/abs/2611.40962\n\nSource: https://bair.berkeley.edu/blog/2026/12/02/fcs2",
+  "category": "tech",
+  "source": {
+    "url": "https://bair.berkeley.edu/blog/2026/12/02/fcs2",
+    "verified_at": "2026-12-02T05:07:01Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}
