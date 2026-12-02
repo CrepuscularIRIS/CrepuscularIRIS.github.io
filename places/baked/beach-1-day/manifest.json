@@ -41,6 +41,7 @@
     "bias": -0.0004,
     "normalBias": 0.025,
     "radius": 2,
+    "intensity": 1,
     "autoUpdate": true,
     "camera": {
      "near": 5,
@@ -880,10 +881,77 @@
     -35.29317325430817
    ],
    "reach": 3.2
+  },
+  {
+   "id": "beach1-rig",
+   "kind": "holdout",
+   "label": "Rig seven node",
+   "object": "spot:beach1-rig",
+   "typed": true,
+   "anchor": [
+    -7,
+    0.62,
+    -33.4
+   ],
+   "built": [
+    -7,
+    0.62,
+    -33.4
+   ],
+   "reach": 3.2
+  },
+  {
+   "id": "beach1-rig-tag",
+   "kind": "note",
+   "label": "Field node instructions",
+   "object": "spot:beach1-rig-tag",
+   "typed": true,
+   "anchor": [
+    -6.6,
+    0.85,
+    -33.4
+   ],
+   "built": [
+    -6.6,
+    0.85,
+    -33.4
+   ],
+   "reach": 3.2
   }
  ],
- "bind": {},
+ "bind": {
+  "beach1-rig": {
+   "object": "spot:beach1-rig",
+   "how": "node",
+   "on": null,
+   "at": [
+    -7,
+    0.62,
+    -33.4
+   ]
+  },
+  "beach1-rig-tag": {
+   "object": "spot:beach1-rig-tag",
+   "how": "node",
+   "on": null,
+   "at": [
+    -6.6,
+    0.85,
+    -33.4
+   ]
+  }
+ },
  "premerge": {
+  "spot:beach1-rig": [
+   -7,
+   0.62,
+   -33.4
+  ],
+  "spot:beach1-rig-tag": [
+   -6.6,
+   0.85,
+   -33.4
+  ],
   "driftwood-sign": [
    -2.0717748896377444,
    0.7844015938037148,
@@ -949,7 +1017,7 @@
  },
  "anchorsBefore": {
   "named": 6,
-  "typed": 0
+  "typed": 2
  },
  "models": {
   "baked": [],
@@ -973,11 +1041,11 @@
  "three": "170",
  "key": "beach-1-day",
  "hour": 13,
- "bakedAt": "2026-10-26T04:50:42.055Z",
+ "bakedAt": "2026-12-02T12:52:29.660Z",
  "quantizePosition": 14,
  "source": {
   "family": "Beach (D) built at runtime by lab/src/scenes",
-  "exportBytes": 17320412,
+  "exportBytes": 17320504,
   "triangles": 271159,
   "drawCalls": 134,
   "textures": 47,
@@ -991,7 +1059,7 @@
    "materials": 60,
    "textures": 42,
    "textureKB": 1646,
-   "bytes": 3554604
+   "bytes": 3554856
   },
   "lod1": {
    "file": "beach-1-day.lod1.glb",
@@ -1002,7 +1070,7 @@
    "materials": 60,
    "textures": 42,
    "textureKB": 1035,
-   "bytes": 2296364
+   "bytes": 2296612
   }
  },
  "parts": {
@@ -1014,12 +1082,14 @@
    "canoe",
    "picnic-lantern",
    "tide-board",
+   "spot:beach1-rig",
+   "spot:beach1-rig-tag",
    "hook:clouds",
    "hook:sand",
    "hook:sea",
    "hook:sky"
   ],
-  "exportBytes": 376024
+  "exportBytes": 376276
  },
  "live": null,
  "notes": [
