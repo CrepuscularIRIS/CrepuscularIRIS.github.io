@@ -1,1 +1,0 @@
-import{p as m}from"./WorldCanvas-DjmD41m7.js";import"./index-BXwMDu0J.js";import"./react-three-fiber.esm-yjO4-GfI.js";import"./tick-o5fg7n3n.js";import"./texlocal-jh9iwhyX.js";function b({tint:p=16777215,tile:r=1,rough:t=.55,metal:f=.2,normal:o=.5,side:i}={}){return m("Metal012",{repeat:[1/r,1/r],tint:p,rough:t,metal:f,normal:o,side:i})}export{b as paint};
