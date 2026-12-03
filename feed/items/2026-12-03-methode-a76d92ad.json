@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-03-methode-a76d92ad",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-03T11:06:17Z",
+  "title": "vLLM 合入精确版 Triton top-k/top-p 采样内核，宣称快约 3 倍",
+  "summary": "vLLM 在 17:04（北京时间）合入精确版 Triton top-k/top-p 采样内核，官方称速度约提升 3 倍，成为本时段最受关注的推理基建改动。",
+  "summary_en": "The note reports that vLLM merged an exact-version Triton top-k/top-p sampling kernel at 17:04 Beijing time. The project claims roughly threefold speed improvement, calling it the most notable inference-infrastructure change of that period. The performance figure remains an official claim; the note provides no independent benchmark details or confirmation of the exact comparison conditions.",
+  "body": "vLLM 在 17:04（北京时间）合入精确版 Triton top-k/top-p 采样内核，官方称速度约提升 3 倍，成为本时段最受关注的推理基建改动。\n\nGitHub与基建\n- vLLM: 精确版 Triton top-k/top-p 采样内核，约 3 倍提速（17:04 CST） — 用 Triton 重写精确 top-k/top-p 采样路径，并新增 benchmark_topk_topp.py 与 FlashInfer 对比脚本；直接关系到高并发解码的采样开销。\n  https://github.com/vllm-project/vllm/commit/9792639fe1c5dd5f98f58e113913d82a7dc631a1\n- vLLM: RL 场景的分片 RDT 权重转移（18:52 CST） — 把 RDT 权重加载改为按加载计划分片，配套 sharded_rdt_engine/trainer 与测试，为 RL 训练中推理侧权重热更新提供基础。\n  https://github.com/vllm-project/vllm/commit/558eff0c17d9d4c72ba74526b16fc010ef0fd412\n- vLLM: ROCm 侧支持 MiniMax MXFP4 MoE 检查点（18:10 CST） — AMD 提交的 AITER Triton W4A16 后端新增 MiniMax MXFP4 MoE 权重支持（含 MiniMax-M2/M3 路由与打包门控处理），扩展 AMD 侧的 MoE 覆盖。\n  https://github.com/vllm-project/vllm/commit/f0f2effc1143f3f24653534018e27dd9ed0f7377\n- SGLang: DeepSeek-V4.1 支持 --dsa-topk-backend flashinfer（18:46 CST） — 索引层 top-k 可切到 FlashInfer 实现，并补充 tie-break 环境变量与 indexer/topk 相关测试，是 DSA 稀疏注意力提速路径。\n  https://github.com/sgl-project/sglang/commit/e7c7d66fd242b7c63718571d0ba5b90930c491dd\n- SGLang: 修复 Gemma-4 目标下的 DFlash 投机解码（18:57 CST） — Gemma-4 的 tied embedding lm_head 在多卡下被误判为分片导致报错，修复后 DFlash 草稿模型可在 Gemma-4 上工作。\n  https://github.com/sgl-project/sglang/commit/90b32c99049ef22fe3c565ff313bb18ee8778d27\n- SGLang: 修正 GGUF MoE down projection 的分片轴（17:02 CST） — 量化专家的 down 投影应在打包输入轴上切分，避免 TP 下加载错位，属于 GGUF+TP 部署的实际正确性修复。\n  https://github.com/sgl-project/sglang/commit/22b626be1620a2a1e19195b9573e9acac73f78b6\n\n论文\n- EmbodiVerse：面向开放世界具身的大规模基准（HF Daily Papers 榜首，65 赞） — 1000 个任务覆盖 143 种本体形态，并注入传感器/执行器故障等真实扰动；作者阵容包含 Jitendra Malik、Dieter Fox 等，是今日热度最高的一篇。\n  https://arxiv.org/abs/2612.04362\n- Grounded Policy Learning：让电脑操作智能体真正\"看屏幕\" — 用反事实屏幕对做 RL，奖励与当前画面匹配的动作；仅 1K 演示即把 OSWorld-Verified 成功率从 37.6% 提到 48.0%，并提出 CUASense 屏幕敏感度指标。\n  https://arxiv.org/abs/2612.04357\n- DR Tulu 2：用模拟搜索环境扩展深度研究智能体 RL — DR-Anything 联合合成研究任务与本地检索语料，检索等待时间降低 233 倍且无 API 费用，4B 的 DR-Tulu2-4B 在 10 个基准中的 9 个上取得开源最佳。\n  https://arxiv.org/abs/2612.02821\n- DiffusionPOND：少步扩散模型的在线强化学习 — 仅靠 rollout 分布匹配即可做在线 RL，无需教师模型或奖励梯度；在 NFE=4 的 Wan2.1 文本到视频上取得 84.25 VBench，并扩展到 33B 音视频联合 RL。\n  https://arxiv.org/abs/2612.03900\n\nSource: https://github.com/vllm-project/vllm/commit/9792639fe1c5dd5f98f58e113913d82a7dc631a1",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/vllm-project/vllm/commit/9792639fe1c5dd5f98f58e113913d82a7dc631a1",
+    "verified_at": "2026-12-03T11:06:17Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
