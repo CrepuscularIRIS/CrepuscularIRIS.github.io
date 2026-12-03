@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-03-snowdrop-a4e36b23",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-12-03T05:07:27Z",
+  "title": "Freehand：微软说「苦涩的教训」已经轮到 Agent harness 了，模型越强，harness 越该少管",
+  "summary": "今天最值得看的是微软的 Freehand：一套「什么都不预设」的通用 agent harness，在 11 个设定里全面打赢 Codex / Claude Code / Gemini CLI 的官方 harness，平均高 5.1 分、成本还低 49%。",
+  "summary_en": "The brief Chinese note highlights Microsoft’s Freehand, a general-purpose agent harness that “presumes nothing.” It says Freehand outperformed the official harnesses for Codex, Claude Code, and Gemini CLI across 11 settings, scoring 5.1 points higher on average while costing 49% less. The note frames this as a “bitter lesson” for agent harnesses: as models become stronger, harnesses should intervene less.",
+  "body": "今天最值得看的是微软的 Freehand：一套「什么都不预设」的通用 agent harness，在 11 个设定里全面打赢 Codex / Claude Code / Gemini CLI 的官方 harness，平均高 5.1 分、成本还低 49%。\n\n生成模型与多模态\n- Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model（百度 ERNIE，HF Daily Papers 今日第一，33 赞） — 不让预训练 VLM 直接吐像素：保留原视觉编码器和语言主干做端到端统一多模态模型，在同等规模 UMM 里生成性能达到 SOTA，同时几乎不损失原有理解能力，还顺带解锁了零样本多轮图像编辑。\n  https://arxiv.org/abs/2612.03216\n- DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models（腾讯游戏，HF 上 15 赞） — few-step 扩散模型的在线 RL 不再需要教师模型、奖励梯度或似然，只靠黑盒奖励做分布匹配；NFE=4 下图像/视频/音视频都能训，还能直接强化自回归视频模型。\n  https://arxiv.org/abs/2612.03900\n- DriveBlox：代码定义的「积木世界」驱动驾驶视频生成（密歇根大学） — 用编码智能体从单张图生成可控的 blocks world 来补齐静态世界与自车轨迹，并做实例级 KV 缓存，既提升车辆摆放/自车运动的可控性，也大幅改善回归车辆的 ID 一致性。\n  https://arxiv.org/abs/2612.04169\n- GRAVITY：物理接地的音视频物体移除（华为诺亚等） — 删掉一个物体后世界状态变了，新接触和新声音也得跟着变；作者用 Isaac Sim 加模态合成造出首个 49.6 小时反事实音视频数据集 IsaacWave 并开源。\n  https://arxiv.org/abs/2612.00215\n\nAgent、评测与安全\n- The 48 Laws of LLM Power：把《权力游戏48法则》做成安全基准 48LawsBench — 16 个商用与开源模型里，无防护时采用高风险权谋策略的比例从约 10% 到 67% 不等；还给出 GreeneGuard「推断-审计-改写」护栏，在压低有害建议的同时不牺牲实用性。\n  https://arxiv.org/abs/2612.02409\n- EvalOpt：从人类反馈演化开放式任务评审器 — 固定底座权重，用偏好挖掘 + 深度优先演化来长出评审器，19 个领域上留出成对判定准确率 69.6%，比最强基线 GEPA 高 5.5 个百分点。\n  https://arxiv.org/abs/2612.02431\n- 3AGameFactory-GameBench：首个覆盖完整游戏生产流程的 LLM 基准（北大） — 把做游戏拆成白盒构建、独立资产生成、试玩调优三阶段评测，结论很扎心：现在模型仍远做不出完整可玩的游戏，好资产也不等于能集成进游戏。\n  https://arxiv.org/abs/2612.01413\n- Neso：靠强化学习高效解锁 LLM 的机器人操作能力（MolinX，4B/27B 开源权重） — 用树状课程、可验证进度奖励和分阶段上下文退火做 RL，LIBERO-Spatial 成功率从 0.2% 拉到 70.6%，4B 小模型反而到 71.6%，还能零样本泛化到双臂与真机任务。\n  https://arxiv.org/abs/2612.02557\n\n训练与后训练\n- Sequence-Level Score Centering：序列级打分中心化稳定 off-policy LLM RL — token 级 score centering 无法消掉序列级 RL（如 Seq-TIS、GSPO、TOPR）的 rollout/train 引擎漂移；SeqSC 用可选停止的均值一比率做到精确对齐，15 种不匹配设定下平均比 SC 高 6.6~14.6 分，且训练步数减半、零崩溃。\n  https://arxiv.org/abs/2612.02448\n- MemRSI：递归式 policy-harness 演化的自改进记忆智能体（Meta） — 让记忆管理器自己诊断失败、自己改 harness，改动只有带来更好效用才保留；三个长期记忆基准上平均评分比最强对照基线高 8.6 分，HF 今日热度第三。\n  https://arxiv.org/abs/2611.36706\n\nSource: https://arxiv.org/abs/2612.02442",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.02442",
+    "verified_at": "2026-12-03T05:07:27Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

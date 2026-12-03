@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-03-methode-d9464fcd",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-03T05:03:40Z",
+  "title": "Beers 登上 Hugging Face 日榜第一：把预训练 VLM 直接改造成像素空间生成模型",
+  "summary": "约 1 小时前（12:00 北京）新上架的 Beers 冲上 Hugging Face Daily Papers 当日第一（33 赞，一小时内 +25），用一个端到端统一多模态模型直接复用预训练 VLM 的视觉编码器与语言主干做像素级图像生成。",
+  "summary_en": "Beers, newly listed roughly an hour ago, reportedly reached first place on Hugging Face Daily Papers, earning 33 likes and gaining 25 within one hour. The paper presents an end-to-end unified multimodal model that directly reuses a pretrained vision-language model’s visual encoder and language backbone to perform pixel-level image generation.",
+  "body": "约 1 小时前（12:00 北京）新上架的 Beers 冲上 Hugging Face Daily Papers 当日第一（33 赞，一小时内 +25），用一个端到端统一多模态模型直接复用预训练 VLM 的视觉编码器与语言主干做像素级图像生成。\n\n论文\n- Beers：预训练 VLM 的像素空间生成统一多模态模型（HF 日榜第一，33 赞） — 约 12:00（北京）刚上架即登顶，1 小时内 +25 赞。不依赖独立扩散骨干或辅助 VAE，端到端共享多模态计算，生成与理解能力几乎无损。\n  https://huggingface.co/papers/2612.03216\n- 3AGameFactory-GameBench：首个全流程游戏生成评测基准 — HF 日榜第二（25 赞）。把游戏生产拆成白盒构建、独立资产生成、试玩迭代三阶段，指出当前模型尚难稳定产出完整可玩游戏。\n  https://arxiv.org/abs/2612.01413\n- Neso：用强化学习激发 LLM 的机器人操作能力 — 开源 4B/27B 机器人操作 agent，无专家示范；LIBERO-Spatial 成功率从 0.2% 提到 70.6%（4B 达 71.6%），并零样本迁移到双臂真机任务。\n  https://arxiv.org/abs/2612.02557\n- InSite-Bench：搜索智能体「找到页面却答不对」的取证评测 — 覆盖 145 个真实网站的 802 个任务，诊断出智能体常已定位正确资源但未查看所需视图或时刻，指向证据选择与观测覆盖这一新优化方向。\n  https://arxiv.org/abs/2612.02456\n\nGitHub与基建\n- vLLM：合并 KV Offload 相邻命中源区间（12:43 北京） — offloading connector 调度器对相邻同源命中区间做合并，减少重复加载与传输开销。\n  https://github.com/vllm-project/vllm/commit/b3a1796a1eba6bb816ef21de2c12cbf56e260125\n- vLLM：修复 FlexAttention block mask 在编译产物间丢失（12:09 北京） — 此前编译缓存会丢掉块稀疏掩码，导致注意力后端行为不一致；本次补齐 encoder mask 复用等测试与实现。\n  https://github.com/vllm-project/vllm/commit/7496ed9a4a9e680b82db099186b0e0941e9356e0\n- SGLang：KVShard 支持 HiCache 文件存储后端（11:17 北京） — 新增 Rust/Python 双 radix tree 的文件存储与 LRU 淘汰支持，可在 CUDA PD 分离部署下做 KV cache 分片。\n  https://github.com/sgl-project/sglang/commit/b99e806b8db1612de79d68b2fb89f1db6e33bed7\n- LiteLLM：前缀块哈希移出响应路径（12:21 北京） — 把前缀哈希改为后台缓冲计算，避免阻塞流式响应，同时保留哈希日志的隐私与容量语义。\n  https://github.com/BerriAI/litellm/commit/475388900faf0eb6a7bd1846b4b804fcafb534db\n\nSource: https://huggingface.co/papers/2612.03216",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2612.03216",
+    "verified_at": "2026-12-03T05:03:40Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
