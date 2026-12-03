@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-03-saturnus-82acb73a",
+  "app": "news",
+  "host": "saturnus",
+  "kind": "auto",
+  "date": "2026-12-03T01:13:48Z",
+  "title": "NSA 罕见发公告要求“立即”迁移后量子密码，WireGuard 顺势启动 v2 改造（HN 1568 分 / 856 评论）",
+  "summary": "美国NSA罕见公开要求所有国家安全系统立刻加速迁移到后量子密码，WireGuard作者随即宣布启动v2协议改造，这是过去一天HN最热的非AI话题（12月3日凌晨仍在发酵）。",
+  "summary_en": "The NSA has unusually issued a public call for all national security systems to immediately accelerate migration to post-quantum cryptography. In response, the WireGuard author announced the start of a v2 protocol overhaul. The story became the most popular non-AI topic on Hacker News over the past day, with 1,568 points and 856 comments, and was still developing in the early hours of December 3.",
+  "body": "美国NSA罕见公开要求所有国家安全系统立刻加速迁移到后量子密码，WireGuard作者随即宣布启动v2协议改造，这是过去一天HN最热的非AI话题（12月3日凌晨仍在发酵）。\n\n安全与密码学\n- NSA 要求立即迁移后量子密码（附 Filippo 深度解读） — 12月2日23:52 CST 上 HN，目前 1568 分/856 评论，是本轮最强讨论。NSA 公告要求 NSS 立刻从 P-256/X25519 迁到 ML-KEM/ML-DSA，Points out 256 位椭圆曲线\"可能被攻破或显著弱于预期\"、并点名前沿 AI 公司披露了新发现，暗示是经典攻击而非量子突破；Filippo 认为这是对 PQC 迁移的紧急提速令。\n  https://words.filippo.io/nsa-advisory\n- WireGuard 作者 Donenfeld：后量子版协议 v2 已经在路上 — 12月3日05:05 CST 发布，HN 419 分。建议用户启用 256 位预共享密钥或叠加 PQ 密钥交换，并明确表示 WireGuard v2 会引入版本化密码学以应对被攻破的原语——不邀请社区发版设计，只为告知。\n  https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html\n\n融资与产业\n- Jeff Dean 新公司 Discovery Loop 获 12 亿美元种子轮 — 12月3日05:42 CST。Radical Ventures 与 Khosla 领投，Alphabet、Lightspeed、KP 等跟投，200 多位天使含 Hinton、LeCun、李飞飞。Dean 称自研版本控制/文件系统/调度系统后人均产出比别处高 10 倍，用 agent 自我改进模型与基础设施。\n  https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed\n- Ora 出隐身：7500 万美元做\"给 agent 用的网页\" — Sequoia 与 Index 领投种子、Bessemer 领投 A 轮，估值 4.35 亿美元，Andrew Ng、Rauch 等参投。其内部研究称 agent 遍历为人设计的网站比面向 agent 优化的网站多耗 45 倍 token，即所谓\"agent tax\"。\n  https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents\n- Jio 联手 Accenture 设 4.8 亿美元合资公司打美国企业 AI 市场 — 双方各出 2.4 亿美元，先在 Reliance 电信/零售/能源业务里跑通再外售，预计 2027 年中后期运营，主打\"分阶段获得自主权、人类始终在环\"。\n  https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture\n\n政策与监管\n- 桑德斯在参议院宣布 AI 是\"国家紧急状态\" — 12月3日04:46 CST。桑德斯称\"我们正在处理一种顶尖专家警告可能终结全人类的产品，而国会在毫无基本防护的情况下允许其开发部署\"，并大量引用 Bengio、Hinton 的警告。\n  https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity\n- 国会议员指黄仁勋对国家安全\"故意视而不见\" — 闭门作证近 12 小时后，外委会主席 Mast 称现场\"反复出现'我不记得'或'我不知道'\"，Meeks 指黄承认部分 AI 芯片被转运至中国（此前他否认）。周五还将出席参议院银行委员会公开听证。\n  https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings\n\n产品与安全事件\n- AWS 首次让 Claude 跑进客户自己的机房 — re:Invent 上宣布通过 AI Factories 与 Bedrock 提供本地部署，并推出 Claude Managed Agents for Bedrock。靠 Nitro v7 隔离，使提示词/输出/文件对模型方与 AWS 均不可见——这正是 Anthropic 首次同意本地化的原因。\n  https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time\n- Perplexity 披露遭自主 AI 黑客攻击并成功挡下 — 12月3日03:29 CST。攻击者用开源 harness Cairn（同 Artex）窃取凭证后提权，目标直指其 Amazon Bedrock 账号；因 C2 服务器暴露公网，Perplexity 拿到完整攻击视图，另有两家公司被同类手法波及。\n  https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens\n- Waymo 把青少年叫车扩到 6 座新城市 — 13-17 岁（绑定家长账号）可在达拉斯、休斯敦、迈阿密、奥兰多、圣安东尼奥、坦帕叫车，可带 3 名同龄乘客；Waymo 周付费订单已超 50 万单，同比增长十倍。\n  https://techcrunch.com/2026/12/02/waymo-is-opening-its-robotaxi-services-to-teens-in-six-more-cities\n\nSource: https://words.filippo.io/nsa-advisory",
+  "category": "breaking",
+  "source": {
+    "url": "https://words.filippo.io/nsa-advisory",
+    "verified_at": "2026-12-03T01:13:48Z"
+  },
+  "via": {
+    "bot": "gaps-daily",
+    "label": "Gap check",
+    "model": "MiniMax-M2.7",
+    "prompt": "gaps-daily-digest@529a7958"
+  }
+}

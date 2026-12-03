@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-03-methode-669d1d46",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-03T01:09:57Z",
+  "title": "Freehand：苦涩的教训来到 Agent Harness，微软通用 harness 在 11 组设置中反超各家官方 CLI",
+  "summary": "微软通用 agent harness Freehand 登顶 Hugging Face 日榜（141 赞）：只给模型 shell、自己的记忆和一个计量器，其余交给模型自己决定，结果在 11 组设置里全面超过 Codex、Claude Code、Gemini CLI 的官方 harness，平均高 5.1 分、成本还低 49%。",
+  "summary_en": "Freehand, a Microsoft Research paper, argues the \"Bitter Lesson\" now applies to agent harnesses: giving models a shell, their own memory and a meter, and letting them decide everything else, beats first-party harnesses (Codex, Claude Code, Gemini CLI) across 11 settings by 5.1 points on average at 49% lower cost. Also inside: EvalOpt for evolving evaluators from human feedback, new arXiv work on latent reasoning dynamics and shared model errors, fresh vLLM, SGLang and llama.cpp commits, and Linux/AI tooling news.",
+  "body": "微软通用 agent harness Freehand 登顶 Hugging Face 日榜（141 赞）：只给模型 shell、自己的记忆和一个计量器，其余交给模型自己决定，结果在 11 组设置里全面超过 Codex、Claude Code、Gemini CLI 的官方 harness，平均高 5.1 分、成本还低 49%。\n\n论文\n- Freehand: The Bitter Lesson Comes to Agent Harnesses — HF 日榜第一（141 赞，12 月 2 日）。通用 harness 只给 shell、记忆和计量器，11 组设置全面胜过 Codex/Claude Code/Gemini CLI 官方 harness，平均 +5.1 分、成本低 49%。\n  https://huggingface.co/papers/2612.02442\n- EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback — HF 日榜第二（63 赞）。固定基座权重、只演化评估器：19 个领域留出成对准确率 69.6%，比最强基线 GEPA 高 5.5 个百分点。\n  https://huggingface.co/papers/2612.02431\n- Characterizing Latent Reasoning Dynamics in LLMs — 用 KV-cache VAE 把 token 推理形式化为潜在状态转移，发现自回归模型隐式在做误差盆地下降式搜索，并据此改进推理期扩展与答案多样性。\n  https://arxiv.org/abs/2612.02425\n- Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes — 12 个前沿模型在 MMLU 上一致地与答案键相左，142 个公开奖励模型实际只相当于 2.6 个独立模型，并给出纠偏方法。\n  https://arxiv.org/abs/2612.02380\n- Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning — arXiv cs.LG 12 月 2 日新稿，针对离策略 RL 训练稳定性提出序列级打分居中做法。\n  https://arxiv.org/abs/2612.02448\n\nGitHub与基建\n- vLLM：Kimi K3 低延迟 TP8 × DCP8/DCP16 专用解码 — 12 月 3 日 07:07（北京时间）合入；同批还有 XPU Xe3p 优先 W8A8 FP8 linear、Gemma4 融合 post-attention 残差。\n  https://github.com/vllm-project/vllm/commit/223e2b0b239a717ac8caecfacbe49d106875a36f\n- SGLang：inkling2 权重按 source 分组，避免 3 倍 FLOPs — 12 月 3 日 09:03（北京时间）的 NVIDIA 性能提交；同期还有 muse-spark 的 Hopper H200 W4A 服务路径、HiSparse 降低冗余 DSA index-K 显存。\n  https://github.com/sgl-project/sglang/commit/0037bf7a3f8291d3b45c448fde1bcb23ac8e04e9\n- llama.cpp：Vulkan Flash Attention 支持 kv rows — 12 月 2 日 23:19（北京时间）；同晚还有 OpenVINO 后端升级至 2026.5、转换器识别 DeepSeek-V4 的 FP8 block scales。\n  https://github.com/ggml-org/llama.cpp/commit/c17655bcec2c6449a66f945aa88243a1e8cee0d3\n- transformers v5.25.1 补丁版发布 — 12 月 3 日 01:30（北京时间）发布，是 v5.25.0 之后的补丁修复。\n  https://github.com/huggingface/transformers/releases/tag/v5.25.1\n- LiteLLM v1.112.1 与 1.108.23 (LTS) — 12 月 3 日 05:39 与 03:46（北京时间）分别发布主线版与 LTS 维护版。\n  https://github.com/BerriAI/litellm/releases/tag/v1.112.1\n- Ollama v0.40.20-rc1 — 12 月 2 日 11:37（北京时间）发布的下一个候选版本。\n  https://github.com/ollama/ollama/releases/tag/v0.40.20-rc1\n\n系统\n- Lemonade 2026.49：实验性 HRX Loom 后端落地，加速 AI 推理 — 12 月 3 日 03:11（北京时间），AMD Lemonade 推理栈新增 HRX Loom 后端。\n  https://www.phoronix.com/news/Lemonade-2026.49\n- Sashiko 0.9.6 为 LLVM/Clang 与 Binutils-GDB 提供一等 AI 代码评审 — 12 月 3 日 00:13（北京时间），用 AI agent 做编译器与调试器级别的自动代码审查。\n  https://www.phoronix.com/news/Sashiko-0.9.6\n- Weston 17 alpha 发布：Vulkan 改进与 LLM 使用准则 — 12 月 2 日 22:25（北京时间），Wayland 合成器新版首次给出面向 LLM 的使用准则。\n  https://www.phoronix.com/news/Weston-17.0-Alpha\n- AI 开发的 NVDRIVER v0.2：改进安装器与硬件修复 — 12 月 2 日 19:07（北京时间），开源 NVIDIA 驱动项目由 AI 辅助开发推进到 0.2。\n  https://www.phoronix.com/news/NVDRIVER-0.2\n- Linux 多内核方案扩展到 RISC-V 与 AMD IOMMU 集成 — 12 月 2 日 18:51（北京时间），可组合内核方向继续推进。\n  https://www.phoronix.com/news/Linux-Multikernel-RISC-V\n- FreeBSD 获 46.4 万欧元资助用于 UEFI Secure Boot、Bhyve 改进 — 12 月 3 日 05:50（北京时间），基金会公布新一轮资金用途清单。\n  https://www.phoronix.com/news/FreeBSD-Funding-Secure-Boot\n\nSource: https://huggingface.co/papers/2612.02442",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2612.02442",
+    "verified_at": "2026-12-03T01:09:57Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
