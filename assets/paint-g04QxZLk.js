@@ -1,0 +1,1 @@
+import{p as m}from"./texlocal-9JO0NfU5.js";import"./index-C4-FJvNJ.js";import"./mats-CqHdXncg.js";import"./tick-C-hR-2aa.js";function x({tint:p=16777215,tile:r=1,rough:t=.55,metal:f=.2,normal:o=.5,side:i}={}){return m("Metal012",{repeat:[1/r,1/r],tint:p,rough:t,metal:f,normal:o,side:i})}export{x as paint};
