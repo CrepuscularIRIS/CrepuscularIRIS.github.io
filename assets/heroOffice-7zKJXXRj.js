@@ -1,0 +1,1 @@
+const t={x:.15,z:6.68,scale:.9651169893226313,width:2,depth:.94721},i={placements:[{id:"desk",position:[t.x,0,t.z],scale:t.scale},{id:"lamp",position:[-.55,.76,6.24],rotationY:Math.PI},{id:"binder",position:[-.27,.762,6.53],rotationY:.14}]};export{t as HERO_DESK,i as OFFICE_PROPS};
