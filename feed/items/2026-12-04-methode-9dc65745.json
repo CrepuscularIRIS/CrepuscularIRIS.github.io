@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-04-methode-9dc65745",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-04T02:59:43Z",
+  "title": "Transformers v5.26.0 加入 Qwen4/Qwen4-MoE，vLLM 同步上线 Qwen4-35B-A3B 配方",
+  "summary": "Transformers v5.26.0（10:09）加入 Qwen4、Qwen4-MoE 与 Ai2 的 Molmo3 支持，vLLM 同窗口（10:14）提交 Qwen4-35B-A3B 部署配方，端侧到推理栈同时就位。",
+  "summary_en": "Transformers v5.26.0 added support for Qwen4, Qwen4-MoE, and Ai2’s Molmo3. During the same time window, vLLM submitted a deployment recipe for Qwen4-35B-A3B. The note frames these updates as bringing both edge-device support and the inference stack online simultaneously, indicating coordinated availability across the full deployment pipeline, from model integration through serving deployment.",
+  "body": "Transformers v5.26.0（10:09）加入 Qwen4、Qwen4-MoE 与 Ai2 的 Molmo3 支持，vLLM 同窗口（10:14）提交 Qwen4-35B-A3B 部署配方，端侧到推理栈同时就位。\n\n论文\n- Time to Ground: Can GUI Grounding Match Human Efficiency? — HF 当日第一（21 赞）。提出 ScreenSpot-Efficiency（9,160 个真实录屏任务）与 H-GATE 指标，把 GUI 定位精度和延迟一起对照人类专家耗时评估，结论是缩放/裁剪推理反而更慢。\n  https://huggingface.co/papers/2611.41659\n- TTT-Drive: Test-Time Scene Memory for Feed-Forward Dynamic Urban Reconstruction — HF 当日第二。用 TTT 快速权重记忆替代全局注意力做长时序城市场景重建，16 秒 96 视角下注意力基线 OOM，它仍可跑，8 秒序列上比 DGGT 快 5.9 倍、峰值显存低 35.4%。\n  https://huggingface.co/papers/2612.04347\n- Recurloop Transformer: Superposition Across Depth and Tokens — 把「纵向深度循环 + 横向 token 循环」统一成权重叠加，1.3B 规模下在等 token/等 FLOP 条件下取得最高 2.39 倍 FLOP 效率与 1.64–1.85 倍 H100 训练加速，并开放模型与代码。\n  https://huggingface.co/papers/2612.03907\n- What and Where: Side-Decoupled Language-Image Pre-Training (SdLIP) — 受生物视觉皮层通路启发，把语义与空间信息拆成两套 token 集合，深度估计/分割超过 DINOv3，通用 VQA 追平 SigLIP2，同时提升机器人空间智能。\n  https://arxiv.org/abs/2612.02243\n\nGitHub与基建\n- Release v5.26.0（transformers） — 12 月 4 日 10:09（北京时间）发布：新增 Qwen4 / Qwen4-MoE 支持（Gated DeltaNet + Qwen 稀疏注意力，含图文/视频路径）、Ai2 的 Molmo3 空间定位模型、WeatherNext 2 气象预测与 Liquid Codec 语音模型。\n  https://github.com/huggingface/transformers/releases/tag/v5.26.0\n- [Recipe] Add Qwen4-35B-A3B（vLLM #71737） — 10:14 提交，官方配方注明该模型为 35B 总参/3B 激活的多模态 MoE，附原生 NVFP4 KV cache（约为 BF16 的 1/3.6）与 1M 上下文，AMD 工程师共同提交。\n  https://github.com/vllm-project/vllm/commit/67664d0bfc43b25ecfbd446447b65b00a7998f42\n- LiteLLM v1.114.0-dev.1 — 10:27 发布：网关侧新增按 key/按团队的 ITPM/OTPM 限流、v3 限流器，以及在 bedrock_mantle 原生提供 Claude 服务等改动。\n  https://github.com/BerriAI/litellm/releases/tag/v1.114.0-dev.1\n- [Feat][XPU] fp8: Quantize online FP8 MoE experts while loading（SGLang #52960） — 09:23 提交，XPU 路径在加载权重时在线量化 FP8 MoE 专家，降低显存与部署门槛；同窗口还补了 Qwen4-35B-A3B cookbook。\n  https://github.com/sgl-project/sglang/commit/78a07084a9276da0ad0baae5b79afa2dee8bf79c\n- Ollama v0.40.21-rc0（llama.cpp 升到 b12973） — 08:29 发布的候选版，本次唯一变更是把内置 llama.cpp 提升到 b12973，属于今天 llama.cpp 高频构建节奏的一环。\n  https://github.com/ollama/ollama/releases/tag/v0.40.21-rc0\n\n系统\n- Amazon 推动扩展 Linux core scheduling，隔离共享 L2 的 CPU — 12 月 4 日 09:29（北京时间）。AWS 工程师向内核邮件列表提交补丁，把 core scheduling 的隔离单元从 SMT 兄弟集推广到「共享 L2 的 cluster」，以应对 Prime+Probe 类跨核侧信道。\n  https://www.phoronix.com/news/AWS-Core-Scheduling-Beyond-SMT\n\nSource: https://github.com/huggingface/transformers/releases/tag/v5.26.0",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
+    "verified_at": "2026-12-04T02:59:43Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
