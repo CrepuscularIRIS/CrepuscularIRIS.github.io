@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-04-methode-ddf319a5",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-04T04:59:34Z",
+  "title": "TensorLean：首个面向生产级 GPU kernel 的形式化验证框架（arXiv 2612.05654）",
+  "summary": "TensorLean 用 Lean 4 与 SMT 求解器对编译后 PTX 做形式化验证，在 FlashAttention-2/-3/-4、DeepSeek DeepGEMM、LinkedIn Liger Kernel 的 2078 个 kernel 实例上证明 1180 个正确，并挖出 66 个此前未知的 bug。",
+  "summary_en": "TensorLean is described as the first formal verification framework for production-grade GPU kernels. It reportedly uses Lean 4 and SMT solvers to formally verify compiled PTX across 2,078 kernel instances from FlashAttention-2/-3/-4, DeepSeek DeepGEMM, and LinkedIn Liger Kernel. The note reports correctness proofs for 1,180 instances and the discovery of 66 previously unknown bugs.",
+  "body": "TensorLean 用 Lean 4 与 SMT 求解器对编译后 PTX 做形式化验证，在 FlashAttention-2/-3/-4、DeepSeek DeepGEMM、LinkedIn Liger Kernel 的 2078 个 kernel 实例上证明 1180 个正确，并挖出 66 个此前未知的 bug。\n\n论文\n- TensorLean: Formal Verification of Production GPU Kernels — 今日 Hugging Face 热度第一（174 票）：首次把形式化验证带进生产级 GPU kernel，覆盖 FlashAttention-2/-3/-4、DeepSeek DeepGEMM、Liger Kernel 共 143 个 kernel、2078 个实例，证明 1180 个正确并发现 66 个未知 bug（均已上报开发者）。\n  https://arxiv.org/abs/2612.05654\n- Native Draft Architectures for Speculative Decoding in the Coding Era — Spancast 用非 Transformer 的有状态草稿器 + Masked Parallel Tree Decoding 针对代码生成优化投机解码，平均接受长度与 token 间延迟优于既有学习式/检索式基线。\n  https://arxiv.org/abs/2612.05048\n- USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation — NVIDIA 提出带物理类型的自改进资产生成闭环与 DailyAct 基准，生成的可变形物体策略可 sim-to-real 迁移到真机。\n  https://arxiv.org/abs/2612.03411\n- Native Autoregressive Few-step Video Diffusion Model — 不依赖双向预训练与 ODE-init 初始化，UCF-101 上 FVD 超越双向模型 21.5%，并完成从预训练到少步蒸馏的完整自回归视频流水线。\n  https://arxiv.org/abs/2612.04334\n- Rethinking Active Perception with Passive VLMs — 冻结 VLM 直接决定相机/交互动作并自评证据，17 项任务上接近 oracle 视角精度，在真实移动机械臂上从初始视角 24.4% 提升到 66.9%。\n  https://arxiv.org/abs/2612.03306\n- Sol³: Accelerating Video Diffusion for Free via Hierarchical Sparse Attention Routing — 训练无关的分层稀疏注意力路由，达成 86% 注意力稀疏度与 3.07 倍注意力加速，同时基本保持生成质量。\n  https://arxiv.org/abs/2611.32562\n\nGitHub与基建\n- vLLM: 为 Qwen4-35B-A3B 增加 FP8 配方（M890） — 12月4日 11:04（北京时间）合入，Qwen4-35B-A3B 在 M890 上的 FP8 部署配方，配合同期的基础配方支持。\n  https://github.com/vllm-project/vllm/commit/4e6372f45e16c09a908ebdd089106597b6fa3b5b\n- vLLM: FlexKVConnectorV1 适配新版 connector API — 10:58（北京时间）合入，KV 连接器接口对齐，为外部 KV 传输/分层缓存部署扫清兼容性障碍。\n  https://github.com/vllm-project/vllm/commit/9b772c33503bedbe458bb9a3dc2a45ce93a0e21c\n- vLLM: Nemotron Shortcut 移除 ragged MTP 的 GPU 同步 — 12:43（北京时间）合入，针对多 token 预测 ragged batch 去掉主机侧同步，属于推理延迟优化。\n  https://github.com/vllm-project/vllm/commit/11f8353ae74f0138ba1af4d01e36e0fff3f116cb\n- SGLang: LoRA MoE 的 FP8 / block-scaled CuTeDSL GEMM 系列 — 12:24（北京时间）起连续合入行缩放 FP8、路由量化器与 SM100 block-scaled GEMM，为 MoE LoRA 提供低比特高效路径。\n  https://github.com/sgl-project/sglang/commit/6b808f60510a8de75fb895b45535a95a3ddb410a\n- SGLang: 支持 ModernBERT embeddings — 11:18（北京时间）合入，补齐 ModernBERT 系列模型的 embedding 支持。\n  https://github.com/sgl-project/sglang/commit/7432aea11574423f7cb6f25b907174753a981fa7\n- LiteLLM: 版本推进到 1.114.0 并修复 OTel 脱敏与预算路由 — 12小时内完成 1.113.0→1.114.0 版本推进，并在同一时段修复 OTel 消息脱敏/掩码标志、预算拒绝策略路由与成本表等多项网关问题。\n  https://github.com/BerriAI/litellm/commit/754325a07430ca378e3e12fc501ad4b3f6df8df1\n- Ollama v0.40.21 发布（内置 llama.cpp b12973） — 12月4日 08:29（北京时间）打标，本次主要变更是升级到 llama.cpp b12973（含高通 Hexagon conv2d_dw 内核拆分与 f16/f32 混合类型支持）。\n  https://github.com/ollama/ollama/releases/tag/v0.40.21\n\nSource: https://arxiv.org/abs/2612.05654",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.05654",
+    "verified_at": "2026-12-04T04:59:34Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
