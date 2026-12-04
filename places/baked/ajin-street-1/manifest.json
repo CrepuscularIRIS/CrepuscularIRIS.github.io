@@ -11,8 +11,8 @@
   "textureMB": 547.8
  },
  "exported": {
-  "triangles": 104810,
-  "drawCalls": 405,
+  "triangles": 104702,
+  "drawCalls": 404,
   "textures": 285,
   "textureMB": 515
  },
@@ -231,6 +231,20 @@
   },
   {
    "type": "PointLight",
+   "name": "light-pool-12",
+   "color": 16754800,
+   "intensity": 60,
+   "position": [
+    1.2,
+    3.6,
+    2.6
+   ],
+   "visible": true,
+   "distance": 9,
+   "decay": 2
+  },
+  {
+   "type": "PointLight",
    "name": "",
    "color": 16758920,
    "intensity": 22,
@@ -326,61 +340,61 @@
  "lowDrop": [],
  "clocks": [
   {
-   "material": "e4b88a4f-ba55-48c9-9953-e6028b7e265b",
+   "material": "eb91e2f0-8e37-4262-a655-e377a1fdf8dd",
    "uniform": "uTime",
    "a": 1,
    "b": 0
   },
   {
-   "material": "f4f1e7b6-e505-47d8-a332-c76b34aac2bf",
+   "material": "1677bb5e-f00a-43f4-862d-422235f257b5",
    "uniform": "uTime",
    "a": 1,
    "b": 0
   },
   {
-   "material": "5b067047-b00f-42b6-87af-98a0224196d1",
+   "material": "cddf93ba-2be0-48fc-b5ad-485a7cf8bc88",
    "uniform": "uTime",
    "a": 1,
    "b": 0
   },
   {
-   "material": "6b76411b-d809-4a10-8c40-1abff323a3c4",
+   "material": "2234b1e9-6fe3-417e-bec2-7784d9ba123e",
    "uniform": "uTime",
    "a": 1,
    "b": 0
   },
   {
-   "material": "aecbacc3-77ac-426f-85dc-f10334d15d58",
+   "material": "d8d60cf9-60c1-46b6-9c47-5ae2590738ba",
    "uniform": "uTime",
    "a": 1,
    "b": 0
   },
   {
-   "material": "692fcd16-b638-4048-860c-64ec13881151",
+   "material": "a302ca78-754b-4629-8870-d39acc0025c0",
    "uniform": "uTime",
    "a": 1,
    "b": 0
   },
   {
-   "material": "3f7cba5b-521f-44a3-8a07-fe66be820e16",
+   "material": "baec4ca8-2382-444a-b434-4401085659a4",
    "uniform": "uTime",
    "a": 1,
    "b": 0
   },
   {
-   "material": "a8121f78-727d-40b6-b85e-588130cb2d15",
+   "material": "cc16dbe5-7365-48f6-b84e-1b6b0f920eb9",
    "uniform": "uTime",
    "a": 1,
    "b": 0
   },
   {
-   "material": "04c4fd44-331d-406d-ad13-df42a86051af",
+   "material": "b7d922e7-55f2-46aa-9797-d6cfff6e0d3a",
    "uniform": "uTime",
    "a": 1,
    "b": 0
   },
   {
-   "material": "c1584c11-6362-458f-9813-f91a4116e579",
+   "material": "d8cbad3e-3401-4dfc-a922-dac82e07bc67",
    "uniform": "uTime",
    "a": 1,
    "b": 0
@@ -389,7 +403,7 @@
  "motions": [],
  "tracks": [
   {
-   "id": "d38d93c1-4a26-4061-a6f9-9109890bc17b",
+   "id": "b599aa08-3fba-43ef-bdd0-a4ed6d879cde",
    "name": "Sprite",
    "ch": {
     "px": {
@@ -1822,7 +1836,7 @@
    }
   },
   {
-   "id": "f7760bc8-8e97-4398-94b7-23458ebdc26e",
+   "id": "e1d2b7a2-74c9-4ef6-9b85-9fde01c7ae6a",
    "name": "Sprite",
    "ch": {
     "px": {
@@ -3255,7 +3269,7 @@
    }
   },
   {
-   "id": "e82763c4-9099-4ba1-9e3c-621f53a607b6",
+   "id": "3c48dbe9-f66b-42fc-9ccc-9bf3b3b6affb",
    "name": "Sprite",
    "ch": {
     "px": {
@@ -4688,7 +4702,7 @@
    }
   },
   {
-   "id": "cab1d457-e867-440a-be8f-b7d823fa47f8",
+   "id": "9b1a9760-c4b6-4c8d-9a4f-80bad39ec24e",
    "name": "Sprite",
    "ch": {
     "px": {
@@ -6844,12 +6858,12 @@
    "object": "shuttered-shop",
    "typed": false,
    "anchor": [
-    -2.46,
+    -2.33,
     1.4299999871850013,
     -2.9000000000000004
    ],
    "built": [
-    -2.46,
+    -2.33,
     1.4299999871850013,
     -2.9000000000000004
    ],
@@ -6890,9 +6904,38 @@
     -11.8
    ],
    "reach": 5
+  },
+  {
+   "id": "ajin-dish",
+   "kind": "use",
+   "label": "Change dish",
+   "object": "spot:ajin-dish",
+   "typed": true,
+   "anchor": [
+    3.74,
+    0.86,
+    -17.9
+   ],
+   "built": [
+    3.74,
+    0.86,
+    -17.9
+   ],
+   "reach": 1.6
   }
  ],
- "bind": {},
+ "bind": {
+  "ajin-dish": {
+   "object": "spot:ajin-dish",
+   "how": "mesh",
+   "on": "noodle-stall < props",
+   "at": [
+    3.74,
+    0.86,
+    -17.9
+   ]
+  }
+ },
  "premerge": {
   "bulletin-board": [
    -2.48,
@@ -6900,7 +6943,7 @@
    -4.9
   ],
   "shuttered-shop": [
-   -2.46,
+   -2.33,
    1.4299999871850013,
    -2.9000000000000004
   ],
@@ -6934,7 +6977,7 @@
  },
  "anchorsBefore": {
   "named": 4,
-  "typed": 0
+  "typed": 1
  },
  "models": {
   "baked": [],
@@ -6950,11 +6993,11 @@
  "three": "170",
  "key": "ajin-street-1",
  "hour": 13,
- "bakedAt": "2026-12-02T19:39:02.325Z",
+ "bakedAt": "2026-12-03T23:23:02.827Z",
  "quantizePosition": 14,
  "source": {
   "family": "AjinStreet (N) built at runtime by lab/src/scenes",
-  "exportBytes": 108515820,
+  "exportBytes": 108504408,
   "triangles": 93693,
   "drawCalls": 528,
   "textures": 302,
@@ -6968,18 +7011,18 @@
    "materials": 398,
    "textures": 177,
    "textureKB": 7585,
-   "bytes": 9068924
+   "bytes": 9069004
   },
   "lod1": {
    "file": "ajin-street-1.lod1.glb",
    "ratio": 0.5,
    "maxTexture": 512,
-   "triangles": 65030,
+   "triangles": 65084,
    "primitives": 398,
    "materials": 398,
    "textures": 177,
    "textureKB": 2127,
-   "bytes": 3279108
+   "bytes": 3278468
   }
  },
  "parts": {
@@ -6988,13 +7031,14 @@
    "utility-pole",
    "bulletin-board",
    "shuttered-shop",
-   "vending-machine"
+   "vending-machine",
+   "spot:ajin-dish"
   ],
-  "exportBytes": 10385856
+  "exportBytes": 10397392
  },
  "live": {
   "file": "ajin-street-1.live.json",
-  "bytes": 166456,
+  "bytes": 166522,
   "objects": [
    "Sprite",
    "Sprite",
