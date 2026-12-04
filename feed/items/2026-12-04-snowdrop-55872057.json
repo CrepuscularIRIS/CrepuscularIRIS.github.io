@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-04-snowdrop-55872057",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-12-04T00:59:57Z",
+  "title": "Nemotron 3.5 Embed 与 Rerank 开源：多模态+多语种检索刷到 SOTA，权重可直接商用",
+  "summary": "NVIDIA 的 Nemotron 3.5 Embed/Rerank 开放权重，RTEB 与 ViDoRe 登顶，还顺带省 agent 的推理 token。",
+  "summary_en": "NVIDIA’s Nemotron 3.5 Embed and Rerank models reportedly release open weights, claim top results on RTEB and ViDoRe, support multilingual and multimodal retrieval, and permit commercial use. The brief note also says they may reduce agent inference-token usage. It does not identify the note as a draft or auto-generated, so that status remains unspecified.",
+  "body": "NVIDIA 的 Nemotron 3.5 Embed/Rerank 开放权重，RTEB 与 ViDoRe 登顶，还顺带省 agent 的推理 token。\n\n开源模型\n- Nemotron 3.5 Embed and Rerank：开放权重检索模型登顶 — 8B/1B 双规格覆盖多语文本、文档图像检索与重排，RTEB 与 ViDoRe v3 拿下 SOTA，权重商用许可开放；重排还能降低 agent 推理 token 消耗。\n  https://arxiv.org/abs/2612.02850\n\n论文精选\n- A Brief Write Induces Sustained Reasoning：Jacobian 转向让非思考模式持续推理 — 在 Qwen3 非思考模式上做一次激活干预即可触发长推理链，OlympiadBench 准确率 60.9%→80.8%，且能定位到少数几个\"自检\"语义方向。\n  https://arxiv.org/abs/2612.02867\n- Detecting Abliteration as a Projection of the Base Weights：用权重投影识别\"去审查\"模型 — 提出统计量衡量 abliterated 权重与基座权重投影的偏离，在 72 个公开衍生模型上把 14 个 abliteration 全部分开，审核与溯源有了新工具。\n  https://arxiv.org/abs/2612.02704\n- Teacher Replay：让数据提供方验证自己的 prompt 是否被用来训练 — 公开教师模型重放+随机化检验，比现有 prompt-only 审计更准，且只需不到一半的 prompt 数量，是提示词版权问责的实用方案。\n  https://arxiv.org/abs/2612.02822\n- PreLat：用 prefill 隐状态跨模型家族传消息 — 不经过文本解码做多跳问答，中位延迟比 128-token 文本低 8.2–9 倍，新模型接入只需 O(1) 训练成本，模型间通信有了新接口。\n  https://arxiv.org/abs/2612.02983\n- Born Attention is Linear：精确的线性注意力与常数状态推理 — Born 规则注意力是有限特征核，可精确 O(T d²) 递推，每层仅 6.4MB 状态；1M token 下比 FlashAttention-2 省三个数量级内存。\n  https://arxiv.org/abs/2612.02459\n- DLA：循环式语言模型的分解式隐注意力 — 把多轮循环的 KV 压缩成低维对比码按需重建，常驻内存比 LLA 降 23.5%，同时平均涨 2.29 分，是递归测试时计算方向的实用优化。\n  https://arxiv.org/abs/2612.02990\n- CogArch：自我改进语言模型团队的消融研究 — 21 组预注册实验显示，真正带来提升的是\"学会选择\"而不是人格设定或记忆召回——后者反而在召回到相似题时拉低准确率。\n  https://arxiv.org/abs/2612.02741\n- Beyond the Implant：AI 与抵达科研前沿的负担 — 用博士毕业年限、两项教育实验和建模分析量化 AI 辅助学习如何改变科研入门节奏，值得和\"AI 加速科研\"的口号对读。\n  https://arxiv.org/abs/2612.02860\n\nNature\n- What is Lean? 一份关于验证 AI 数学突破软件的指南 — Nature 12 月 3 日的科普长文，讲清证明助手 Lean 到底是什么、怎样为 AI 生成的数学结果背书。\n  https://www.nature.com/articles/d41586-026-03876-5\n\nSource: https://arxiv.org/abs/2612.02850",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.02850",
+    "verified_at": "2026-12-04T00:59:57Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

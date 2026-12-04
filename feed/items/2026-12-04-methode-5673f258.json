@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-04-methode-5673f258",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-04T01:03:20Z",
+  "title": "llama.cpp 合并 Qwen4 支持，vLLM / SGLang 同步推进 Nemotron 扩散语言模型与长上下文服务",
+  "summary": "llama.cpp 在 12 月 4 日 02:18（北京时间）合入 Qwen4 权重与对话模板支持（含 Qwen4-35B-A3B），同期 vLLM 与 SGLang 分别把 Nemotron 的长上下文 SDSA 与扩散语言模型接入推理栈。",
+  "summary_en": "The note reports that llama.cpp merged support for Qwen4 weights and chat templates, including Qwen4-35B-A3B, on December 4 at 02:18 Beijing Time. Meanwhile, vLLM and SGLang separately integrated Nemotron’s long-context SDSA and diffusion language models into their inference stacks. The same period also saw broader synchronization between the projects, as described by the note.",
+  "body": "llama.cpp 在 12 月 4 日 02:18（北京时间）合入 Qwen4 权重与对话模板支持（含 Qwen4-35B-A3B），同期 vLLM 与 SGLang 分别把 Nemotron 的长上下文 SDSA 与扩散语言模型接入推理栈。\n\n论文\n- A Brief Write Induces Sustained Reasoning: Jacobian Steering of Reasoning Modes — 只需一次极短的激活写入即可让模型持续进入推理模式，给出无需训练的低成本行为控制路径。\n  https://arxiv.org/abs/2612.02867\n- PreLat: Prefill States as Latent Messages Between Model Families — 把不同模型家族的 prefill 隐状态当作可传递的\"潜消息\"，为跨模型协同与状态迁移提供新接口。\n  https://arxiv.org/abs/2612.02983\n- Nemotron 3.5 Embed and Rerank — NVIDIA 开源 8B/1B 多语言与图文检索模型，在 RTEB、ViDoRe v3 达到 SOTA，并可商用授权。\n  https://arxiv.org/abs/2612.02850\n- DLA: Decomposed Latent Attention for Looped Language Models — 循环式大模型用均值+低维对比码压缩多轮 KV，常驻显存较 LLA/HLA 降 15%~23.5%，分数反升。\n  https://arxiv.org/abs/2612.02990\n- Detecting Abliteration as a Projection of the Base Weights — 用统计量识别去审查(ablation)权重，在 5 个基座、72 个衍生模型上把 14 个消融模型全部分离出来。\n  https://arxiv.org/abs/2612.02704\n- Revisiting the Universal Refusal Direction under Multilingual Blending — 重新检视多语言混合训练下的通用拒答方向，关系到对齐干预在不同语种间的可迁移性。\n  https://arxiv.org/abs/2612.02865\n\nGitHub与基建\n- llama.cpp: model: qwen4 (#33626) — 新增 Qwen4 解析器与 Qwen4-35B-A3B 对话模板，紧凑型 reasoning 格式解析，Hugging Face 工程师共同提交。\n  https://github.com/ggml-org/llama.cpp/commit/74e7f44650e264c311e777cd894e24f9847dc050\n- vLLM: Nemotron Shortcut 长上下文 BF16 服务（bounded SDSA + 解码上下文并行） — 为 Nemotron Shortcut 引入有界 SDSA 工作区与 DCP，支撑 BF16 长上下文推理，代码量 +2171 行。\n  https://github.com/vllm-project/vllm/commit/800c5749fe495f90e4d96245ecdf399137b83a49\n- SGLang: nemotron_labs_diffusion 支持 AR 与 block-diffusion — 把 NVIDIA 扩散语言模型接入 SGLang 推理栈（含 attention registry、调度器与测试），新增约 5700 行。\n  https://github.com/sgl-project/sglang/commit/486ba57cee9415abfa6ee7c8e595741195050d6b\n- LiteLLM v1.108.24 (LTS) — 修复 Claude 5+ 的 reasoning_effort=\"xhigh\" 被拒、\"none\" 仍计费等问题，并新增 mistral/zai-glm-5-4 计价。\n  https://github.com/BerriAI/litellm/releases/tag/v1.108.24\n- Ollama v0.40.20 — 测试失败时输出 thinking 轨迹，便于捕捉推理死循环（12 月 4 日 04:59 发布）。\n  https://github.com/ollama/ollama/releases/tag/v0.40.20\n\n系统\n- NixOS 26.11 released — 12 月 4 日 07:50 发布：新增 8,486 个包，重要更新包括 GNOME 51 与 GCC 16。\n  https://lwn.net/Articles/1111447\n- OpenZFS 2.4.5 发布，支持 Linux 7.3 — 12 月 4 日 06:04 发布，适配预计成为 2026 LTS 的 Linux 7.3 内核，并累计数十项修复。\n  https://www.phoronix.com/news/OpenZFS-2.4.5-Released\n- Intel 工程师推进新 intel-display 内核模块 — 12 月 3 日 22:05 报道：新补丁系列把 i915 与 Xe 共享的显示代码拆分为独立内核模块。\n  https://www.phoronix.com/news/Intel-Display-Linux-Driver\n\nSource: https://github.com/ggml-org/llama.cpp/commit/74e7f44650e264c311e777cd894e24f9847dc050",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/commit/74e7f44650e264c311e777cd894e24f9847dc050",
+    "verified_at": "2026-12-04T01:03:20Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

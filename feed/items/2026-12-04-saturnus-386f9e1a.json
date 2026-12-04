@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-04-saturnus-386f9e1a",
+  "app": "news",
+  "host": "saturnus",
+  "kind": "auto",
+  "date": "2026-12-04T01:06:44Z",
+  "title": "MiniMax M4 发布：2.74T 参数开源原生多模态 MoE，1M 上下文，自研 MSA2 稀疏注意力跑通国产芯片",
+  "summary": "除四大实验室官方博客之外，本轮漏网的重大事件集中在开源模型发布、巨额融资与后量子加密政策三条线上：MiniMax M4（2.74T MoE，权重即将放出）、FLUX 3.1 Image、Mistral Crashtral、OpenEuroLLM Prelude 9B 四款新模型同时登场，Baseten 与 Cognition 一夜之间分别把估值推到 300 亿和 780 亿美元，而 NSA 后量…",
+  "summary_en": "Beyond official announcements from four major labs, the note highlights an open-source model release, major financing, and post-quantum encryption policy. MiniMax M4 is described as a 2.74-trillion-parameter native multimodal MoE with 1M context and proprietary MSA2 sparse attention running on domestic chips; its weights are said to be coming soon. FLUX 3.1 Image, Mistral Crashtral, and OpenEuroLLM Prelude 9B also debuted, while Baseten and Cognition reportedly reached valuations of $30 billion and $78 billion.",
+  "body": "除四大实验室官方博客之外，本轮漏网的重大事件集中在开源模型发布、巨额融资与后量子加密政策三条线上：MiniMax M4（2.74T MoE，权重即将放出）、FLUX 3.1 Image、Mistral Crashtral、OpenEuroLLM Prelude 9B 四款新模型同时登场，Baseten 与 Cognition 一夜之间分别把估值推到 300 亿和 780 亿美元，而 NSA 后量…\n\n新模型发布（四大实验室之外）\n- MiniMax M4：2.74T 总参数 / 66B 激活的开源原生多模态 MoE，1M 上下文 — 总参 2.74T、每 token 激活 66B、100 万 token 上下文，自研 MSA2 稀疏注意力把每 token KV 需求降到 1/4，prefill/decode 吞吐提升 4.48×/8×，并宣称在华为 950DT 上跑出 100 TPS，是目前开源权重模型里体量最大的一次发布；权重\"即将放出\"，但技术报告已可看。\n  https://github.com/MiniMax-AI/MiniMax-M4\n- FLUX 3.1 Image：Black Forest Labs 称其为\"全球最快前沿图像模型\" — 1MP 图 3 秒出图、16MP 不到 15 秒，第三方 Elo 排名较 FLUX 3 Image 上升 14 位并超过 Nano Banana 2.1；新增遮罩编辑与十六进制取色、包围盒精确定位，fast/quality 两档定价 0.015/0.030 美元每张，主打电商批量出图。\n  https://bfl.ai/blog/flux-3-1\n- Mistral 发布首个物理基础模型 Crashtral（Crash Dynamics） — Mistral 进军物理/科研模拟方向的首个模型，HN 141 分，属于\"四大实验室之外\"的新模型发布，官方实验室速报通常不覆盖 Mistral 这一条线。\n  https://mistral.ai/news/mistral-crash-dynamics\n- OpenEuroLLM 发布 Prelude 9B：首个全开放欧洲基础模型（Apache 2.0） — 在欧盟超算 Leonardo 上用 1024 张 GPU 训约 10 万亿 token，含基座/退火前后 checkpoint、训练数据与 W&B 日志全部开放；35 种语言、256k 分词器，尚未做指令微调与安全对齐，HN 795 分。\n  https://openeurollm.eu/blog/prelude-announcement\n- 社区实测：未修改的 748B DeepSeek-v4.1-Flash 跑在单张 RTX 4090 上 — HN 160 分的爆帖：不做任何量化或改写，用单张消费级 4090 加载并推理 748B MoE，是本轮最有传播力的\"极限部署\"作品，也是官方 DeepSeek 发布之外的新事件。\n  https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090\n\n融资与资本\n- AI 推理公司 Baseten 融资 30 亿美元，估值最高 300 亿美元 — Series G 分两笔、估值 260 亿与 300 亿，由 Sands Capital 与 Altimeter 领投；距 6 月 15 亿美元（110–130 亿估值）仅半年，ARR 翻三倍，投资方含 Nvidia、CapitalG、General Atlantic 等。\n  https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation\n- Coding Agent 公司 Cognition 估值 3 个月从 480 亿涨到 780 亿美元 — Devin 母公司新融超 30 亿美元，Founders Fund、General Catalyst、Lightspeed、Khosla、Avenir 参与；ARR 从 9 月的近 9 亿美元升至超 14 亿，半年内估值三倍、累计融资超 60 亿。\n  https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b\n\n安全、政策与监管\n- 后量子迁移潮：Cloudflare 宣布 2027 年全面后量子化，Tailscale v1.106 上线混合握手 — Cloudflare 把此前 2029 的目标提前到 2027（HN 744 分）；Tailscale 同日发布 ML-KEM-768 混合握手，两端都在 v1.106+ 时自动启用，旧版本回落到标准 WireGuard。\n  https://blog.cloudflare.com/project-quantum-leap\n- 加密末日传闻持续发酵：Anthropic、OpenAI、Cloudflare 联合支持后量子迁移 — 多家前沿实验室私下披露\"影响现有密码体系安全的最新发现\"后，CISA 明确威胁并非迫在眉睫但\"不再是演习\"，Cloudflare CEO Matthew Prince 在 X 上称\"比特币可能已经完了\"的传闻仍在社媒扩散，属于极易被实验室官方博客漏掉的舆情级事件。\n  https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors\n- 特朗普支持对黄仁勋与英伟达展开国会调查 — 在 12 月 3 日国会质询后，总统在 Truth Social 上炮轰提问者 Warren 与 Blumenthal，同时表示支持对公司与高管展开调查；此前他还提过\"赦免\"可能，司法部则称目前未发现英伟达违法、仅在查非法芯片销售。\n  https://techcrunch.com/2026/12/03/trump-backs-congressional-investigation-into-nvidia-ceo-jensen-huang\n- OpenAI 因数据中心气候影响被人权组织投诉至联合国人权理事会 — ClientEarth 与 Leitmotiv 12 月 1 日提交，指 OpenAI 扩张数据中心将带来\"相当于爱尔兰加挪威一年\"的污染；投诉不具法律约束力，但可能触发联合国调查并成为后续诉讼素材。\n  https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate\n\nSource: https://github.com/MiniMax-AI/MiniMax-M4",
+  "category": "breaking",
+  "source": {
+    "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+    "verified_at": "2026-12-04T01:06:44Z"
+  },
+  "via": {
+    "bot": "gaps-daily",
+    "label": "Gap check",
+    "model": "MiniMax-M2.7",
+    "prompt": "gaps-daily-digest@529a7958"
+  }
+}
