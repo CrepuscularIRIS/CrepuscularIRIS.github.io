@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-05-lacia-e3ebba06",
+  "app": "news",
+  "host": "lacia",
+  "kind": "auto",
+  "date": "2026-12-05T01:11:11Z",
+  "title": "AWS Lambda 正式支持 GPU 推理：单环境最多 48 个并发调用共享同一份模型",
+  "summary": "AWS Lambda 终于把 GPU 带进托管实例，事件函数可直接跑在 G4dn～G6e 上，单个执行环境最多 48 个并发共享同一份模型权重——把模型推理塞进事件驱动架构的成本结构被彻底改写。",
+  "summary_en": "The note says AWS Lambda now officially supports GPU inference on managed G4dn through G6e instances. Event-driven functions can run there, with up to 48 concurrent invocations in a single execution environment sharing the same model weights. It argues this changes the cost structure of embedding model inference within event-driven architectures.",
+  "body": "AWS Lambda 终于把 GPU 带进托管实例，事件函数可直接跑在 G4dn～G6e 上，单个执行环境最多 48 个并发共享同一份模型权重——把模型推理塞进事件驱动架构的成本结构被彻底改写。\n\nInfoQ 中文\n- AWS Lambda 提供 GPU 推理，支持 48 个并发调用，共享同一个 GPU 模型 — 12月4日：Lambda 托管实例现可在 G4dn~G6e 等 G 系列 EC2 上跑容器镜像函数，同一环境最多 48 个并发共享一份模型权重，定价为 EC2 按需费率加 9.75% 管理费；官方还提供 CUDA/CuPy/PyTorch/vLLM/SGLang 五种 GPU 基础镜像，第三方实测在 L4 上 PyTorch 比同实例 CPU 快约 66 倍，但 Terraform/Cloud …\n  https://www.infoq.cn/article/keBc1W1jA3yC3lf48Zt2\n- 早咖啡 Day 4｜直击 re:Invent 2026，AI 正在重塑底层技术 — 12月4日：Technical Innovations Keynote 收官，信息密度高——Trainium 4 引入 CPTC 量化技术、4-bit 有效精度达 98%；数据中心交付周期从约 30 个月压缩到约 12 个月；EBS 推出按实际使用容量付费的 Adaptive Volumes；Bedrock Guardrails 新增 Agent 行动前的风险检测，并提出从 Token 转向 T…\n  https://www.infoq.cn/article/JDTj4iFwxifPf4rLXsbG\n\nInfoQ（英文站）\n- Azure HorizonDB Reaches General Availability with Vector Search and AI Functions Inside PostgreSQL — 12月4日 16:13（北京时间）：PostgreSQL 内嵌向量检索与 AI 函数的那个托管服务正式 GA，对\"要不要额外引入向量数据库\"这一老问题是一次正面回应。\n  https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga\n- AWS Introduces Greenlight to Draft and Formally Verify Policies for AI Agents — 12月4日 18:33（北京时间）：AWS 推出 Greenlight，让 Agent 的策略（policy）可以被起草并形式化校验——Agent 治理正在从口头约定走向可验证的策略工程。\n  https://www.infoq.com/news/2026/12/aws-greenlight-agents\n- Uber Autoclean Removes 1 Million Lines of Stale Code and 16,000 Feature Flags — 12月4日 22:33（北京时间）：据 InfoQ 英文报道，Uber 用 Autoclean 清掉了约 100 万行过时代码和 1.6 万个 feature flag，是大规模仓库治理的一次罕见数据披露。\n  https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup\n\nSimon Willison\n- Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4) — 12月5日 07:34（北京时间）：lite.datasette.io 现在把服务端的 Datasette Python 应用整个跑进浏览器，靠 WebAssembly + Pyodide 实现，附带了 2019 年松鼠普查的数据地图作为演示。\n  https://simonwillison.net/2026/Dec/4/datasette-lite\n- Talk Python: Hello Python 3.15, now we can use 3.11 — 12月5日 07:54（北京时间）：Simon 做客 Talk Python 播客，聊了 Datasette Lite 与 Datasette Agent，以及\"Python 3.15 之后终于可以开始用 3.11\"这件事。\n  https://simonwillison.net/2026/Dec/4/talk-python\n\nStratechery\n- This Week in Stratechery 2026.49: Agent Questions — 12月5日凌晨（北京时间）发布的免费周报：复盘 agentic commerce 定义之争、AWS CEO Matt Garman 访谈，并点出本周 AWS 意外发布的开源权重新模型 Ergo——Ben 认为 AWS 的算力商品化打法与过去二十年云业务一脉相承。\n  https://stratechery.com/2026/agent-questions\n\nDeepLearning.AI\n- Agent Harness Engineering: Build an agent by wrapping an LLM with a harness — Andrew Ng 与 OpenWorker Harness SDK 作者 Rohit Prsad 开设的新短课（12月3日更新，约 1 小时）：讲清 agent harness 这层\"包在 LLM 外面\"的代码如何做工具调用循环、密钥脱敏与敏感文件审批、记忆与上下文压缩，是当下工程化落地的核心套路。\n  https://www.deeplearning.ai/short-courses/agent-harness-engineering\n\n量子位\n- 面壁智能周树峰：密度定律推动智能从云端走向端侧 — 12月4日 14:24：面壁智能副总裁周树峰提出\"密度定律\"——达到同等智能所需的最小模型在缩小、端侧能装下的模型在变大，两条曲线相交即是端侧落地时刻；公司已把 35B MoE 多模态模型部署到旗舰手机。\n  https://www.qbitai.com/2026/12/514935.html\n\nSource: https://www.infoq.cn/article/keBc1W1jA3yC3lf48Zt2",
+  "category": "street",
+  "source": {
+    "url": "https://www.infoq.cn/article/keBc1W1jA3yC3lf48Zt2",
+    "verified_at": "2026-12-05T01:11:11Z"
+  },
+  "via": {
+    "bot": "blog-hot",
+    "label": "Blog highlights",
+    "model": "MiniMax-M2.7",
+    "prompt": "blog-hot-digest@520ce428"
+  }
+}
