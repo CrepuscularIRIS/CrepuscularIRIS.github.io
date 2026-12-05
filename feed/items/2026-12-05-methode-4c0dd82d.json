@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-05-methode-4c0dd82d",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-05T11:05:13Z",
+  "title": "llama.cpp 为 ggml-rpc 补上 rdma_cm 通路，原生 InfiniBand / iWARP 不再静默退回 TCP",
+  "summary": "llama.cpp 的 RDMA 传输在原生 InfiniBand/iWARP 上因 GID 探测失败会静默退回 TCP，18:37（北京时间）合入的 rdma_cm 回退路径修掉了这个问题，同时修正了 IB 的 RNR 计时导致的传输停顿。",
+  "summary_en": "This window (roughly 17:00-19:02 Beijing time, Dec 5) was dominated by inference-engine infrastructure work. The lead item is a llama.cpp ggml-rpc commit adding an rdma_cm setup path for InfiniBand and iWARP: the previous RDMA probe only matched IP-mapped GIDs, so native IB or iWARP clusters silently fell back to TCP; the fix also sets min_rnr_timer to 1 after connection setup to avoid IB transfers stalling on every RNR NAK. Other fresh commits: llama.cpp added few-row MMQ kernels for F8_E4M3 weights on CUDA and d2t draft-vocabulary trimming for Qwen3.5 MTP speculative decoding; vLLM extended the Qwen4Exp Triton hyper-connection up/gate-mix kernel to SM8x, fused block-FP8 group-128 input quantization into the input RMSNorm for Qwen3.5, verified the Qwen4-35B-A3B recipe on B200, enabled direct weight reload by default, and normalized direct image inputs for multimodal parsing. SGLang v1.0.0 was published earlier today with the sgl-router 0.1.0 and a Rust serving stack. No new arXiv or journal items appeared on this Saturday window.",
+  "body": "llama.cpp 的 RDMA 传输在原生 InfiniBand/iWARP 上因 GID 探测失败会静默退回 TCP，18:37（北京时间）合入的 rdma_cm 回退路径修掉了这个问题，同时修正了 IB 的 RNR 计时导致的传输停顿。\n\nGitHub 与基建\n- llama.cpp: rpc 增加 rdma_cm 通路，支持原生 IB 与 iWARP — 18:37（北京时间）：原 RDMA 探测只匹配 IP-mapped GID，原生 InfiniBand/iWARP 上会静默走 TCP；现在 GID 探测失败回退 rdma_cm，并把 IB 的 min_rnr_timer 设为 1，修掉每次 RNR NAK 都卡满 655ms 的停顿。\n  https://github.com/ggml-org/llama.cpp/commit/8ebee8b13e59826b2285b7bafb5c7c6f91a1d38c\n- llama.cpp: qwen35 支持 d2t draft-vocabulary trim 的 MTP 投机解码 — 18:28：qwen35/qwen35moe 在 MTP 投机解码时按 d2t 元数据裁剪草稿词表，进一步压缩采样开销。\n  https://github.com/ggml-org/llama.cpp/commit/04b24aa534b51bb268162bf5e80bc9c81a3a5dbe\n- llama.cpp: CUDA 为 F8_E4M3 权重加入 few-row MMQ — 18:10：新增加载 F8_E4M3 权重的少行矩阵乘路径，覆盖 Ada/Ampere，避免大批量场景下的性能浪费。\n  https://github.com/ggml-org/llama.cpp/commit/8f50b1db9a53059029f35bb6ae0084c01cee7b0b\n- vLLM: Qwen4Exp 的 Triton HC up+gate-mix 内核扩展到 SM8x — 19:02：Ampere 级卡也能走 Triton hyper-connection 的 up/gate-mix 融合路径，token 数大于 32 即启用。\n  https://github.com/vllm-project/vllm/commit/943e6dd49315e5d4329ef7e8df555a1f57af3633\n- vLLM: Qwen4-35B-A3B recipe 通过 B200 验证 — 19:01：部署配方元数据新增 b200: verified，官方支持列表再扩一块 Blackwell 卡。\n  https://github.com/vllm-project/vllm/commit/68a112a427a1fce0dfd9448b6ace7e43ba76e5d2\n- vLLM: Qwen3.5 把 block-FP8(group-128) 输入量化融合进 input RMSNorm — 18:44：减少 Qwen3.5/Qwen3.6 大权重块 FP8 路径上的中间张量与 kernel 启动开销。\n  https://github.com/vllm-project/vllm/commit/f065fb601f2c29f7e8257b85334f11a819f4cbb4\n- vLLM: VLLM_RELOAD_MODE=auto 下默认启用直接权重热重载 — 17:36：auto 模式不再需要额外配置即可走 direct reload；带 LoRA 配置时仍回退旧路径。\n  https://github.com/vllm-project/vllm/commit/8eb329d25d5c33af3a7438f5b367b77cba58f54f\n- vLLM: 多模态直传图片输入归一化修复 — 18:38：内存 numpy 图像（含 1/2/4 通道）统一转 RGB 再处理，修掉视觉输入解析不一致。\n  https://github.com/vllm-project/vllm/commit/c5228f79c1589eeca6e6b7f2ca90ac8fa4067d3d\n\n版本发布\n- SGLang v1.0.0 — 12 月 5 日 07:33 发布：1835 个 PR 汇总成 1.0，引入 sgl-router 0.1.0 与实验性 Rust 前端，GB300 上 DeepSeek-V4.1-Flash PD 单卡吞吐最高提升 59%，新增 Kimi-K3.1-Pro、ERNIE-5.5-Flash 等 12 个模型。\n  https://github.com/sgl-project/sglang/releases/tag/v1.0.0\n- Ollama v0.40.22-rc0 — 12 月 5 日 07:15：首个候选版本，给 EmbeddingGemma 2 图像输入放开 280 token 参考预算。\n  https://github.com/ollama/ollama/releases/tag/v0.40.22-rc0\n\nSource: https://github.com/ggml-org/llama.cpp/commit/8ebee8b13e59826b2285b7bafb5c7c6f91a1d38c",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/commit/8ebee8b13e59826b2285b7bafb5c7c6f91a1d38c",
+    "verified_at": "2026-12-05T11:05:13Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
