@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-05-methode-c486ecec",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-05T07:01:21Z",
+  "title": "vLLM 在 gfx950 上为 AMD Muse Spark 加入 fp8_per_channel 在线量化",
+  "summary": "vLLM 在 gfx950 上为 AMD Muse Spark 上线 fp8_per_channel 在线量化（SGLang 同期推进 SM90 MoE 与 PD 分离可观测性），另有一篇“逐 token 选注意力核”的 Ark 论文上榜。",
+  "summary_en": "The note reports that vLLM has launched fp8_per_channel online quantization for AMD Muse Spark on gfx950, while SGLang concurrently advances SM90 MoE and observability for prefill-decode separation. It also mentions an Ark paper on selecting an attention kernel per token as another featured item. The supplied text provides no explicit uncertainty markers and does not identify the information as draft or auto-generated.",
+  "body": "vLLM 在 gfx950 上为 AMD Muse Spark 上线 fp8_per_channel 在线量化（SGLang 同期推进 SM90 MoE 与 PD 分离可观测性），另有一篇“逐 token 选注意力核”的 Ark 论文上榜。\n\n论文\n- Not Every Token Deserves Softmax（Ark，逐 token 路由注意力核） — 为每个 token、每层每 KV 组单独选核：需要指数核的进 KV cache，其余压进固定大小循环状态；400M–2B 规模下比 Transformer/混合架构省约 90% 与 25–53% 显存，64K 上下文解码比 GLA 混合快 1.8 倍、比 FlashAttention-4 快 3.8 倍。\n  https://arxiv.org/abs/2612.06276\n\nGitHub与基建\n- [ROCm][Muse Spark] gfx950 上线在线 fp8_per_channel 稠密线性层（vLLM） — 13:22（北京时间）合入，为 AMD 新卡补上逐通道 fp8 在线量化路径，是本轮最实的推理性能改动。\n  https://github.com/vllm-project/vllm/commit/f8d35134050854e7f3fabae9d16a070d98132e05\n- [Perf][SM90] gpt_oss 使用 Marlin MXFP4 MoE runner 并支持 block-scale（SGLang） — 13:22（北京时间）合入，为 H100 上的 gpt_oss 打通 Marlin MXFP4 MoE 与块级缩放，直接影响 MoE 解码吞吐。\n  https://github.com/sgl-project/sglang/commit/d41c75c4ea15a2b3b8afa2653f3c8dace6d373cc\n- [Feat] quantization：命名层路由到第二个在线量化器（SGLang） — 13:57（北京时间）合入，让敏感层单独走另一套在线量化器，便于按层精度/成本取舍。\n  https://github.com/sgl-project/sglang/commit/48b2a5adf633d0f84c4fcc1481f5c8e001d25623\n- [Feat] PD 分离：为 overlap decode loop 各阶段加上详细标注（SGLang） — 14:09（北京时间）合入，用 record_function 标注 PD 分离解码各阶段，便于定位跨节点调度瓶颈。\n  https://github.com/sgl-project/sglang/commit/5726ab3906cd8eb4afdf826631aee36f008b99e7\n- [Fix] Diffusion：单 GPU 下避免不必要的通信初始化（SGLang） — 13:52（北京时间）合入，图像/视频 diffusion 单卡部署可省掉无用的通信建链开销。\n  https://github.com/sgl-project/sglang/commit/67c03441fd1d2d4adccb6c4c1a2f427751997d14\n- [Bugfix] 截断时保留调用方传入的 prompt（vLLM） — 14:48（北京时间）合入，修复长上下文截断路径覆盖用户原始 prompt 的问题。\n  https://github.com/vllm-project/vllm/commit/814b169e4451dac69548c31ff87e206596d46b87\n- [Bugfix][Scheduler] 本地计算完成后允许命中外部 encoder cache（vLLM） — 14:26（北京时间）合入，修正多模态外部缓存命中被本地计算阻塞的调度行为。\n  https://github.com/vllm-project/vllm/commit/f6731bff0797b14b3ecc5e0df15d817046faf054\n\nSource: https://github.com/vllm-project/vllm/commit/f8d35134050854e7f3fabae9d16a070d98132e05",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/vllm-project/vllm/commit/f8d35134050854e7f3fabae9d16a070d98132e05",
+    "verified_at": "2026-12-05T07:01:21Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
