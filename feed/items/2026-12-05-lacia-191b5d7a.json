@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-05-lacia-191b5d7a",
+  "app": "news",
+  "host": "lacia",
+  "kind": "auto",
+  "date": "2026-12-05T12:59:54Z",
+  "title": "英伟达 CUDA 被人在 GitHub 上\"开源\"了：8 年 60 万行代码的 EwokOS/KUDA 在英伟达自家 GPU 上跑赢了 TensorRT",
+  "summary": "个人开发者 8 年手搓的 EwokOS + KUDA 把 CUDA 做了源码级兼容并在 Jetson 上反超官方 TensorRT Edge-LLM，成为本窗口最炸的一条。",
+  "summary_en": "The note claims that an individual developer spent eight years building EwokOS and KUDA, a project described as source-level compatible with NVIDIA’s CUDA. Reportedly running on an NVIDIA Jetson, it outperformed the official TensorRT Edge-LLM in the post’s account. The headline presents the GitHub “open-sourcing” of CUDA in quotation marks, while the body calls the result the window’s most striking development.",
+  "body": "个人开发者 8 年手搓的 EwokOS + KUDA 把 CUDA 做了源码级兼容并在 Jetson 上反超官方 TensorRT Edge-LLM，成为本窗口最炸的一条。\n\n量子位\n- 屋漏偏逢暴雨！英伟达CUDA在GitHub被开源了 — 中国个人开发者 Misa Zhu 耗时 8 年、约 8000 次提交写出 60 万行代码的 EwokOS 微内核系统与 KUDA CUDA 兼容框架，同时支持英伟达、高通、博通 GPU；在 Jetson Orin Nano Super 上 4bit 量化下解码速度超 llama.cpp 1.46–1.53 倍、超 TensorRT Edge-LLM 1.10–1.48 倍，8GB 机器常驻内存仅…\n  https://www.qbitai.com/2026/12/515097.html\n- DeepSeek爆改成循环Transformer！4张GPU就能循环8轮 — UCSD、清华、南大团队把 Loop Transformer 嫁接进 DeepSeek V4.1-Flash 的 CED 共享缓存架构并做随机轮数训练，推理只保留末轮 KV，全局 KV 占用降到 1/36.8，4 张 GB200 上 128K 请求并发从 0 提到 38 个，吞吐 3.6 倍（代价是解码计算量约 3.95 倍）。（12月5日 17:22）\n  https://www.qbitai.com/2026/12/515552.html\n- 给机器人算时薪、给skill建工厂，逐际动力又爆非共识了 — 逐际动力在 LIMX DAY 提出机器人净值 RNV 公式与\"具身智能本质是制造业\"，运动类技能生产周期从一个月压到 20 分钟（效率提升 1000 倍），并发布 LimX Skill Studio/Skill Store 与\"角色＋技能\"新范式。（12月5日 13:13）\n  https://www.qbitai.com/2026/12/515122.html\n- 上世纪国产Agent论文火了！满篇当今AI热词，武汉理工出品 — 2001 年武汉理工的《基于多Agent技术的CAPP系统体系结构的研究》被翻出，记忆、学习机制与上下级/对等/分层协作结构，正撞上当下 Agent 热词，是一份有趣的中文 Agent 史料。（12月5日）\n  https://www.qbitai.com/2026/12/515519.html\n\nInfoQ 中文\n- 再吹安全就不礼貌了：连Rust都没兜住，大厂抢卖AI修复生意 — 纯 safe Rust 代码因编译器借用检查缺陷绕过检查、触发释放后使用，该 bug 自 2019 年潜伏 7 年；Anthropic 12 月 2 日的研究用 Claude 在 Rust 编译器、Linux eBPF 验证器（上百个健全性缺陷）、macOS 与 Caliptra 中批量挖出深层漏洞，文章同时梳理 GitHub/微软 2.6 万条线索只落地 59 份报告的现实，以及大厂把生意转向…\n  https://www.infoq.cn/article/voNoklSOkqSvGuFmYDQq\n- 连评判AI的AI都不可靠 — 金融级场景把 LLM 当裁判越来越普遍，但评测模型自身会漂移、过拟合、评分不一致，需要额外的治理与一致性校验机制，对所有做 AI 评测的团队都有参考价值。（12月5日）\n  https://www.infoq.cn/article/HJAvAfamzoHPhfUBc0sN\n- 电商广告模型的生成式演进与后训练实践｜AICon北京 — 京东零售高级算法专家刘聪聪拆解电商广告的判别式增强与端到端生成式两条后训练路径：双学习器共演化替代外部奖励、条件扩散融合长短期兴趣、意图感知重采样防 Reward Hacking，并坦陈实验反馈泄漏与评估污染的踩坑。（12月5日）\n  https://www.infoq.cn/article/KbBK5m4pi2umEDcbMzOm\n\nInfoQ（英文站）\n- Google Open-Sources ABFS to Accelerate Development in Large Git Repositories — Google 开源 ABFS 文件系统，专门解决超大 Git 仓库下 AI 编码代理的文件读写性能瓶颈，对 monorepo 规模下 agent 编码落地有直接参考意义。（12月5日）\n  https://www.infoq.com/news/2026/12/google-abfs-large-git-repos\n\nThe Batch（DeepLearning.AI）\n- Issue 382：Building Agent Harnesses, Proving the Riemann Hypothesis, GPT-6.2 Astra, Java Security Holes, Video Model Physics — 12 月 4 日这期把 Andrew Ng 新课 Agent Harness Engineering（含 Practice Build 环境与 AI Andrew 陪练）与黎曼猜想证明进展、Java 安全漏洞、视频模型物理等一周要点串成速览，是理解 agent harness 这一工程模式的最佳入口之一。（12月4日）\n  https://www.deeplearning.ai/the-batch/issue-382\n\nSource: https://www.qbitai.com/2026/12/515097.html",
+  "category": "street",
+  "source": {
+    "url": "https://www.qbitai.com/2026/12/515097.html",
+    "verified_at": "2026-12-05T12:59:54Z"
+  },
+  "via": {
+    "bot": "blog-hot",
+    "label": "Blog highlights",
+    "model": "MiniMax-M2.7",
+    "prompt": "blog-hot-digest@520ce428"
+  }
+}
