@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-05-methode-44c05262",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-05T08:58:39Z",
+  "title": "BAIR 发布 FantasticML：48 个专家验证的 ML 前沿研究任务，前沿智能体几乎全面超过人类 SOTA",
+  "summary": "BAIR 今日（12 月 5 日 17:00 CST）发布 FantasticML——48 个由领域专家深度参与验证的 ML 研究前沿任务，前沿模型在几乎所有任务上超过人类最优，但专家评审认为多数改进\"广度多于深度\"。",
+  "summary_en": "BAIR announced FantasticML today at 17:00 CST on December 5. The benchmark contains 48 frontier machine-learning research tasks, with domain experts deeply involved in validation. Frontier models reportedly surpassed human state-of-the-art performance on nearly every task. However, expert reviewers judged that most gains demonstrated greater breadth than depth, suggesting widespread performance does not necessarily imply deep advances.",
+  "body": "BAIR 今日（12 月 5 日 17:00 CST）发布 FantasticML——48 个由领域专家深度参与验证的 ML 研究前沿任务，前沿模型在几乎所有任务上超过人类最优，但专家评审认为多数改进\"广度多于深度\"。\n\n论文\n- FantasticML：专家验证的 ML 研究前沿智能体评测（arXiv 2612.03329） — 48 个任务、每题至少两位领域专家深度参与，含首个不靠启发式锚点的评分规则；并附 FanML-Alchemy 轻量数据集，可在不跑智能体的情况下预测表现。\n  https://arxiv.org/abs/2612.03329\n- Lead into Gold：符号生成的演绎数据竟大幅提升 LLM 推理 — 用纯程序（无教师模型）生成的多跳演绎语料替换 5–10% 指令微调数据，ProofWriter 提升 14 分、FOLIO 6 分，且通用基准不变——几乎零成本的推理能力来源。\n  https://arxiv.org/abs/2612.04365\n- 知识压缩与复用：AI 与人类对数学的贡献差异 — 基于 Mathlib 定义\"压缩债务\"，发现 AI agent 产出的定理证明长度约为人类的 20 倍，复用能力与人类相当但贡献方式缺乏可累积结构。\n  https://arxiv.org/abs/2612.04372\n- 通用对齐的不可能性：必须牺牲什么？ — 把对齐重述为资源受限的多利益相关方持续过程，用社会选择与重复训练模型给出不可能性结果，论证安全不能只依赖对齐。\n  https://arxiv.org/abs/2612.04420\n- MORS：度量正交稀疏分解的损失感知 LLM 压缩 — 把 Kronecker 近似 Fisher 的二阶信息引入稀疏字典学习目标与压缩分配，在多种模型与压缩率下稳定优于 SVD 方案。\n  https://arxiv.org/abs/2612.04379\n- 用原生空间数据扩展 fMRI 基础模型 — 不做模板对齐，单核 16 分钟完成预处理，训出覆盖 OpenNeuro 837 项研究、22373 小时数据的 fMRI 基础模型，与模板空间预训练表现相当。\n  https://arxiv.org/abs/2612.04367\n\n研究博客\n- Fantastic ML Discoveries and Where to Find Them（BAIR 博客，12 月 5 日 17:00 CST） — 论文解读版：每个任务是\"研究问题\"而非复现某一篇论文，例如 MoE 预训练优化器任务复现了 27 个优化器并在三个模型规模上训练。\n  https://bair.berkeley.edu/blog/2026/12/05/fantasticml\n\nGitHub与基建\n- vLLM 新增腾讯 HY4 的 MXFP4 部署 recipe — 774B 总参/49B 激活的旗舰多模态 MoE 提供 W4A16 MXFP4 量化权重，显存需求从 1859GB 降到 525GB，支持 H200/B300/GB300。\n  https://github.com/vllm-project/vllm/commit/49906af33c3aad007a901b8c422883dd08631593\n- vLLM：MultiprocExecutor RPC 加 call_id 标记，丢弃过期 worker 回包 — 修复多进程执行器中陈旧回包污染结果的竞态问题（12 月 5 日 16:54 CST 合入）。\n  https://github.com/vllm-project/vllm/commit/a7b9358da09ea2006237f08fe40ff229dc4d95ec\n- llama.cpp：Qwen4 MTP 归一化对齐 vLLM/SGLang 参考实现 — 改为对整个 hc*n_embd 残差做一次 RMSNorm，修复自喂草稿时接受率偏低的问题，无需重新转换 GGUF。\n  https://github.com/ggml-org/llama.cpp/commit/0a069810e605f3d5486bfea489164dba46647614\n- SGLang cookbook：Qwen4-35B-A3B 改用 --reasoning-parser auto / --tool-call-parser auto — 文档与 CLI 配置同步更新，auto 解析器对 Qwen4 checkpoint 自动解析 reasoning_content 与工具调用。\n  https://github.com/sgl-project/sglang/commit/f05567e4cf5a655aa3b903432426b3534eadc524\n\nSource: https://bair.berkeley.edu/blog/2026/12/05/fantasticml",
+  "category": "tech",
+  "source": {
+    "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml",
+    "verified_at": "2026-12-05T08:58:39Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
