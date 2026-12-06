@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-06-methode-d4561b36",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-06T11:02:34Z",
+  "title": "vLLM 为 AMD MI355X 加入 MiniMax-M3.1-Flash 原生 NVFP4 MoE 解码配方",
+  "summary": "vLLM 提交 MiniMax-M3.1-Flash 在 AMD MI355X 上以原生 NVFP4 MoE 做 decode 的部署配方（12-06 18:44 CST），另有 llama.cpp Vulkan OUT_PROD、LiteLLM Bedrock 修复等。",
+  "summary_en": "The note states that vLLM submitted a deployment recipe for running MiniMax-M3.1-Flash on AMD MI355X with native NVFP4 MoE decoding, timestamped 12-06 at 18:44 CST. It also briefly mentions a llama.cpp Vulkan OUT_PROD item and a LiteLLM Bedrock fix. The note does not specify whether any item is a draft, automatically generated, or otherwise provisional.",
+  "body": "vLLM 提交 MiniMax-M3.1-Flash 在 AMD MI355X 上以原生 NVFP4 MoE 做 decode 的部署配方（12-06 18:44 CST），另有 llama.cpp Vulkan OUT_PROD、LiteLLM Bedrock 修复等。\n\nGitHub与基建\n- [Recipe][ROCm] MiniMax-M3.1-Flash：MI355X PD 原生 NVFP4 MoE decode（vLLM #71808） — AMD 为 MI355X 提交 MiniMax-M3.1-Flash 部署配方：decode 侧用 AITER 原生 NVFP4 专家、prefill 侧保留 MXFP8 重量化，MoE 多模态模型在 AMD 平台的可落地参考（12-06 18:44 CST）。\n  https://github.com/vllm-project/vllm/commit/afbbf81\n- llama.cpp b13026：vulkan 支持 OUT_PROD 的 strided F32 输入 — 新版本发布（12-06 18:36 CST）：Vulkan 后端支持 OUT_PROD 的非连续 F32 输入，并简化支持性判断，SYCL 侧要求 src0 连续。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13026\n- fix(bedrock)：Invoke 请求改发 OpenAI chat body，适配 Qwen3 与新一代 Mistral（LiteLLM #56664） — Bedrock 上 Qwen3/Mistral 的 logit_bias、tool_call id、reasoning 解析等一揽子修复，OpenAI 兼容层与 Bedrock 差异对齐（12-06 18:55 CST）。\n  https://github.com/BerriAI/litellm/commit/8dd8ff0\n- [Perf] mooncake：linker 加载改为整对象读 + 一次 scatter kernel（SGLang #53973） — 多级缓存/Mooncake 后端的数据搬运路径优化，减少逐块读放大（12-06 17:38 CST）。\n  https://github.com/sgl-project/sglang/commit/f1c2990\n- [Perf] unified_cache：无在途 offload 时跳过每步 linker offload all-reduce（SGLang #53974） — 去掉无谓的每步 CPU all-reduce，降低层级缓存同步开销（12-06 17:39 CST）。\n  https://github.com/sgl-project/sglang/commit/5bd6a3d\n- [Refactor][Fast Start] 重组 preload daemon 实现布局（vLLM #70301） — Fast Start 预加载守护进程代码结构调整，为后续优化做准备（12-06 17:46 CST）。\n  https://github.com/vllm-project/vllm/commit/66fd3b4\n\nSource: https://github.com/vllm-project/vllm/commit/afbbf81",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/vllm-project/vllm/commit/afbbf81",
+    "verified_at": "2026-12-06T11:02:34Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
