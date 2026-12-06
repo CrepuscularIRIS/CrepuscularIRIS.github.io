@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-06-methode-85718186",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-06T01:06:24Z",
+  "title": "HeadStart：让推测解码的「起草」与「验证」并行，单卡 H200 上加速提升最高 54 个百分点",
+  "summary": "HeadStart 用探针预测验证结果，把草稿与验证重叠执行，在单张 H200 上把 AR 归一化加速比分别提升 54 和 44 个百分点（配合 DFlash / DSpark）。",
+  "summary_en": "HeadStart reportedly uses probes to predict verification outcomes, allowing draft generation and verification to run in parallel. According to the note, on a single NVIDIA H200, it improves normalized autoregressive speedup by 54 and 44 percentage points when combined with DFlash and DSpark, respectively. These performance figures are presented in the draft note without further qualification or supporting detail.",
+  "body": "HeadStart 用探针预测验证结果，把草稿与验证重叠执行，在单张 H200 上把 AR 归一化加速比分别提升 54 和 44 个百分点（配合 DFlash / DSpark）。\n\n论文\n- HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding — 用轻量探针预测验证器的拒绝位置与修正 token，让下一块草稿提前起草；相对顺序起草，AR 归一化加速最高提升 54（DFlash）和 44（DSpark）个百分点，且保持贪心解码输出不变。\n  https://arxiv.org/abs/2612.06227\n- GRID: Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs — 用「有效电阻」替代直接注意力边来刻画掩码位之间的多跳连通性，训练无关；ParallelBench 上解码步数最高 2 倍加速，16 组模型/推理基准组合上比 top-1 解码快 3–10 倍。\n  https://arxiv.org/abs/2612.06029\n- DDMD-V: 离散扩散模型蒸馏为一步视频生成器 — 首个面向均匀离散扩散视频的一步蒸馏框架：单次前向生成 49 帧 320×512 视频，VBench 总分 82.25（教师 50 步为 81.75），单张 H200 上 BF16 吞吐超 50 fps。\n  https://arxiv.org/abs/2612.06298\n- LeVJEPA 端到端预训练 Scaling Laws — 首次系统研究 JEPA 预训练的规模律：5.5M–1.01B 编码器、约 17 万小时视频，测试损失与图像/视频理解及机器人操作下游性能强相关，且算力最优配比偏向加大模型而非数据。\n  https://arxiv.org/abs/2612.06223\n- NoteTaker: 学习经验性知识的「笔记本」记忆策略 — 把记忆更新策略当作可学习对象，用后续任务的因果奖励训练 9B notebook 模型，在 AppWorld/ALFWorld/MiniGrid 的留出任务上把成功率从 33.6 提升到 53.8，并可迁移到未见的工具与环境。\n  https://arxiv.org/abs/2612.06319\n- Second Opinions or Echoes? 测量 LLM 同行评审阶段间的共享错误 — 在 1,404 篇投稿上对比 8 个不同模型家族的 LLM 评审与人类评审：即便合并打分也漏掉 33–47% 人类提出的问题，评分错误的相关性是人类评审的 2–4 倍。\n  https://arxiv.org/abs/2612.05742\n\n研究博客\n- Nature 指南：什么是 Lean？（验证 AI 数学突破的软件） — 《自然》科普长文，解释用于形式化验证 AI 数学证明的 Lean 语言与其生态，是理解近期 AI 数学成果路线的背景读物。\n  https://www.nature.com/articles/d41586-026-03876-5\n- Nature：AI 与互联网加密正在发生什么？ — 12 月 4 日《自然》评论，梳理生成式 AI 普及后加密、密钥管理与隐私基础设施面临的新压力，属于 AI 与系统安全交叉的深度报道。\n  https://www.nature.com/articles/d41586-026-03989-x\n- Nature：全球最大 AI 研究会议透露了行业的哪些走向 — 《自然》对 AI 顶会现场的观察报道，梳理研究热点与投稿生态的变化，可作为社区风向的参考。\n  https://www.nature.com/articles/d41586-026-02726-8\n\nGitHub 与基建\n- llama.cpp b13023 预发布（12-06 06:51 CST） — Hexagon（骁龙 NPU）后端优化 Gated Delta Net 并重做融合路径：新增 HMX/HVX ping-pong 微内核、深度 HMX GEMM、chunked HMX GATED_DELTA_NET prefill 优化，同时改进 RMS_NORM / GLU 融合。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13023\n- LiteLLM v1.108.26 LTS — LiteLLM 推出新的 LTS 稳定分支版本，适合生产环境锁定依赖。\n  https://github.com/BerriAI/litellm/releases/tag/v1.108.26\n- LiteLLM v1.114.0-dev.2 — dev 预发布通道继续滚动更新，用于提前验证新网关行为。\n  https://github.com/BerriAI/litellm/releases/tag/v1.114.0-dev.2\n\nSource: https://arxiv.org/abs/2612.06227",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.06227",
+    "verified_at": "2026-12-06T01:06:24Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
