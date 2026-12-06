@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-06-methode-c2534a45",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-06T07:01:00Z",
+  "title": "vLLM 为 AMD 稀疏 MLA 打通 FP8 KV cache，ROCm 路线加速（14:51 CST）",
+  "summary": "vLLM 提交为 AMD 稀疏 MLA 启用张量级 FP8 KV cache，AMD 推理栈在两小时内连推三四个关键补丁，SGLang 同期也落地 HIP VMM 权重缓存与按请求选 LoRA。",
+  "summary_en": "The note reports that vLLM enabled tensor-level FP8 KV cache for AMD sparse MLA, while AMD’s inference stack rapidly delivered three or four key patches within two hours. It also says SGLang concurrently added HIP VMM weight caching and per-request LoRA selection, highlighting continued ROCm-oriented optimization for sparse attention inference workloads.",
+  "body": "vLLM 提交为 AMD 稀疏 MLA 启用张量级 FP8 KV cache，AMD 推理栈在两小时内连推三四个关键补丁，SGLang 同期也落地 HIP VMM 权重缓存与按请求选 LoRA。\n\nGitHub与基建\n- vLLM: 为 AMD 稀疏 MLA 启用张量级 FP8 KV cache — 14:51 CST 提交，DeepSeek 类稀疏 MLA 模型在 ROCm 上获得 FP8 KV cache 加速，AMD 推理栈的关键一步。\n  https://github.com/vllm-project/vllm/commit/f7a4f8988459adfc072dea305e6c0f5e2bef7757\n- vLLM: Tiered-Offloading 引入文件系统后端的惰性 CPU 块分配 — 13:53 CST 提交，减少 CPU 侧预分配开销，直接影响 KV offload 到本地盘的低成本部署。\n  https://github.com/vllm-project/vllm/commit/c0e35334b8c4c904f45bd41eea3035a6634377d4\n- vLLM: 支持 Sirocco-ASR-v1 检查点（Cohere ASR） — 13:43 CST 提交，vLLM 新增语音识别模型权重支持。\n  https://github.com/vllm-project/vllm/commit/c13c1002d38a6d3d45a71a34472999d0da584be8\n- vLLM: 修复 ROCm AITER 构建下 FP8 MoE 的 swiglu_limit 丢失问题 — 14:28 CST 提交，避免 FP8 专家激活被静默截断，属于 AMD 路径上的正确性修复。\n  https://github.com/vllm-project/vllm/commit/9119f26f10443295eefd48f117f03b0fa94fb66a\n- SGLang: AMD weight-cache 加入 HIP VMM 支持 — 14:25 CST 提交，用虚拟内存管理加载 AMD 权重，降低多卡下拷贝与内存碎片成本。\n  https://github.com/sgl-project/sglang/commit/6c383e7e85130cc1702a2050bd26aa87f5926f59\n- SGLang: diffusion 路径支持按请求选择 LoRA adapter — 14:10 CST 提交，同一服务可按请求切换 LoRA，扩散模型多租户部署更实用。\n  https://github.com/sgl-project/sglang/commit/f60e7c719429d71f4b28fa99dab3fb095d2de5c3\n\n论文\n- Waiting for Gödel: Do Self-Improving Agents Improve at Improving? — 直接拷问自我改进智能体是否真的在“改进改进本身”，是当前 agent 研究里少见的元层面评估工作。\n  https://arxiv.org/abs/2612.06167\n- Style or Signature? Emoji Fingerprints of AI Coding Agents in Pull Requests — 用 PR 中的 emoji 使用指纹识别 AI 编码代理，对代码溯源与合规审计有实际意义。\n  https://arxiv.org/abs/2612.06172\n- MedLean: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs — 把形式化医疗验证重新当作多模态大模型的安全世界模型，是可信医疗 AI 的一条务实路线。\n  https://arxiv.org/abs/2612.06157\n\n系统\n- 开源开发者就 Synaptics 法律威胁为 DisplayLink 驱动正面对抗 — 12:36 CST 发布，DisplayLink 驱动的法律纠纷牵动 Linux 多屏用户。\n  https://www.phoronix.com/news/Vino-Driver-Redacted-Back\n\nSource: https://github.com/vllm-project/vllm/commit/f7a4f8988459adfc072dea305e6c0f5e2bef7757",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/vllm-project/vllm/commit/f7a4f8988459adfc072dea305e6c0f5e2bef7757",
+    "verified_at": "2026-12-06T07:01:00Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
