@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-06-methode-3370a1a4",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-06T05:00:47Z",
+  "title": "vLLM 密集合入 Qwen4Exp 优化：ROCm monokernel、NVFP4 KV cache 与 SM100 预取",
+  "summary": "vLLM 在 11:02–12:41（北京时间）连续合入 Qwen4Exp 相关优化，涵盖 ROCm monokernel 解码、NVFP4 KV cache 支持与 SM100 skinny GEMM 预取。",
+  "summary_en": "The note reports that vLLM continuously incorporated Qwen4Exp-related optimizations between 11:02 and 12:41 Beijing time. The described changes cover ROCm monokernel decoding, NVFP4 KV cache support, and SM100 skinny GEMM prefetch. The note provides no further implementation details, performance measurements, validation results, or explicit indication that the work remains draft or automatic.",
+  "body": "vLLM 在 11:02–12:41（北京时间）连续合入 Qwen4Exp 相关优化，涵盖 ROCm monokernel 解码、NVFP4 KV cache 支持与 SM100 skinny GEMM 预取。\n\n论文\n- FireAnt: Efficient on-device agentic phone control — Apple 团队提出端侧手机控制框架：用 FastAPI mock 掉 GUI、以结构化 API 规划动作，再用 Portable Action Layer 对齐真实端侧环境，效率上 Pareto 优于 GUI grounding 基线。\n  https://arxiv.org/abs/2612.06285\n\nGitHub与基建\n- [Perf][Qwen4Exp] SM100 decode hc_down_silu PDL prefetch 与 H=2048 skinny GEMM 计划 — 12:41（北京时间）合入，优化 SM100 上 Qwen4Exp 解码的融合算子预取与 skinny GEMM 计划。\n  https://github.com/vllm-project/vllm/commit/7f302bd2a97bb2d2ad904207a5729c855963070f\n- [Perf][ROCm][Qwen4Exp] monokernel 支持 Qwen4-35B-A3B decode 与 MTP — 11:59（北京时间）合入，AMD GPU 上以 monokernel 跑通 35B-A3B 的 decode 与投机解码。\n  https://github.com/vllm-project/vllm/commit/69e537313b17bf5d29bed0dc7adf3b780fdb6d7a\n- [Qwen4Exp] SM11x/12x 上为 QSA 支持 NVFP4 KV cache — 11:38（北京时间）合入，带 NVFP4 Triton 参考实现与 DGX Spark 构建测试，压缩 KV cache 占用。\n  https://github.com/vllm-project/vllm/commit/4f086f584f278420bc675d92c0dbaf97b92f9173\n- [CPU] vectorizer 后端新增 SVE128 / SVE256 支持 — 11:36（北京时间）合入，ARM 服务器端 vLLM 的向量化后端扩展到 256-bit SVE。\n  https://github.com/vllm-project/vllm/commit/21fd1df9f6d5fd68fdec4d5f4a3e6e1fffb717f6\n- [Bugfix] API server 进程不再创建 CUDA context — 11:02（北京时间）合入，避免前端进程占用显存，对多租户部署是实打实的资源优化。\n  https://github.com/vllm-project/vllm/commit/904c9d607ac380798c413f948bc39ac0548798d8\n- [Feat][NPU] Engram：将 DSV4.1 表卸载到 memfabric — 11:43（北京时间）合入，NPU 侧用 memfabric 加速卸载做表，降低显存压力。\n  https://github.com/sgl-project/sglang/commit/f482a3b200a66cb25a996b3e07d753d4af20e181\n- [Fix] diffusion/minimax-h3 支持 --task/--target/--conditions — 12:38（北京时间）合入，MiniMax-H3 视频生成管线可直接指定任务与目标分辨率/时长等条件。\n  https://github.com/sgl-project/sglang/commit/5673adbb70841ddf3d7cc12bf16ad619187897dd\n- [CI] pr-test：仅 VLM 改动走独立 VLM 通道 — 12:39（北京时间）合入，多模态改动不再污染所有基础阶段的 CI，缩短合入等待。\n  https://github.com/sgl-project/sglang/commit/55a0b6d1cd7b34c08e11d79f29fad50d4e6572df\n- llama.cpp b13024 + moe-cache 专家权重流水线直读 — 新构建发布，配套提交把 MoE 专家权重的直接 I/O 读取改为流水线化，减少上传专家时的拷贝开销。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13024\n\nSource: https://github.com/vllm-project/vllm/commit/7f302bd2a97bb2d2ad904207a5729c855963070f",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/vllm-project/vllm/commit/7f302bd2a97bb2d2ad904207a5729c855963070f",
+    "verified_at": "2026-12-06T05:00:47Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
