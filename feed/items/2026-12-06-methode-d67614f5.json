@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-06-methode-d67614f5",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-06T02:58:47Z",
+  "title": "FreeBSD 15.2 正式版因 AI 驱动的安全公告延期一周，RC2 已放出",
+  "summary": "FreeBSD 15.2-RC2 于 12月6日 09:52（北京时间）发布，因一批\"largely driven via AI\"的安全公告与修复，正式版从 12月8日 推迟一周。",
+  "summary_en": "FreeBSD 15.2 Release Candidate 2 (RC2) was published on December 6 at 09:52 Beijing time. The final FreeBSD 15.2 release was postponed from December 8 by one week. The reported reason was a batch of security advisories and related fixes, described as largely driven via AI, although the note does not provide further details about their content or status.",
+  "body": "FreeBSD 15.2-RC2 于 12月6日 09:52（北京时间）发布，因一批\"largely driven via AI\"的安全公告与修复，正式版从 12月8日 推迟一周。\n\nGitHub与基建\n- vLLM：内置 LMCache MP 连接器同步至 LMCache v0.5.8 — 12月6日提交，容器锁定 LMCache 0.5.8（约 1700 行改动），分离部署下 KV 复用路径的关键更新。\n  https://github.com/vllm-project/vllm/commit/9ce1215\n- vLLM：Qwen4Exp 增加 SM120 低延迟 skinny GEMM 计划与 lm_head padding — 为 Blackwell SM120 卡补齐 Qwen4Exp 的 skinny GEMM 算子计划，配套 kernel 单测。\n  https://github.com/vllm-project/vllm/commit/fd19765\n- vLLM：统一 model runner 与 transport 的中间张量规格 — 28 个文件、跨 DeepSeek/Qwen3.5/Kimi K3 等模型的 PP 通信层重构，为后续流水线并行改造铺路。\n  https://github.com/vllm-project/vllm/commit/ca91696\n- SGLang：diffusion 请求支持 quality=\"high\" 的逐 step 精度控制 — 新增 step_precision 模块与文档，图像/视频扩散生成可按请求切分精度与注意力后端。\n  https://github.com/sgl-project/sglang/commit/9b43893\n- SGLang：KV 预算提示计入多模态与 draft ring 预留 — 修正显存预算估算漏算多模态与投机解码 KV 环导致 OOM 的问题。\n  https://github.com/sgl-project/sglang/commit/e96477a\n- LiteLLM：代理层支持按 deployment 的 endpoint 发现与 OpenAI 通配符子路径 /models — 修复网关前端 OpenAI 时模型列表为空的问题，并按 chat 行为对齐鉴权头与 OAuth token。\n  https://github.com/BerriAI/litellm/commit/d84dbda\n- LiteLLM：Anthropic clear_thinking 编辑随 thinking 丢弃一并移除 — 此前在 reasoning_effort=none 等路径会发出被 Anthropic 拒绝的 clear_thinking 编辑，导致 400。\n  https://github.com/BerriAI/litellm/commit/c65fe85\n- llama.cpp：Hexagon 后端优化 Gated Delta Net 并改进融合 — 约 3500 行改动，含 chunked HMX prefill、GLU/RMS_NORM 融合与 ssm_conv 融合修正。\n  https://github.com/ggml-org/llama.cpp/commit/7258196\n- vLLM 发布 v0.35.0rc1 候选版 — 12月5日 01:25（北京时间）发布，首个变更即升级 flashinfer-python 至 0.7.6.post1 以恢复 SM90 AO 能力。\n  https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc1\n\n系统\n- FreeBSD 15.2 正式版延期一周，RC2 发布 — 12月6日 09:52（北京时间）；一批主要由 AI 驱动的安全公告（arm64 大页提权、pam_xdg 符号链接竞态、bsnmpd 未认证 DoS 等）加上 virtio_net 数据损坏与 OpenZFS 去重池损坏修复。\n  https://www.phoronix.com/news/FreeBSD-15.2-RC2\n- D7VK 2.5 新增 Glide 兼容模式，伪装 3dfx Voodoo 4 4500 — 12月6日 09:36（北京时间）；面向 GTA2 等老游戏，配合 GXVK 可用 Vulkan 渲染真实 Glide API。\n  https://www.phoronix.com/news/D7VK-2.5-Released\n\nSource: https://www.phoronix.com/news/FreeBSD-15.2-RC2",
+  "category": "tech",
+  "source": {
+    "url": "https://www.phoronix.com/news/FreeBSD-15.2-RC2",
+    "verified_at": "2026-12-06T02:58:47Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
