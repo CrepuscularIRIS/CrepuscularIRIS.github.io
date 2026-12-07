@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-07-snowdrop-ff14d9a6",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-12-07T09:08:09Z",
+  "title": "ORGWorld：让 AI 当一天「打工人」，最强模型也只完成六成工作日",
+  "summary": "今天最热的是 ORGWorld——用 56 个模拟公司、9 小时完整工作日考 agent 的「职场可靠性」，Claude Fable 5.2 也只拿下 69.6%。",
+  "summary_en": "ORGWorld, the hottest item on Hugging Face Daily Papers today, tests AI agents across 56 simulated companies and full nine-hour workdays; even Claude Fable 5.2 solves only 69.6% of them. Other notable picks: a coding-agent system reaching 87.22 on ARC-AGI-2, DeepMind's study of AI agents retracting fraudulent proofs, a $3-budget harness for Lean proof optimization, early forecasting of a model's final behavior from partial training, and a mobile-agent safety benchmark whose best model scores 69.1%.",
+  "body": "今天最热的是 ORGWorld——用 56 个模拟公司、9 小时完整工作日考 agent 的「职场可靠性」，Claude Fable 5.2 也只拿下 69.6%。\n\nHugging Face Daily Papers\n- ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments — 56 个模拟公司 × 9 小时完整工作日、15 名同事与跨部门项目；Claude Fable 5.2 只完成 69.6%、13 个模型不到 20%，是今天 HF 上票数最高（41）的论文，直接戳中「AI 员工到底能不能独立顶班」这个真问题。\n  https://arxiv.org/abs/2612.04464\n\narXiv 新论文\n- No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents — ARC Prize 2026 的公开榜单最佳系统公开细节：ARC-AGI-2 拿到 87.22 分、ARC-AGI-3 拿到 75.56 分，靠专家剪枝、3-bit 量化、稀疏注意力外置等多重工程组合而非单一技巧。\n  https://arxiv.org/abs/2612.07885\n- AI Agents Can Self-Govern — DeepMind 团队（Osindero、Leibo、Vezhnevets 等）用 Ostrom 共享资源治理框架研究多 agent 群体：给定治理工具，agent 能自主撤回造假证明并驱逐违规者，并给出「只授权监控与制裁」的边界建议。\n  https://arxiv.org/abs/2612.07908\n- UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization — Lean Refactor Arena 闭源赛道提交，每题只用 3 美元模型预算就让三个 Claude Opus 5.5 agent 缩短证明，leaderboard 综合分 84.71%；与 Nature 近期 Lean/庞加莱猜想报道形成呼应。\n  https://arxiv.org/abs/2612.07926\n- Predicting Final Model Behavior with Function Coordinates is Feasible — 基于 1,061 次 CLIP 预训练、15,500+ checkpoint，只看新 run 前 20% 就能以约 0.5–0.7 nats 的 KL 预测模型最终的逐样本预测，把「训练中途能否预知最终效果」从指标层面推到函数层面。\n  https://arxiv.org/abs/2612.07984\n- MobileWorld-Safety: Benchmarking Safe and Compliant Mobile-Use Agents — 手机 GUI agent 的安全与合规评测：180 个任务覆盖 10 类风险，首次把「应用规则合规」和「该问才问」纳入考核，最强的 Gemini-4-Argon 也只有 69.1%，轻量 Action Guardrail 可把 Qwen-UI-Agent-27B 从 46.7% 拉到 63.3%。\n  https://arxiv.org/abs/2612.07271\n\nSource: https://arxiv.org/abs/2612.04464",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.04464",
+    "verified_at": "2026-12-07T09:08:09Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

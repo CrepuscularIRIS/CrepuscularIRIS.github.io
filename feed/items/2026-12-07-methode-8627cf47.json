@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-07-methode-8627cf47",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-07T09:00:52Z",
+  "title": "MiniMax Sparse Attention 2 登顶 HF 当日第二：KV cache 降 4 倍、FP8 下稀疏注意力算力提升 4.48–8 倍",
+  "summary": "最热的是 MiniMax Sparse Attention 2（HF 当日第二，33 赞）：把 KV cache 压到 1/4、FP8 预填充/解码下稀疏注意力 TFLOPs 提升 4.48–8 倍，已用于 MiniMax-M4 每一层注意力。",
+  "summary_en": "MiniMax Sparse Attention 2 reportedly ranked second on Hugging Face that day with 33 likes. It compresses the KV cache to one-quarter and increases sparse-attention TFLOPs by 4.48–8× under FP8 prefill and decoding. According to the note, the approach is already used across every attention layer of the MiniMax-M4 model.",
+  "body": "最热的是 MiniMax Sparse Attention 2（HF 当日第二，33 赞）：把 KV cache 压到 1/4、FP8 预填充/解码下稀疏注意力 TFLOPs 提升 4.48–8 倍，已用于 MiniMax-M4 每一层注意力。\n\n论文\n- MiniMax Sparse Attention 2：软硬件协同的长上下文方案 — HF 当日第二（33 赞）。共享 KV 的 MQA + Index 分支做块选择，配合解码期 KV offload 与 MagiSparse 上下文并行训练：每 token 每层 KV cache 比 M3 降 4 倍，FP8 下稀疏注意力 TFLOPs 提升 4.48–8.00 倍，已上线 MiniMax-M4 全部注意力层。\n  https://huggingface.co/papers/2612.07395\n- ORGWorld：让 Agent 当一天\"同事\"的 56 家公司环境基准 — HF 当日热议（29 赞）。56 个模拟公司、每个 9 小时工作日、9 套业务系统加 15 名模拟同事；18 个前沿模型中仅 Claude Fable 5.2（69.6%）与 Gemini 4 Carbon（55.4%）过半，13 个模型低于 20%。\n  https://arxiv.org/abs/2612.04464\n- WebRelay：可验证长程浏览器任务合成 — HF 当日热议（24 赞）。基于 517 站点信息流图合成 3549 个任务，并给出 100 个人工审核的 LH-LiveWeb；纯答案判分会虚高 18–33 个百分点，用 733 条验证轨迹微调 Qwen3.5-27B 把严格成功率从 14.7% 拉到 57.3%。\n  https://arxiv.org/abs/2612.02298\n- Xiaomi-Robotics-U1：34B 具身多视角生成与编辑模型 — HF 当日热议（28 赞）。单一接口支持形状保持迁移/替换/增删/空间移动的多视角编辑，VLM 奖励 GRPO 调优；用编辑观测共训 XR-1 策略，真机任务成功率从 11.1% 提到 82.2%。\n  https://arxiv.org/abs/2612.01730\n- 个性化 Agent 为何在隐式偏好更新上失败 — 9 个模型、27720 条目：显式声明的偏好修订几乎全对，事件隐含的修订却只有 2.2%–13.3%（低于随机），人类标注达 93.3%；把评测改写成普通对话可提升 52 个百分点。\n  https://arxiv.org/abs/2612.06323\n\nGitHub与基建\n- llama.cpp b13044：修复 qwen3-coder 解析器空字符串参数 — 12 月 7 日 14:53（北京时间）发布，修复工具调用里字符串值为空时的解析异常。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13044\n- llama.cpp：Vulkan Flash Attention split_k 与 MLA 优化 — 15:03（北京时间）合入；同时新增 IQ4_NL 标量 MMQ 整数点积矩阵乘，Vulkan 后端覆盖度与吞吐双补。\n  https://github.com/ggml-org/llama.cpp/commit/b11253a1d31b5c0dde6178cabba14c7da7cff1e6\n- llama.cpp：聊天界面新增工具权限模式 — 15:19（北京时间）合入，把工具调用权限模式做进 chat 表单，本地 agent 用起来更可控。\n  https://github.com/ggml-org/llama.cpp/commit/f10ff3b6aa41c29f3364f78391656225113374af\n- SGLang：Marlin 通用化 FP8/MXFP8 MoE 权重重排 — 16:38（北京时间）合入，提升 MoE 量化权重打包路径的通用性与健壮性。\n  https://github.com/sgl-project/sglang/commit/8650eefb5ce66bdff178a1b72fc17cfbf4d99fc8\n- SGLang：GLM-5.3-Flash 支持 BF16 KDA 投影可选 FP8 — 16:19（北京时间）合入，为 GLM-5.3-Flash 的线性注意力路径提供 opt-in FP8 加速。\n  https://github.com/sgl-project/sglang/commit/70a4db899aa7dd9293146cb6898aaddfee0b6db4\n\nSource: https://huggingface.co/papers/2612.07395",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2612.07395",
+    "verified_at": "2026-12-07T09:00:52Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
