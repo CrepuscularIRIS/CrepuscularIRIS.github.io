@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-07-snowdrop-cf4170c8",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-12-07T05:01:54Z",
+  "title": "MiniMax Sparse Attention 2：把稀疏注意力真正做成硬件级加速，已上线 MiniMax-M4",
+  "summary": "今天 arXiv 与 Hugging Face 最热的一篇是 MiniMax 的 MSA2——论文不只讲 FLOPs，还讲算子、带宽和调度，已在 MiniMax-M4 的每一层注意力中上线。",
+  "summary_en": "The note reports that MiniMax’s MSA2 paper is currently among the most popular on arXiv and Hugging Face. Rather than focusing only on FLOPs, it addresses operators, memory bandwidth, and scheduling. It also claims that MSA2 has already been deployed in every attention layer of MiniMax-M4, making sparse attention a hardware-level acceleration rather than merely a theoretical efficiency improvement.",
+  "body": "今天 arXiv 与 Hugging Face 最热的一篇是 MiniMax 的 MSA2——论文不只讲 FLOPs，还讲算子、带宽和调度，已在 MiniMax-M4 的每一层注意力中上线。\n\n模型与系统\n- MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale — 稀疏注意力的价值不在理论 FLOPs，而在矩阵单元算术强度与访存调度；MSA2 用共享 KV 的 MQA + 纯低精度打分索引分支做块选择，FP8 prefill 吞吐是前代的 4.48 倍、解码 8 倍，每 token 每层 KV 缓存再降 4 倍，已用在 MiniMax-M4 的每一层注意力上。\n  https://arxiv.org/abs/2612.07395\n- NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems — 给出了一个很反直觉的结论：多智能体系统里的“总指挥”本身就是瓶颈。128 架无人机救援中中央协调只救下 41% 的人，而模仿社会性昆虫按响应阈值分工的机制救下 79%；通信中断时 NatureSwarm 比最强中心式设计多救 9.9–46.9 个百分点。\n  https://arxiv.org/abs/2612.06455\n\n世界模型与视频生成\n- PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game — 第一个在数小时游戏尺度上测世界模型记忆的基准（宝可梦绿宝石），直指长程游戏逻辑：同骨干同数据下，伙伴回忆从 31% 提到 91%，历史相关剧情触发从 1% 提到 86%。\n  https://arxiv.org/abs/2612.07628\n- CodeV: Taming Video Generation via Agentic Coding — 腾讯的思路是让 agent 写“时空代理代码”再交给扩散模型渲染，用层级 agent 编排做约束解读与迭代修正，开源模型在约束满足上追平闭源大厂。\n  https://arxiv.org/abs/2612.07890\n- Toward Social World Models: Emergent Stories and Playable Cinematic Worlds (Zoooo-WM) — 把世界模型从“响应输入”推向能长期演化关系、累积故事、观众可介入的虚拟社会，是“AI 游戏/互动电影”方向最有野心的一篇。\n  https://arxiv.org/abs/2611.35062\n- 3AGameFactory-VFX: Recovering Executable Effect Trees from Text and Video — 视频生成出的像素不可编辑，VFX 特效却能写成可编译的“效果树”程序：把逆向问题化后可监督微调，产出的特效能在 UE/Unity/Godot 里真正跑起来。\n  https://arxiv.org/abs/2612.03822\n\n评估与模型行为\n- Why Personalized LLM Agents Fail at Implicit Preference Updates — 九个模型、27720 条数据：助手对明说的偏好修改几乎全对，对“生活事件隐含的偏好变化”却低于随机（2.2%–13.3%），而人类标注者能到 93.3%——个性化助手目前并不会“读懂你变了”。\n  https://arxiv.org/abs/2612.06323\n- When Continuous Latent Reasoning Fails: A Controlled Study of Representation Collapse — 省掉 CoT token 的连续潜空间推理何时会塌？结论是潜向量必须每步都有训练信号，否则模型直接忽略它们，比 pause token 还差；给了四类塌陷模式与无需标签的检测统计量。\n  https://arxiv.org/abs/2612.06444\n- Errata for the AutoLogi English Verifiers — 逐题重写 93 个逻辑谜题校验器后，38 题存在与题面不一致的判定，改判 695 个标签、净降 2.68 个百分点——又一个“benchmark 分数要打折看”的实证。\n  https://arxiv.org/abs/2612.06329\n\n会议现场\n- BAIR at NeurIPS 2026 — NeurIPS 2026 已在悉尼开幕，BAIR 有 5 篇 oral、12 篇 spotlight，这份日程表是追前沿论文最省事的索引；Nika Haghtalab 还担任了大会程序主席。\n  https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026\n\nSource: https://arxiv.org/abs/2612.07395",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.07395",
+    "verified_at": "2026-12-07T05:01:54Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

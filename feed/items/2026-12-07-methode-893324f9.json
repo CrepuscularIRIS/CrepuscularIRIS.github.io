@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-07-methode-893324f9",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-07T04:57:24Z",
+  "title": "NatureSwarm：把“无中心协调”搬进大规模 LLM 多智能体系统",
+  "summary": "NatureSwarm 用自然界无领导群体的分工机制替代单一协调者，在 1024 个智能体的无人机救援里以三分之一成本逼近前沿模型协调器，而失联场景下多救 9.9–46.9 个百分点的受困者。",
+  "summary_en": "NatureSwarm proposes an adaptive, leaderless orchestration for large-scale LLM multi-agent systems, inspired by how animal groups divide labor. Across three test beds with up to 1,024 agents, a smaller-model coordinator rescued 41% of victims versus 79% for threshold-based task assignment, and NatureSwarm matched a frontier-model coordinator at under a third of the cost per episode, outperforming it when communication was cut. The paper argues that central control only works while every agent remains reachable in time.",
+  "body": "NatureSwarm 用自然界无领导群体的分工机制替代单一协调者，在 1024 个智能体的无人机救援里以三分之一成本逼近前沿模型协调器，而失联场景下多救 9.9–46.9 个百分点的受困者。\n\n论文\n- NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems — 用社会性昆虫的阈值分工替代中心协调者；1024 无人机下小模型以不到 1/3 成本逼近前沿模型协调器，通信中断时多救 9.9–46.9 个百分点受困者。12:00 前后刚上 HF Daily Papers。\n  https://arxiv.org/abs/2612.06455\n- MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale — 稀疏注意力与硬件协同设计：KV cache 每 token 每层降 4 倍，FP8 预填充/解码稀疏 TFLOP/s 分别达 4.48x/8.00x，已用于 MiniMax-M4 全部注意力层；今日 HF 榜首（22 赞）。\n  https://arxiv.org/abs/2612.07395\n- When Continuous Latent Reasoning Fails: A Controlled Study of Representation Collapse — 系统性刻画连续潜在推理的“表示坍塌”：只有每个隐向量都有独立训练信号才有效，否则模型直接忽略隐向量；四步算术最高比 CoT 快 3.2 倍。\n  https://arxiv.org/abs/2612.06444\n- Evidential Graph Reasoning for LLM Factuality: A Belief-Function Fusion of Retrieved Triples — 把 RAG 证据组织成知识图谱，用 Dempster-Shafer 软逻辑融合并显式弃答，每条事实对结论的贡献可审查，而非藏在生成过程里。\n  https://arxiv.org/abs/2612.06456\n- PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game — 首个研究视频世界模型“数小时尺度”游戏逻辑的工作，三阶段训练配方把伙伴回忆率从 31% 提到 91%、历史分从 1% 提到 86%。\n  https://arxiv.org/abs/2612.07628\n- CodeV: Taming Video Generation via Agentic Coding — 用分层智能体编排写代码生成时空代理，再交给扩散模型渲染，实现细粒度镜头/动作/场景状态约束控制，并配套 CodeVid-Bench。\n  https://arxiv.org/abs/2612.07890\n\nGitHub与基建\n- llama.cpp 发布 b13043（12:47） — 修复 oneOf/anyOf 共享 schema root 时属性丢失的问题（#33897），并更新各平台 CUDA/Vulkan/ROCm 等构建产物。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13043\n- vLLM: Rust 前端新增 /v1/messages/render — 11:09 合并，为 Rust 推理前端补上消息渲染接口；同期还有 XPU 自动 NUMA 绑定与 Qwen3.5 序列并行支持等提交。\n  https://github.com/vllm-project/vllm/commit/a023f097cbb4e2e14370910525f7e3b9ced8d146\n- vLLM: 升级 auto-round-lib 至 0.17.0 — 12:46 提交，更新 XPU 量化依赖；同日还把 DeepSeek-V4.1-Flash 加入 ROCm 分离式部署的 MoRIIO 模型目录。\n  https://github.com/vllm-project/vllm/commit/2da30e3d966dfb3d02dc8f56dca8fe7a7fed0659\n- SGLang: DFlash2 融合候选选择在 SM100 上落地 — 11:03 提交，针对 Blackwell SM100 优化投机解码的候选选择；同一时段还有 decode CUDA Graph 上限提到 128、H200 上 Hy4-Flash FP8 的 fused_moe Triton 配置。\n  https://github.com/sgl-project/sglang/commit/640918b71bead6507132498b96428d88f2bbd459\n- SGLang: AMD gfx942 的 DSv4 FP4 indexer kernel 修复 — 10:47 提交，修复 MI300 系列上 DeepSeek v4 稀疏注意力 FP4 indexer kernel 的实现问题。\n  https://github.com/sgl-project/sglang/commit/554a41b1642bb6d4d9a8ecb0f345738a1b0edec3\n\nSource: https://arxiv.org/abs/2612.06455",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.06455",
+    "verified_at": "2026-12-07T04:57:24Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
