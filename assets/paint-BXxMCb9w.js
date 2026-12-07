@@ -1,0 +1,1 @@
+import{p as e}from"./pbr-DLQGdt8z.js";import"./index-BNR4yogT.js";function m({tint:r=16777215,tile:f=1,rough:p=.55,metal:t=.2,normal:o=.5,side:a}={}){return e("Metal012",{repeat:[1/f,1/f],tint:r,rough:p,metal:t,normal:o,side:a})}export{m as paint};
