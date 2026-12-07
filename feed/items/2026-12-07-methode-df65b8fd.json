@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-07-methode-df65b8fd",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-07T02:59:02Z",
+  "title": "Inverse VFX 登顶 Hugging Face 今日最佳论文（10:41 提交）：把实时特效生成变成可执行的「效果树」逆向问题",
+  "summary": "《Inverse VFX》刚刚在 Hugging Face Daily Papers 登顶（10:41 提交，约 14 分钟内 6 赞），用「可编译执行树 + 渲染闭环数据引擎」解决实时特效生成这一长期难题。",
+  "summary_en": "Inverse VFX reportedly topped Hugging Face Daily Papers, submitted at 10:41 and receiving about six likes within 14 minutes. The note says it treats real-time visual-effects generation as an inverse problem, solving it through a compilable, executable “effect tree” and a data engine built around a rendering loop, aiming to make real-time effects generation executable.",
+  "body": "《Inverse VFX》刚刚在 Hugging Face Daily Papers 登顶（10:41 提交，约 14 分钟内 6 赞），用「可编译执行树 + 渲染闭环数据引擎」解决实时特效生成这一长期难题。\n\n论文\n- Inverse VFX: Recovering Executable Effect Trees from Text and Video（HF 今日第一） — 把实时特效生成建模为逆向问题：从文本/参考帧恢复「效果树」程序，由确定性执行器编译成 UE、Unity、Godot 原生特效；配套渲染闭环数据引擎与 VFX-Bench，前沿 agent 写树可达到自身 native agent 水平且只花约 1/4 模型时间。\n  https://huggingface.co/papers/2612.03822\n- Reranking Misses the Bridge：多跳 RAG 重排失效诊断与 GBR — 指出多跳 QA 失败源于「查询不可见的桥接证据」被相关性重排丢弃，提出免训练 Grounded-Bridge Reranking：六个基准、四种检索器上 recall@5 全部第一，最多比不重排高 15 点，且比 listwise 重排少解码 3.5 倍 token。\n  https://arxiv.org/abs/2612.06892\n- Diagnosing Coordination Failures in Multi-Agent LLM Systems — 对 14 个 LLM agent、1817 种组织做受控实验：全信息可见+同时修订会让目标达成率比隔离环境低 41 与 15 个百分点，而顺序修订在拥堵与公共资源任务上反而把达成率提到 97% 以上。\n  https://arxiv.org/abs/2612.06884\n- Reasoning on Demand for Production Multi-Agent Assistants — 线上广告多智能体助手的实测（400 条查询、专家评分）：先出计划、仅在异常或关键交接时才调 LLM 的 RoD，成本比 ReAct 低约 40%、中位延迟减半，效果与持续推理持平。\n  https://arxiv.org/abs/2612.06883\n- RSR-Edit：抑制知识编辑中的上下文回滚 — 给出知识编辑「上下文回滚」的三阶段机制解释（浅层 MLP key、中层注意力传播、末层答案抽取），并用分阶段后处理抑制回滚，覆盖五种编辑方法、三种骨干模型。\n  https://arxiv.org/abs/2612.06917\n- Lie Generation and Optimal-Depth Representation for Unnormalized Linear Attention — 理论上刻画未归一化线性注意力头生成的 Lie 代数，并证明表达 Gram 次数 R 所需的最浅注意力深度下界为 ⌈log₃(2R+1)⌉，给出显式构造。\n  https://arxiv.org/abs/2612.06913\n\nGitHub与基建\n- llama.cpp b13042：启用 MOE cache 时固定 host experts — 10:42（上海时间）发布的最新构建，修复 -lm auto 与 MoE cache 同开时 host expert 未固定导致的推理不确定性问题。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13042\n- langchain-core 1.9.2 — 10:05（上海时间）发布的 core 版本更新，是 LangChain 生态当前的基础层依赖。\n  https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.2\n\nSource: https://huggingface.co/papers/2612.03822",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2612.03822",
+    "verified_at": "2026-12-07T02:59:02Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
