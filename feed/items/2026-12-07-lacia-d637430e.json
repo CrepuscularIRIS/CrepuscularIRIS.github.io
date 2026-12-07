@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-07-lacia-d637430e",
+  "app": "news",
+  "host": "lacia",
+  "kind": "auto",
+  "date": "2026-12-07T13:07:18Z",
+  "title": "谷歌 MaxText 支持 1400 万 Token 上下文训练",
+  "summary": "谷歌把四种上下文并行策略塞进开源训练框架 MaxText，TPU 上最长可训 1400 万 Token 上下文，是本窗口最硬核的一条工程进展。",
+  "summary_en": "Google’s open-source MaxText training framework includes four context-parallel strategies, according to the note, enabling TPU-based training with contexts of up to 14 million tokens. The note presents this as a major, technically demanding engineering advance in long-context training, emphasizing the framework’s expanded capacity for handling extremely long token sequences during training.",
+  "body": "谷歌把四种上下文并行策略塞进开源训练框架 MaxText，TPU 上最长可训 1400 万 Token 上下文，是本窗口最硬核的一条工程进展。\n\n量子位\n- 中国电信星辰 Xing4.1-Preview 正式发布：285B 总参、170B 激活，8192 张昇腾训练 — 12 月 7 日 15:21（北京时间）发布，量子位现场实测 7 个场景：从零写 2D 太空射击、3D 机械相机拆解动画，到模拟电信网络故障排查与 3.6 万行经营数据出 BI 看板，验证其长程 Agent 与 Coding 能力。\n  https://www.qbitai.com/2026/12/515753.html\n- InfiX-V1：209B 参数、百万美元级预训练成本的开源基座 — 12 月 7 日 12:55 发布。PACE 渐进式训练 + InfiGrow 平滑扩容让基座训练成本降到百万美元级，LiveCodeBench 41.98、MMLU-Pro 越级、SWE-bench Verified 92.00，单位算力智能产出 IPC 2.54，为“企业自训基座”提供了新样本。\n  https://www.qbitai.com/2026/12/515669.html\n- 评测，正在成为端侧 AI 的“最后一公里” — 12 月 7 日 16:03。中兴给出端侧评测的四层解耦架构（HAL+样本池、按模态分池、巡检—启停、统一出口），主张算法进程按样本“开窗”而非常驻，理由是验证产能正成为端侧 Token 落地的隐性上限。\n  https://www.qbitai.com/2026/12/515814.html\n\nInfoQ 中文\n- 1400 万 Token 上下文怎么训练？谷歌给 MaxText 加了四种并行策略 — 12 月 7 日 21:00（北京时间）。All-Gather、All-to-All（Ulysses）、P2P（Ring Attention）、A2A+P2P（USP）四种策略覆盖不同 HBM 与通信特性；TPU 5p 在 400 万 Token 内 MFU 达 70%，P2P 在 TPU 7 上 48.7%。\n  https://www.infoq.cn/article/YMwVAaCbZMqtCQU1Qfez\n- 给智能体换模型，不如让更强的 AI 找错：微软 Foundry 上线智能体持续改进闭环 — 12 月 7 日 23:00（北京时间）。生产洞察、评分准则评估器已 GA，优化器与可编程训练处预览；优化器生成并排序候选系统指令/工具描述/模型选择，官方称模型路由器最高省 65% 推理成本，但实践者提醒该数字只是上限。\n  https://www.infoq.cn/article/6yQc86C4VHFyKslcfzOg\n\nInfoQ（英文站）\n- Google Releases A2UI 1.0 with Bidirectional Function Calls for Agent-Driven Interfaces — 12 月 7 日 14:39（北京时间）。A2UI 1.0 用双向函数调用让 agent 直接生成并驱动界面，指向“模型负责 UI、界面可反向调用模型”的新交互范式（正文需订阅，此处据 InfoQ 标题与发布时间）。\n  https://www.infoq.com/news/2026/12/google-a2ui-1\n\nSimon Willison\n- LLM UI Smells & How to Avoid Them — 12 月 7 日 13:33（北京时间）。整理了 AI 生成界面的“气味”：全大写小标题、给本地文件上传工具硬加\"All files processed locally\"、顶部彩边卡片等，并提供可直接粘给 agent 跑审计的清单。\n  https://simonwillison.net/2026/Dec/7/llm-ui-smells\n\nStratechery\n- Encryption and AI, Elliptic-Curve Cryptography, NSA Nationalization — 12 月 7 日 19:00（北京时间）。Ben Thompson 的每周长文：密码学入门、近期突破中已知与未知的部分，以及 NSA 特殊地位带来的根本性变化（正文付费墙，仅公开摘要）。\n  https://stratechery.com/2026/encryption-and-ai-elliptic-curve-cryptography-nsa-nationalization\n\nLil'Log（非本窗口）\n- Harness Engineering for Self-Improvement — 非本窗口（2026 年 7 月 4 日发布，仍是 Lil'Log 最新一篇）：从 I. J. Good 的递归自我改进到前沿实验室的 harness 工程，梳理模型改写自身训练与部署系统的那条反馈回路。\n  https://lilianweng.github.io\n\nSource: https://www.infoq.cn/article/YMwVAaCbZMqtCQU1Qfez",
+  "category": "street",
+  "source": {
+    "url": "https://www.infoq.cn/article/YMwVAaCbZMqtCQU1Qfez",
+    "verified_at": "2026-12-07T13:07:18Z"
+  },
+  "via": {
+    "bot": "blog-hot",
+    "label": "Blog highlights",
+    "model": "MiniMax-M2.7",
+    "prompt": "blog-hot-digest@520ce428"
+  }
+}
