@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-07-methode-b8d4193b",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-07T06:59:39Z",
+  "title": "llama.cpp 为 lightning indexer 加上 F8_E4M3 支持（CUDA/Metal），稀疏注意力推理落进后端",
+  "summary": "llama.cpp 在两小时内为 \"lightning indexer\" 补上 CUDA 与 Metal 的 F8_E4M3 支持，MiniMax 式稀疏注意力的低精度 index 分支终于能跑在消费级硬件上。",
+  "summary_en": "The note reports that llama.cpp added CUDA and Metal support for the F8_E4M3 format used by the “lightning indexer,” reportedly within two hours. This enables the low-precision index branch of MiniMax-style sparse attention to run on consumer hardware, moving sparse-attention inference into the backend, though the note provides no benchmark or verification details.",
+  "body": "llama.cpp 在两小时内为 \"lightning indexer\" 补上 CUDA 与 Metal 的 F8_E4M3 支持，MiniMax 式稀疏注意力的低精度 index 分支终于能跑在消费级硬件上。\n\nGitHub与基建\n- llama.cpp: CUDA 为 lightning indexer 增加 F8_E4M3 支持 — 12月7日 14:57 北京时间合入，为稀疏注意力的 index 分支提供 FP8 路径，是 MiniMax Sparse Attention 2 那类\"低精度打分+块选择\"方案落地本地推理的关键一环。\n  https://github.com/ggml-org/llama.cpp/commit/bfc7585f888b552474a0e9a5a5be441ed2b378e4\n- llama.cpp: Metal 端同步支持 F8_E4M3 lightning indexer — 12月7日 14:56 北京时间合入，Apple Silicon 用户也能用上 FP8 稀疏注意力索引。\n  https://github.com/ggml-org/llama.cpp/commit/90cbf22e99562f00938dfbc679994686301a49ed\n- llama.cpp: Metal 为 F16/BF16 增加直连 mul_mm 张量路径 — 12月7日 14:57 北京时间，减少中间缓冲的矩阵乘路径，对 MoE/批量推理吞吐有直接收益。\n  https://github.com/ggml-org/llama.cpp/commit/64655fba145fa27e9f52dffb83d7108f3f858aff\n- sglang: 用建模方式模拟 prefill-decode 分离部署 — 12月7日 14:32 北京时间提交，让团队在上真机前就能推演 PD 分离的调度与容量。\n  https://github.com/sgl-project/sglang/commit/1307a393e723eecbed896b832338b9c46515235a\n- vLLM: 发布 vllm-xpu-kernels wheel 并统一 XPU 索引 — 12月7日 14:02 北京时间，Intel XPU 侧安装与内核分发更顺畅，异构部署门槛降低。\n  https://github.com/vllm-project/vllm/commit/e3a63fb0ece6ac543ea48d14170cdf33e4bb45d9\n- vLLM: ColQwen3 支持 mm_device_do_normalize — 12月7日 13:25 北京时间，多模态归一化可在设备侧做，省一次显存往返。\n  https://github.com/vllm-project/vllm/commit/899943466f2da961fc8b31da38a951547966b749\n\n论文\n- MobileWorld-Safety: 评测手机操作智能体的安全与合规 — Hugging Face 每日论文新上榜；180 个任务覆盖 10 类安全风险，显式考核 App 规则遵从，最强模型 Gemini-4-Argon 也只有 69.1% 总分。\n  https://arxiv.org/abs/2612.07271\n- Denoising Predictive Coding: 端到端生成式世界模型 — KAIST AI 把视频生成模型改造成 JEPA，用去噪损失端到端学表示；DPC-WAM 仅用 4500 小时机器人数据即可比肩更大规模的世界-动作模型。\n  https://arxiv.org/abs/2612.07941\n- The True Teacher Is Data: 用数据分布匹配替代教师蒸馏 — 腾讯提出 DaRo，仅用目标图像监督扩散模型的 rollout 状态分布，在 Qwen-Image、Z-Image、HunyuanImage-3.0 上优于教师/奖励后训练且保留更多多样性。\n  https://arxiv.org/abs/2612.05783\n- ProgramGen: 为长程编码智能体自动造环境 — 把真实仓库转成可运行、可评测的训练环境，仅 2585 条轨迹就把 Qwen3.8-27B 在 SWE-bench Pro V2 Hard 上从 76.5% 提到 84.3%。\n  https://arxiv.org/abs/2612.03336\n- Robots Should Not Start Over: 让机器人复用历史经验 — SnowBall 用记忆智能体把过往执行转成可复用案例，冻结 VLM 在 RoboDojo 上达到 56.5% 成功率。\n  https://arxiv.org/abs/2612.05284\n- Toward Social World Models: 可玩的社会世界模型 — Zoooo-WM 强调长程社会演化、显式状态控制与多智能体交互，把涌现叙事、电影级画面与可玩性合到一起。\n  https://arxiv.org/abs/2611.35062\n\nSource: https://github.com/ggml-org/llama.cpp/commit/bfc7585f888b552474a0e9a5a5be441ed2b378e4",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/commit/bfc7585f888b552474a0e9a5a5be441ed2b378e4",
+    "verified_at": "2026-12-07T06:59:39Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
