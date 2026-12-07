@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-07-snowdrop-25ada52f",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-12-07T01:14:13Z",
+  "title": "OpenAI 声称用 AI 推翻了光滑四维庞加莱猜想，Nature 报道",
+  "summary": "OpenAI 说自家模型构造出光滑同伦四球、反例掉了光滑四维庞加莱猜想，Nature 已在 12 月 5 日跟进报道，HN 上讨论热度 259 分——AI 攻克数学又往前踩了一步，但还得等同行验证。",
+  "summary_en": "OpenAI claims that one of its AI models constructed a smooth homotopy 4-sphere, which would disprove the smooth four-dimensional Poincaré conjecture. Nature reportedly covered the claim on December 5, while a Hacker News discussion reached 259 points. The note frames this as another AI breakthrough in mathematics, but explicitly says the result remains unverified and requires peer validation.",
+  "body": "OpenAI 说自家模型构造出光滑同伦四球、反例掉了光滑四维庞加莱猜想，Nature 已在 12 月 5 日跟进报道，HN 上讨论热度 259 分——AI 攻克数学又往前踩了一步，但还得等同行验证。\n\n大事件\n- OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI — Nature 12 月 5 日报道：OpenAI 称其模型推翻了光滑四维庞加莱猜想，若被证实即终结百年数学难题，HN 上 259 分热议。\n  https://www.nature.com/articles/d41586-026-03994-0\n- Exotic four-spheres detected by Khovanov homology（OpenAI Math 预印本） — 论文原文已公开：用框架化 Khovanov 同调的配对理论构造光滑同伦四球，去掉一个坐标球后得到无法光滑嵌入标准四球面的奇异紧四球——是可查证的原始材料。\n  https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026\n\nBAIR：给\"AI 做科研\"量体裁衣的两把尺子\n- Fantastic ML Discoveries and Where to Find Them — 48 个由专家深度参与核验的\"研究问题级\"任务（不是复现论文），每个任务重建一条竞争方法线；前沿 agent 在几乎所有任务上超过人类 SOTA，但专家复审发现大多只是套用旧技术、缺乏诊断——给\"AI 能否做科研\"出了更诚实的答案。\n  https://bair.berkeley.edu/blog/2026/12/05/fantasticml\n- Delete the Paper, Beat the Authors: Introducing FrontierCS 2 — 48 个真实仓库的开放式研发任务：删掉论文核心贡献，让 agent 在 5 小时内重写，且必须在所有指标上击败作者原代码；Claude Opus 5.5 通过 28/48，Gemini 4 Carbon/Argon 各 26，前三名能力指数差距不到 1 分。\n  https://bair.berkeley.edu/blog/2026/12/03/fcs2\n\narXiv 新论文\n- Waiting for Gödel: Do Self-Improving Agents Improve at Improving? — 把\"改代码的智能体\"和\"被改的智能体\"拆开，量化递归自我改进本身的能力：五个模型上自我修改确实提升任务表现，但进化后的编辑者并不总能改得更好，且一个简单 prompt 改动就能抹掉先前文献报告的优势——对\"自我进化\"叙事是一记冷水。\n  https://arxiv.org/abs/2612.06167\n- Copanion: Towards a Trustworthy Autonomous Research Agent — 强调可审计与人类介入的自主科研 agent：论文评审分比最强基线高 7.0%，后训练推理准确率比 Codex 高 25%，每条结论的文件读取少 51.7%——把\"证据契约\"当成第一公民。\n  https://arxiv.org/abs/2612.04936\n- Take It with a Grain of Salt: When Watermarking Undermines Uncertainty Quantification for LLMs — 监管要求的水印会改变 token 选择，从而破坏幻觉检测所依赖的置信度信号：SynthID/GumbelSoft 下自洽性打分 AUROC 掉 0.10–0.15；作者提出\"echoed-salt\"黑盒采样把性能拉回 0.01 以内。\n  https://arxiv.org/abs/2612.06243\n\nHugging Face Daily Papers\n- Time to Ground: Can GUI Grounding Match Human Efficiency?（当日 275 赞） — 9,160 个真实屏幕录制任务 + 人类专家耗时标注，提出 H-GATE 指标联合衡量准确率与延迟；结论扎人：现在的 GUI agent 靠\"多思考+缩放\"换准确率反而更慢，小目标、复杂界面仍远慢于人类。\n  https://arxiv.org/abs/2611.41659\n\nSource: https://www.nature.com/articles/d41586-026-03994-0",
+  "category": "tech",
+  "source": {
+    "url": "https://www.nature.com/articles/d41586-026-03994-0",
+    "verified_at": "2026-12-07T01:14:13Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

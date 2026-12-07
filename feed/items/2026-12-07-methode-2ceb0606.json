@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-07-methode-2ceb0606",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-07T01:01:46Z",
+  "title": "Cursor 上线 Cloud Agents 多人协作模式，团队可在 Slack/PR 中实时插手智能体",
+  "summary": "Cursor 12 月 7 日更新把 Cloud Agents 改成默认支持多人协作：在 Slack、Teams、Linear、GitHub、Jira 里 @Build 就能插话引导，智能体改用团队服务账号运行并按操作者本人计费与归属。",
+  "summary_en": "Cursor's December 7 changelog makes Cloud Agents multiplayer by default: teammates can @Build in Slack, Teams, Linear, GitHub or Jira to steer a running agent, while agents execute under team-owned service accounts and use each steering teammate's own auth, attribution and billing. Alongside this, arXiv's latest batch includes Agentic Geometric Perception, one-step text-to-image sphere encoders, LiteCa feature caching, and a study showing watermarking degrades LLM uncertainty quantification; vLLM shipped v0.35.0rc2 and Linux 7.4-rc6 landed with more AI-related fixes.",
+  "body": "Cursor 12 月 7 日更新把 Cloud Agents 改成默认支持多人协作：在 Slack、Teams、Linear、GitHub、Jira 里 @Build 就能插话引导，智能体改用团队服务账号运行并按操作者本人计费与归属。\n\n论文\n- Agentic Geometric Perception：让编码智能体现场写程序解 3D 几何感知 — 不训练、纯测试时搜索推理流程：在 12 个几何感知任务、16 组基准中的 15 组超过最强专用方法，精度最高提升 5.8 倍。\n  https://arxiv.org/abs/2612.06322\n- WDDQ：不到 50 GPU 小时从零训练视频扩散世界模型 — Minecraft 自回归视频世界模型，用高压缩潜空间 + 掩码预测器 + 因果扩散解码器从零训练即超越现有开源模型。\n  https://arxiv.org/abs/2612.06312\n- Sphere Encoders：一步生成的文本到图像模型 — 用球面编码器替代蒸馏，单次前向 GenEval 达 0.82（无引导），并支持零样本删除/移动/缩放主体等编辑。\n  https://arxiv.org/abs/2612.06311\n- LiteCa：扩散 Transformer 加速的省显存特征缓存 — 训练无关、即插即用，利用 AdaLN 调制的低秩结构把特征缓存显存砍掉 90%–99%，同时提速并提升生成质量。\n  https://arxiv.org/abs/2612.06318\n- 水印会悄悄破坏 LLM 的不确定性量化 — 在 SynthID/GumbelSoft 下，基于 token 概率的评分器 AUROC 下降 0.05–0.09、自一致性下降 0.10–0.15；提出黑盒的 echoed-salt 生成法可基本复原。\n  https://arxiv.org/abs/2612.06243\n- Copanion：可信的自主科研智能体（Hugging Face 每日论文） — 以自我改进、可审计、人机共治为原则，论文评审分比最强基线高 7.0%，后训练推理准确率比 Codex 高 25%，每个结论的文件读取少 51.7%。\n  https://huggingface.co/papers/2612.04936\n- 多模态大模型趋近人类抽象情绪的几何结构 — Nature Machine Intelligence 12 月 4 日刊文，度量 MLLM 表征空间与人类抽象情绪几何的收敛程度。\n  https://www.nature.com/articles/s42256-026-01338-1\n\nGitHub与基建\n- Cursor Cloud Agents 支持多人协作 — 12 月 7 日更新：可在 Slack、Teams、Linear、GitHub、Jira 中 @Build 引导；智能体跑在团队服务账号下，权限/归属/计费归实际操作者，个人密钥与文件不再挂载。\n  https://cursor.com/changelog\n- llama.cpp 发布 b13041（12 月 7 日 08:14） — 修复 server 端模板丢失 media 标记的问题，是本周 b13036–b13041 高频构建中的最新一版。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13041\n- vLLM v0.35.0rc2（12 月 7 日 03:43） — rc2 修复 Intel XPU 上 BMG 平台 Qwen3-30B 配合 V1 KV Connector 的路径问题，是 0.35 正式版前的最后一批修补。\n  https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc2\n\n系统\n- Linux 7.4-rc6 发布，仍在修大量 AI 相关 bug — 12 月 7 日 07:19 发布，7.4 周期本应收尾却仍有大量 AI/LLM 相关补丁；Linus 提醒各维护者提前准备 7.5 合并请求。\n  https://www.phoronix.com/news/Linux-7.4-rc6-AI-Bug-Fixes\n- LWN：Kernel prepatch 7.4-rc6 — 12 月 7 日 08:22 放出测试版，Linus 称\"事情开始稳定下来\"，并希望 7.5 的 PR 在圣诞前全部排好队。\n  https://lwn.net/Articles/1111669\n- GNOME 本地 AI 应用 Moose 达到 1.0 — 基于 GTK/libadwaita 并调用 Ollama，1.0 版加入文生图、图像编辑与放大、照片/PDF 转文本以及聊天文件夹，已上架 Flathub。\n  https://www.phoronix.com/news/GNOME-Moose-1.0\n\nSource: https://cursor.com/changelog",
+  "category": "tech",
+  "source": {
+    "url": "https://cursor.com/changelog",
+    "verified_at": "2026-12-07T01:01:46Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
