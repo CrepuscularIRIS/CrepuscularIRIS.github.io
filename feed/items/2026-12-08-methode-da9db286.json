@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-08-methode-da9db286",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-08T03:01:56Z",
+  "title": "Vidu S3 登顶 Hugging Face 当日论文第一：MoE 骨干、实时 1080p、可代码驱动的游戏生成",
+  "summary": "Vidu S3（arXiv:2612.05429）拿下 HF 当日论文第一（54 赞），而 vLLM/SGLang 在过去两小时密集合入 Qwen4-Exp、DeepSeek-V3.2 与 MoE 推理相关的新提交。",
+  "summary_en": "The draft note reports that Vidu S3 topped Hugging Face’s daily-paper ranking with 54 likes. It cites arXiv:2612.05429 and attributes to the model a mixture-of-experts backbone, real-time 1080p output, and code-driven game generation. Separately, it says vLLM and SGLang added multiple commits within the previous two hours involving Qwen4-Exp, DeepSeek-V3.2, and MoE inference.",
+  "body": "Vidu S3（arXiv:2612.05429）拿下 HF 当日论文第一（54 赞），而 vLLM/SGLang 在过去两小时密集合入 Qwen4-Exp、DeepSeek-V3.2 与 MoE 推理相关的新提交。\n\n论文\n- Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming — 清华出品，MoE 骨干在消费级 GPU 上实时输出 1080p，覆盖 Avatar 交互、视频编辑与\"智能体写代码+流式渲染\"的游戏生成，12 月 8 日登顶 HF 当日论文第一。\n  https://arxiv.org/abs/2612.05429\n- Hugging Face Daily Papers（12 月 8 日） — 除 Vidu S3 外，新上榜还有 3D 高斯泼溅（CoReSplat、UniGaussianGPT）、单图重建（ReGIC）、具身智能路线图与 LongMemOS 长期记忆等 3D/智能体方向论文。\n  https://huggingface.co/papers/date/2026-12-08\n\nGitHub与基建\n- vLLM: [Perf][Qwen4Exp] Split-K Triton HC down+SiLU for decode batches — 10:57（北京时间）合入，为 Qwen4Exp 解码批量做 Split-K Triton 归一化+SiLU 融合。\n  https://github.com/vllm-project/vllm/commit/88d02a4aaaced39f9b48300c768f5ebac6ad957f\n- vLLM: [MORI] Run MORI EPv2 on Quark MXFP4 MoE models — 10:50 合入，让 MORI EPv2 支持 Quark MXFP4 MoE 权重，扩展多专家并行覆盖范围。\n  https://github.com/vllm-project/vllm/commit/e099daf1601337fa66dde9a2bb3facb85e51f0ec\n- vLLM: [Perf][Model] Ergo: fuse QK-norm, RoPE and KV insert — 10:49 合入，把 QK-Norm、RoPE 与 KV 写入融合成单个算子，减少中间访存。\n  https://github.com/vllm-project/vllm/commit/fb87fa1c265046b2dc29b92932a75c171536b398\n- vLLM: [PP] Send sequence-parallel shards between stages for DeepSeek-V3.2 — 09:25 合入，补齐 DeepSeek-V3.2 系列流水并行下阶段间序列并行分片传输。\n  https://github.com/vllm-project/vllm/commit/52c991bb36283d6303f00d8cbea034c57d0eb0ab\n- vLLM: [Recipe] Qwen4-35B-A3B 支持 nightly wheel 与 DGX 上 NVFP4 K/V cache — 10:30 合入，Qwen4-35B-A3B 配方加入 nightly 轮子与 NVFP4 KV 缓存支持，便于每日跟新验证。\n  https://github.com/vllm-project/vllm/commit/c8fb7d12fc9b764cd1df72858e9a6063e9390bca\n- vLLM: 最低 Transformers 版本提升到 5.18.0 — 09:03 合入的依赖基线上调，升级 vLLM 时需要注意 transformers 版本兼容。\n  https://github.com/vllm-project/vllm/commit/bc6b89ad68217d7efa9e9a59631aebc1a04464a5\n- SGLang: mem_cache 支持 hybrid linker 中的 MTP draft pools — 10:38 合入，把多 token 预测草稿池接入混合链接器，改善投机解码缓存复用。\n  https://github.com/sgl-project/sglang/commit/1e14b05c174142c087e2c88ffc2545c8e673112c\n- SGLang: Kimi K3.1 DFlash runtime 重构 — 10:19 合入的 kernel_plugins 运行时轮次度量重构，为新模型内核插件化铺路。\n  https://github.com/sgl-project/sglang/commit/6759201afabb3058e04619bb1601736c09fddf56\n- SGLang: 修复 DeepSeekV3 路由的 FP32 router logits — 09:53 合入，修复 FlashAttention 路径下 DeepSeekV3 路由 logits 精度丢失问题。\n  https://github.com/sgl-project/sglang/commit/68ba032835dbc3533665d192168f772a5e16e025\n- SGLang: MXFP8 dense 路径做到 batch-invariant 确定性 — 08:48 合入，同一批输入在不同 batch 大小下输出可复现，便于回归对比与线上排障。\n  https://github.com/sgl-project/sglang/commit/be94dd16ec4c1fcc5d67ba2fe558cbe932ab76f7\n\n系统\n- AMD Ryzen AI 的 FastFlowLM NPU 后端完全开源 — 09:30（北京时间）报道，Ryzen AI 端侧 NPU 推理栈不再闭源，本地小模型部署更可行。\n  https://www.phoronix.com/news/FastFlowLM-Fully-Open-Source\n\nSource: https://arxiv.org/abs/2612.05429",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.05429",
+    "verified_at": "2026-12-08T03:01:56Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
