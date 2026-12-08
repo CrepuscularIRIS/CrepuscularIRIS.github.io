@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-08-methode-1a5d355e",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-08T06:58:59Z",
+  "title": "NVIDIA 发布 nanolize：用 Agent 重写代码库，token 成本平均降 45.3%",
+  "summary": "NVIDIA 的 nanolize 上 HF 日榜新晋，把代码库重写成行为等价的小体积实现，平均省下 45.3% token——本轮最值得看的是\"给 agent 减肥\"这条工程路线。",
+  "summary_en": "The note reports that NVIDIA’s nanolize has newly appeared on Hugging Face’s daily leaderboard. It uses agents to rewrite codebases into smaller, behavior-equivalent implementations, with an average claimed reduction of 45.3% in token usage. The highlighted engineering approach is to “slim down” agents by reducing code size while preserving behavior, potentially lowering operating costs.",
+  "body": "NVIDIA 的 nanolize 上 HF 日榜新晋，把代码库重写成行为等价的小体积实现，平均省下 45.3% token——本轮最值得看的是\"给 agent 减肥\"这条工程路线。\n\n论文\n- Nanolize Code with Agents（NVIDIA） — 把仓库重写成行为等价的紧凑实现：9 个仓库平均 token 体积降 45.3%（715 项冻结行为检查全过），另 14 个跨 7 种语言的仓库降 58.8%；下游 Detectron2 任务 agent 少用 36.5% token，直接砍编码 agent 成本。\n  https://huggingface.co/papers/2612.10354\n- Levels of Embodied Intelligence：自我进化机器人的六级框架与路线图 — HF 当日榜第 2（47 赞）：从 L0 编程控制到 L5 改进学习过程本身，审计 24 个系统后指出——目前没有任何系统有公开证据满足\"持续自主改进\"标准。\n  https://huggingface.co/papers/2612.05701\n- ReGIC：单图非模态场景重建的免训练几何引导 — 结合预训练 3D 生成与单目几何估计先验，3D-FRONT 上 source-view IoU 97.31%、稳定性 84.48%，无需训练即优于同类方法。\n  https://arxiv.org/abs/2612.07983\n- Self-Improving Embodied Agents（EVA）：从虚拟智能体到真实世界的综述 — 梳理\"环境变复杂→agent 继续改进\"的递归路线，汇总 LLM/agent/机器人各环节已有方案与未解问题，是具身自我改进方向的路线图式参考。\n  https://arxiv.org/abs/2611.39809\n\nGitHub与基建\n- llama.cpp b13067：修复 GroveMoE 专家输入与路由权重 — 14:44 CST 发布，修正 adjugate 专家的输入与路由权重，并校验 groups、保留 top-k，直接影响 GrokMoE 类 MoE 模型的加载正确性。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13067\n- llama.cpp b13065：convert 支持 command-r / cohere2 的 untied lm_head — 13:40 CST 发布，补齐这两类模型的权重转换支持，扩展了 GGUF 转换链的模型覆盖面。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13065\n- Open WebUI v0.14.0：团队共享 + 可编程自动化 — 12 月 8 日 07:23 CST 发布：项目/模型/知识库可共享给团队并置顶；可设置定时检查，仅在内容变化时才调用模型，Python 动作可读取上次运行值；另含 Safari 多标签性能优化。\n  https://github.com/open-webui/open-webui/releases/tag/v0.14.0\n\n系统\n- FreeBSD 16.0 将以 pkgbase 作为唯一基础系统安装方式 — 12 月 8 日 13:00 CST 报道：基础系统改为包形式分发，取代发行集方案，组件级安全更新更易落地；预计 2027 年 12 月随 16.0 发布。\n  https://www.phoronix.com/news/FreeBSD-16-pkgbase\n\nSource: https://huggingface.co/papers/2612.10354",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2612.10354",
+    "verified_at": "2026-12-08T06:58:59Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
