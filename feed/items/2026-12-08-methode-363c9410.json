@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-08-methode-363c9410",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-08T11:06:50Z",
+  "title": "llama.cpp b13071 发布：SYCL 后端支持 MUL_MAT/MUL_MAT_ID 的权重缩放",
+  "summary": "llama.cpp b13071（18:56 CST）落地 SYCL 权重缩放支持，vLLM 则把 Rust 前端和 KV 分层继续往前推。",
+  "summary_en": "llama.cpp build b13071, timestamped at 18:56 CST, adds SYCL backend support for weight scaling in MUL_MAT and MUL_MAT_ID operations. Meanwhile, vLLM continues advancing its Rust frontend and KV tiering. The brief note presents these as ongoing parallel development efforts, without further implementation details or an explicit draft or auto-generated status.",
+  "body": "llama.cpp b13071（18:56 CST）落地 SYCL 权重缩放支持，vLLM 则把 Rust 前端和 KV 分层继续往前推。\n\n论文\n- Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own — 用「老师会犯的错」当示踪剂，区分蒸馏与自采样选择：蒸馏会把学生从未犯过的错误一并导入（权重 1-p），而选择只会固化双方共有的错误；审计标签可去掉 79% 多余错标。\n  https://arxiv.org/abs/2612.11691\n- Value Suppression Is Not Evidence of Deletion: Auditing Offline RL Unlearning Against Retained-Data Retraining — 指出离线 RL 遗忘里「压低被删轨迹价值」不等于真的完成删除：352 次删除请求中有 127 次重训反而抬高了 forget 集价值，遗忘结论应与保留数据重训直接对比。\n  https://arxiv.org/abs/2612.11626\n- Unified Continuous Diffusion for Multimodal Modeling — 文本与图像都用连续扩散生成的多模态统一模型，视觉生成 DPG-Bench 74.0 vs 自回归 65.2，视觉中心 VQA 领先 13.2 分，长 caption 填充视觉细节明显更好。\n  https://arxiv.org/abs/2612.06732\n\nGitHub与基建\n- llama.cpp b13071（18:56 CST） — SYCL 后端在 MUL_MAT/MUL_MAT_ID 上支持权重缩放，设备端做 F32 后置缩放，并在 gate/up 带缩放时跳过 GLU 融合。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13071\n- vLLM: Rust Frontend 开始服务 /v1/responses/render（18:50 CST） — Rust 前端新增 /v1/responses/render 与 /v1/messages/render，只需 tokenizer/处理器配置，不需加载权重、PyTorch 与内核。\n  https://github.com/vllm-project/vllm/commit/d81a40fe7403d8d8a04dc5d1d08df4c6c5e1eb24\n- vLLM: KV Offload 分层新增 Azure Blob 后端（18:19 CST） — 对象存储层 type: obj 可选 client: nixl-azure-blob，扩展了 KV 分层卸载到云对象存储的可用后端。\n  https://github.com/vllm-project/vllm/commit/34de7d270d2cb7a68728ed7adbf94529ef16e8f5\n- vLLM: Rust 前端在共享内存多模态缓存命中时跳过媒体取回与解码（18:25 CST） — 命中 shm 多模态缓存时不再重复拉取与解码图像/视频/音频，配套提交还统一了异步媒体取回的总超时边界。\n  https://github.com/vllm-project/vllm/commit/fce098680c0ee62b132f460a4f6f8f24615905a7\n- SGLang: Intel XPU 支持统一内存 HiCache（17:44 CST） — --enable-unified-memory 与 HiCache 在 XPU 上打通，已在 SWA、GDN 状态模型与 MLA/KDA 混合模型上验证，属实验特性。\n  https://github.com/sgl-project/sglang/commit/6a3986496a53ac4937e02c32164de45ba85a2c17\n- SGLang: checkpoint 生命周期拆成 prepare/status 阶段（17:31 CST） — 检查点处理流程重构为准备/状态化阶段，便于长时训练中的保存与状态管理。\n  https://github.com/sgl-project/sglang/commit/87f661d56daf65f167ef0d193f79e240e289efd1\n- SGLang: 修复 GDN ReplaySSM 未使用历史在 checkpoint 运算前未屏蔽（18:04 CST） — 修正 gated delta net 推测解码路径里历史掩码与衰减项计算不一致导致的数值错误。\n  https://github.com/sgl-project/sglang/commit/79ad62bcfbcda01a879b301110b091715039fde9\n\n系统\n- Firefox 162 发布（18:52 CST） — Mozilla 发布 Firefox 162，Linux 桌面用户可跟进其 Wayland/systemd 相关的版本变更。\n  https://www.phoronix.com/news/Firefox-162-Released\n- OpenShot 4.3 发布（18:41 CST） — 开源视频编辑器 OpenShot 发布 4.3 版本。\n  https://www.phoronix.com/news/OpenShot-4.3\n\nSource: https://github.com/ggml-org/llama.cpp/releases/tag/b13071",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13071",
+    "verified_at": "2026-12-08T11:06:50Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
