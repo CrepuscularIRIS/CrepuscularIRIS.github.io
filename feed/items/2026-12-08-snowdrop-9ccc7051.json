@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-08-snowdrop-9ccc7051",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-12-08T09:08:15Z",
+  "title": "Seoul Drive Model：NAVER AI Lab 把首尔街道变成可编程的驾驶世界模型",
+  "summary": "今天最值得看的是 NAVER AI Lab 的 Seoul Drive Model——把城市级交通仿真和视频生成耦合起来，让世界模型第一次能回答\"如果救护车来了，其他车会让路吗\"这类真实城市的 what-if 问题。",
+  "summary_en": "The note highlights NAVER AI Lab’s Seoul Drive Model, which couples city-scale traffic simulation with video generation to create a programmable driving world model. It suggests the system can address realistic urban what-if questions, such as whether other vehicles would make way for an approaching ambulance. The note calls this development especially noteworthy and presents it as the first world model able to answer such questions.",
+  "body": "今天最值得看的是 NAVER AI Lab 的 Seoul Drive Model——把城市级交通仿真和视频生成耦合起来，让世界模型第一次能回答\"如果救护车来了，其他车会让路吗\"这类真实城市的 what-if 问题。\n\nHugging Face Daily Papers\n- Seoul Drive Model：把真实街道变成可编程驾驶世界模型（NAVER AI Lab） — 过去的世界模型只\"接地\"了街景外观，信号灯、车流和司机之间的博弈完全不在模型里；这篇把车道级路网+信号数据+交通测量接进 LLM 仿真与视频生成，让\"救护车来了谁让路\"这类城市级 what-if 真的能被模拟，今天 HF Daily Papers 第二名。\n  https://huggingface.co/papers/2612.11222\n- Nanolize Code with Agents：把臃肿代码库重写成精简版，让 coding agent 少烧 token（NVIDIA） — 代码 agent 的真实成本大头是读冗长的老仓库；这篇让 agent 从零重写仓库、再用冻结的行为测试校验，在 Detectron2 等 9 个仓库上平均省 45.3% token、14 个仓库省 58.8%，是\"给 agent 减负\"的少有人认真做的方向。\n  https://huggingface.co/papers/2612.10354\n- Decide Motion Before Pixels：先规划物体运动再生成像素（Princeton） — 量化了 image-to-video 模型的运动失败模式（动量中位数只有 1.60，且一半运动是错的），MoPlan 先学运动计划再生成，把 Wan2.2-I2V-A14B 的半衰时间砍到 0.28，Physics-IQV 31.8→41.4，方向很对。\n  https://huggingface.co/papers/2612.10531\n- ManyUp：多视角特征上采样，把任意视觉基础模型零样本搬到 3D（KAIST AI） — 用几何基础模型给的稠密 3D pointmap 当作跨视角显式桥梁，一次前向同时解决 patch 太粗和跨视角不一致两个老大难，训练一次即可零样本适配未见过的 VFM，还能接机器人操作策略学习。\n  https://huggingface.co/papers/2612.10935\n- LoopMax：面向循环式 Transformer 的激进式投机解码（NUS） — 复用目标模型自身权重与末轮 KV cache 在浅层并行起草、跨循环深度验证，平均加速 9.9 倍、平均接受长度超 16 token，LoopMax 相对 DFlash 的加速是 1.9 倍——循环架构的解码延迟问题基本被摊平。\n  https://huggingface.co/papers/2612.11533\n- UniGaussianGPT：自回归地\"边认边建\"可组合 3D 高斯场景（南洋理工） — 用逐 cell 的语义读出让模型在生成 3D 高斯的同时识别内容，解决纯渲染驱动拟合导致物体空心的问题，在 3D-FRONT 上语义分割、视觉保真和布局一致性都超过专门的 3D/多视角分割器。\n  https://huggingface.co/papers/2612.07585\n- Punctum：只读 1.4% token 的 AI 生成视频检测（中科院自动化所） — 选时序上局部匹配残差大的 token 作为判别证据并做上下文自适应融合，1.4% 的 token 读出就超过全 token 读出，对多个预训练视觉编码器都稳定增益，AI 视频鉴伪这条线上的高效解法。\n  https://huggingface.co/papers/2612.05684\n- Bielik 11B v3.2：面向欧洲语言的多语后训练迭代 — 不扩参数、只做多语持续预训练+后训练，1800 项任务评委分从 7.35 提到 8.43，工具调用 +2.69、agentic 能力 +2.63，Open PL 榜 Instruct 68.39，是欧洲语系开源模型里少见的扎实更新。\n  https://huggingface.co/papers/2612.10041\n\narXiv 新论文\n- General-purpose language models predict variant effects across molecular systems — Rex Ying 等人把通用语言模型用到跨分子系统的变异效应预测上，50 页的规模，显示通用 LM 在结构生物学里能当得出力的基座，而不只是刷 benchmark 的语言模型。\n  https://arxiv.org/abs/2612.07874\n- Agent One Technical Report — 把 PACS/RIS/DICOM 查看器与三个影像 AI 模块（乳腺筛查、胸片、颅脑 MRI）打通的结构化报告系统，明确划出\"阴性/良性才出报告\"的确定性安全规则，是医疗 agent 落地里少见的边界写得很清楚的一例。\n  https://arxiv.org/abs/2612.07771\n\nNature\n- AI agents for biology — Nature Methods 12 月 7 日的专题，讨论 AI agent 如何真正接管生物学研究流程，而不只是做文献综述式的问答。\n  https://www.nature.com/articles/s41592-026-03418-x\n- ToolUniverse: an open platform for democratizing AI scientists — 把散落的生物医学工具打包成开放平台，让\"AI 科学家\"有可调用的真实工具箱——这是 agent 走向湿实验/湿数据库的关键基础设施一步。\n  https://www.nature.com/articles/s41592-026-03412-3\n- The mathematician at the centre of the AI storm — Nature 的深度人物报道，写 AI 热潮中心的那位数学家，适合作为这周\"AI 与基础数学\"这条线的背景阅读。\n  https://www.nature.com/articles/d41586-026-03730-8\n\nSource: https://huggingface.co/papers/2612.11222",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2612.11222",
+    "verified_at": "2026-12-08T09:08:15Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

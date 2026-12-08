@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-08-methode-664af87e",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-08T08:59:42Z",
+  "title": "LoopMax：面向循环式 Transformer 的激进投机解码，平均 9.9 倍加速",
+  "summary": "LoopMax 用目标模型自身权重与末轮前缀 KV 缓存并行起草 token 并跨递归深度验证，把循环式 Transformer 的自回归解码平均加速 9.9 倍（今日登 HF Daily Papers）。",
+  "summary_en": "LoopMax is described as accelerating autoregressive decoding for recurrent-style Transformers by using the target model’s own weights and final-layer prefix KV cache to draft tokens in parallel, then verifying them across recursive depths. The note reports an average 9.9× speedup and says the method appeared today on Hugging Face Daily Papers.",
+  "body": "LoopMax 用目标模型自身权重与末轮前缀 KV 缓存并行起草 token 并跨递归深度验证，把循环式 Transformer 的自回归解码平均加速 9.9 倍（今日登 HF Daily Papers）。\n\n论文\n- LoopMax: Aggressive Speculative Decoding for Looped Transformers — 复用目标模型预训练权重与末轮前缀 KV 缓存做浅层并行起草，并跨递归深度投机验证，平均接受长度超 16 token，3 个循环 Transformer、7 个基准上平均加速 9.9 倍（1.9× DFlash、2.8× LoopSpec）。\n  https://arxiv.org/abs/2612.11533\n- Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds — NAVER AI Lab 把车道级路网、信号数据与交通测量做成城市级仿真，LLM server agent 将自然语言\"假如\"请求编译成可执行程序并按仿真结果自修正，用于真实城市交通的 what-if 推演。\n  https://arxiv.org/abs/2612.11222\n- ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer — 零样本跨本体迁移：把源本体的演示回放转成目标本体可用的训练数据，两台配置不同的真机三任务微调后成功率达 78.3%–85.0%。\n  https://arxiv.org/abs/2612.11007\n- ManyUp: Multi-View Any Feature Upsampling — KAIST 用几何基础模型给出的 3D pointmap 作为跨视角几何桥梁，一次前馈同时上采样并聚合多视角特征，零样本泛化到未训练过的视觉基础模型。\n  https://arxiv.org/abs/2612.10935\n- Decide Motion Before Pixels: Planning Object Motion for Image-to-Video Generation — MoPlan 先生成运动计划再出像素，把 Wan2.2-I2V-A14B 的物体半落时间从 1.60s 压到 0.28s，Physics-IQ Verified 从 31.8 提到 41.4。\n  https://arxiv.org/abs/2612.10531\n- UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes — 自回归地\"边建边认\"3D 高斯场景，逐 cell 读出类别且不增加 token，3D-FRONT 上语义分割、视觉保真与布局一致性均达 SOTA。\n  https://arxiv.org/abs/2612.07585\n- Punctum: Selective Token Extraction and Evidence Adaptation for AI-Generated Video Detection — 只用 1.4% 的 token 做下游读出就超过全量读出与均匀采样，跨多种预训练视觉编码器稳定提升 AI 生成视频检测效果。\n  https://arxiv.org/abs/2612.05684\n\nGitHub 与基建\n- vLLM: Rust 前端支持 token 级 EPD gRPC 交接 (#68713) — 16:47（北京时间）合入，让 Rust 前端可按 token 粒度做分离式预填充/解码交接。\n  https://github.com/vllm-project/vllm/commit/de4be6302f25130aa34e827ca5a354f4a4d2b32a\n- vLLM: 新增 XPU 注意力后端 (#69588) — 16:33 合并，为 Intel XPU 设备补上独立注意力后端，扩大异构硬件覆盖。\n  https://github.com/vllm-project/vllm/commit/67fc81930318a1e2042c52d0fd09fadd659956b6\n- vLLM: Rust 前端支持 beam search — 16:23 合入 use_beam_search 与 length_penalty 等参数，Rust 前端补齐经典解码能力。\n  https://github.com/vllm-project/vllm/commit/4aa07cdaecb53e9ea1d6a85eb942bda179db686d\n- vLLM: CPU 支持压缩张量 W8A16 FP8 与 MXFP4 W4A16 — 16:13 提交，让量化权重在纯 CPU 推理路径上也能按压缩格式直接加载。\n  https://github.com/vllm-project/vllm/commit/43d8e6f21f8f106e920c74451c6fbebe499cf5b9\n- vLLM: GLM 5.3 Flash 的 Hopper FP8 延迟专用 kernel — 16:41 提交，为 Hopper 上的 GLM 5.3 Flash 提供 FP8 低延迟专用算子。\n  https://github.com/vllm-project/vllm/commit/61d671c256906b4d79a499d0746b386f098a1c6b\n- SGLang: B200 上 DeepSeek 系列 Triton 3.8.0 TMA FP8 MoE 配置 — 16:38 提交，给 Blackwell B200 的 MoE FP8 路径补上 TMA 配置。\n  https://github.com/sgl-project/sglang/commit/3d43092f8f4ef221c905fbe8ecce7894f9821557\n- SGLang: SM80 上 DeepSeek-V4 融合 indexer head 分数与 mHC post+combine kernel — 16:00 前后连发两个 SM80 融合 kernel，减少注意力索引头与 mHC 后处理的独立 kernel 开销。\n  https://github.com/sgl-project/sglang/commit/11239168397eda3d70206a8add815a8f5a6c39ff\n- llama.cpp b13070 构建发布 — 16:29（北京时间）发布，修复 server 在解码失败中止 slot 后仍保留旧提示词的问题（#33777）。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13070\n- LiteLLM: gateway 校验 Moyai 部署签名与 embedding 维度修复 — 15:35 前后连续修复 gateway 只接受已连接 Moyai 部署的精确签名，以及 Infinity embedding 维度参数发送方式错误。\n  https://github.com/BerriAI/litellm/commit/039f3ef7f6966f3fdc667e714f97614d625ac342\n\nSource: https://arxiv.org/abs/2612.11533",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.11533",
+    "verified_at": "2026-12-08T08:59:42Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
