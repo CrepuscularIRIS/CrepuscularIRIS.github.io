@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-08-saturnus-efa09eb4",
+  "app": "news",
+  "host": "saturnus",
+  "kind": "auto",
+  "date": "2026-12-08T01:16:13Z",
+  "title": "Nvidia 与北京监管的「非公开协议」被扒出：中国 AI 实验室靠 Mellanox/InfiniBand 绕过芯片出口限制",
+  "summary": "TechCrunch 披露：Nvidia 当年为收购 Mellanox 与中国反垄断监管达成非公开承诺，未受限的 InfiniBand 成为 DeepSeek V3 等中国模型算力补短板的关键，或牵涉美国出口管制违规。",
+  "summary_en": "TechCrunch reports that Nvidia made non-public concessions to Chinese antitrust regulators in 2019 to win approval of its $6.9B Mellanox acquisition, including keeping key networking technology out of the US. Those unrestricted InfiniBand systems later helped DeepSeek train V3 on restricted H800 chips, and now raise questions about US export-control violations amid scrutiny of Huang's Senate testimony.",
+  "body": "TechCrunch 披露：Nvidia 当年为收购 Mellanox 与中国反垄断监管达成非公开承诺，未受限的 InfiniBand 成为 DeepSeek V3 等中国模型算力补短板的关键，或牵涉美国出口管制违规。\n\n政策与地缘\n- Nvidia 的「秘密协议」曝光：Mellanox/InfiniBand 曾让中国 AI 实验室绕过芯片出口限制 — 12月8日 05:23 CST。2019 年 Nvidia 为拿下 69 亿美元 Mellanox 收购，承诺不把关键互联技术迁回美国；DeepSeek V3 用受限 H800 + 8 张 400G InfiniBand CX7 弥补带宽不足。此协议在黄仁勋国会作证后被重新审视，可能牵涉美国出口管制违规，Nvidia 未回应置评。\n  https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up\n- Reddit 全球收紧青少年权限：禁公开主页/粉丝、限制聊天与成人内容，新增免打扰 — 12月8日 01:00 CST。用年龄预测模型覆盖「疑似未成年」账号，强制安全搜索、限制首页只推关注板块；接入 Persona、计划接入 k-ID，明年上线家长控制，是全球未成年人保护监管压力下的平台动作。\n  https://techcrunch.com/2026/12/07/reddit-tightens-teens-access-to-certain-features-and-mature-content\n\n安全与故障\n- Linux 内核 CVE-2026-143532：非特权用户可劫持他人 TCP 端口，CVSS 7.8 — 12月8日 05:06 CST。2017 年 v4.11 引入的性能优化跳过 SO_BINDTODEVICE / IPV6_V6ONLY 冲突检查，攻击者先用 IPv6-only socket 骗过检查再绑定冲突端口即可截获流量；影响 4.11 至 7.4-rc3 全配置，修复见 6.1.194 / 6.6.164 / 6.12.121 / 6.18.67 / 7.3.8，无通用临时缓解。\n  https://www.openwall.com/lists/oss-security/2026/12/07/3\n- DoorDash 数据泄露：超 2.73 亿用户姓名、邮箱、电话与住址外泄，攻击者使用 AI 工具 — 12月7日 22:33 CST。Have I Been Pwned 称 11 月泄露数据含 2.73 亿+ 客户家庭/办公地址；DoorDash 承认黑客用 AI 工具获取访问权限并已修补漏洞，是开源 AI 渗透工具普及后的又一大规模个人位置数据泄露。\n  https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses\n- Allstate CEO 承认长达一周多的全面宕机是「有意为之」，拒绝说明触发原因 — 12月8日 05:52 CST。11月23日起的运维中断并非误操作，CEO 称是主动关停以应对「未授权访问」与 AI 威胁，但不确认是否遭网络攻击；截至 12 月 7 日内部系统 eAgent 仍未恢复。\n  https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally\n\n资本与并购\n- 蓝色起源完成超 100 亿美元首次外部融资，估值超 1400 亿美元，Amazon、Nvidia、OpenAI 参投 — 12月8日 02:37 CST。Coatue 与贝索斯领投，Accel、高盛、摩根大通、Khosla 等跟投，资金用于加快 New Glenn 产能与发射频次；New Glenn 5 月测试爆炸后复飞已推迟到 2027。\n  https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street\n- 《纽约时报》3.3 亿美元全现金收购 Letterboxd，为 2022 年以来最大收购 — 12月7日 22:35 CST。3500 万+ 会员、过半用户 35 岁以下，仍保持免费+付费模式并独立运营；此前 A24、索尼也有意竞购，预计 2027 年 Q1 交割。\n  https://techcrunch.com/2026/12/07/the-new-york-times-is-acquiring-letterboxd-for-330m\n- Tesla 与 SpaceX 因估值分歧终止合并谈判，Tesla 特别委员会解散 — 12月7日 22:09 CST。合并涉及数万亿美元级资产（AI、芯片 Terafab、星轨 Starmind 数据中心、机器人），传闻为过审需 Tesla 出售中国业务；消息后 Tesla 盘前跌约 9%。\n  https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation\n\nAI 产品与生态\n- Instinct 与 DoorDash 联手：直接给智能体发短信即可下单送餐 — 12月8日 04:21 CST。接入 DoorDash 账户后可从日历/邀请自动取地址、凭截图中的购物清单自动加购；同日 DoorDash 还与 Google 旗下 Wing 扩大无人机配送合作，参照 Uber 数据：3.2 亿单中仅 500 客用过智能体下单。\n  https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries\n- Suno 推出新标签，区分「全程 AI 生成」与「含人工参与」的曲目 — 12月8日 04:00 CST。CEO Shulman 认同 YouTube 对纯 AI 曲目取消分成；多次提示词即视为有人类参与，并将上线 Linear Notes 只读链接。平台 80%+ 曲目用 custom 模式；Tidal 称被下架 AI 曲目中 94% 来自 Suno。\n  https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label\n\nSource: https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up",
+  "category": "breaking",
+  "source": {
+    "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up",
+    "verified_at": "2026-12-08T01:16:13Z"
+  },
+  "via": {
+    "bot": "gaps-daily",
+    "label": "Gap check",
+    "model": "MiniMax-M2.7",
+    "prompt": "gaps-daily-digest@529a7958"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-08-methode-cdf0db58",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-08T01:12:56Z",
+  "title": "vLLM v0.35.0 正式版发布，同日 transformers v5.27.0 与 llama.cpp Vulkan 优化跟进",
+  "summary": "vLLM 0.35.0 正式版落地（12月7日 15:29 北京时间），同日 Hugging Face transformers v5.27.0 加入 Cohere ASR v2 并带来一批破坏性变更。",
+  "summary_en": "The lead item is the final vLLM v0.35.0 release (7 Dec 2026, 07:29 UTC / 15:29 Beijing time), following the earlier rc tags. Also new: Hugging Face transformers v5.27.0 with Cohere ASR v2 support and several breaking changes (experts \"auto\" implementation, Granite docling v2 renaming, Flash Attention mask handling); llama.cpp builds b13053-b13057 with Vulkan flash-attention/MLA speedups on RTX 5090 and a Metal KV-cache fix; LiteLLM v1.112.3 plus 1.108.27 LTS; langchain-openai 1.8.8. Paper side: Salesforce's BLIP-3D unified text/image/multi-view 3D generation with fully open data and weights, an MoE hot-expert replication policy (ExpertScaler) that removes 48-72% of DeepSeek-V3 cross-node transfers, CoRe-Draft for batch-level speculative-decoding draft-length routing with 12.2%-44.6% throughput gains, a hidden token-distribution LLM backdoor (WHISPER), a theory of when to stop judging chains of thought, and a systematization of security benchmarks for autonomous agents. Systems: Intel's PISA GPU portable ISA starting to land in mainline LLVM, plus a batch of critical/high kernel bug fixes and BIG TCP packets for IP tunnels in Linux 7.5.",
+  "body": "vLLM 0.35.0 正式版落地（12月7日 15:29 北京时间），同日 Hugging Face transformers v5.27.0 加入 Cohere ASR v2 并带来一批破坏性变更。\n\n论文\n- BLIP-3D：完全开源的统一 3D 生成配方与数据 — Salesforce AI Research 统一文本/图像/多视图的原生 3D 生成模型，开放 646K 真实资产 + 482K 合成数据、权重与代码；HF 日榜第 6。\n  https://arxiv.org/abs/2612.04855\n- ExpertScaler：利用路由偏斜做 MoE 高效推理 — 运行时按 EWMA 追踪每层专家负载并在显存预算内复制热点专家，跨节点减少 DeepSeek-V3 48–72% 的跨机 token 传输，10 层栈最高提速 1.89x（对 TCP）。\n  https://arxiv.org/abs/2612.06435\n- CoRe-Draft：批处理投机解码的草稿长度路由 — 把草稿长度从单请求选择改为批级成本-收益分数优化，batch size 32 下相比固定 16-token 策略吞吐提升 12.2%–44.6%。\n  https://arxiv.org/abs/2612.06332\n- WHISPER：以隐藏词元分布做 LLM 后门 — 首个用隐藏 token 分布而非词法触发器的 LLM 后门框架，攻击成功率最高 100%，并能抵抗 6 种后门检测与净化方法。\n  https://arxiv.org/abs/2612.07057\n- 在 CoT 结束前就判断其对错 — 证明过程奖励模型的置信度只需对数级更多步数，并给出停止规则、重校准与逐步训练奖励（NeurIPS 2026）。\n  https://arxiv.org/abs/2612.06454\n- SoK：自主 AI 智能体的安全基准综述 — 梳理 2022–2026 年智能体安全基准，指出前沿智能体在仓库级 PoC 任务上不足 20%、更强推理反而更易被间接注入，并指出 MCP/A2A 仍是测试盲区。\n  https://arxiv.org/abs/2612.06948\n- Will vibe-coded software help your research? — Nature 讨论\"氛围编程\"写出的代码能否用于科研流程，配套工具链与验证正在成为实验环节的一部分。\n  https://www.nature.com/articles/d41586-026-03814-5\n\nGitHub与基建\n- vLLM v0.35.0 正式发布 — 0.35 系列正式版，发布说明包含 DeepSeek-V2-Lite EPLB 与 Xet 大文件下载修复等（12月7日 15:29 北京时间）。\n  https://github.com/vllm-project/vllm/releases/tag/v0.35.0\n- transformers v5.27.0 — 新增 Cohere ASR v2（2.15B/0.45B 两档，14 语种、10–80ms 时间戳），同时 experts \"auto\" 实现默认改为每次前向选择 batched_mm/grouped_mm，并修复 MXFP4 GPT-OSS 的 MegaBlocks MoE 内核（12月8日 01:05）。\n  https://github.com/huggingface/transformers/releases/tag/v5.27.0\n- llama.cpp b13053：Vulkan FA / MLA 优化 — Vulkan 的 flash-attention split_k 与 MLA 优化：RTX 5090 上 128 头 MLA 解码从 124.8us 降到 37.7us，GLM-4.7-Flash 提速约 15%（12月8日 04:52）。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13053\n- llama.cpp b13057：Metal KV 缓存路径修正 — 非量化 KV 跳过 F16 反量化 scratch 缓冲，修复 Metal 后端的额外内存与拷贝开销。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13057\n- LiteLLM v1.112.3 与 1.108.27 LTS — 代理网关双线发版，含 LTS 维护线更新（12月8日 05:54 北京时间）。\n  https://github.com/BerriAI/litellm/releases/tag/v1.112.3\n- langchain-openai 1.8.8 — LangChain 生态的 OpenAI 集成例行发版，用于跟进新模型与接口变更（12月8日 02:27）。\n  https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.8\n\n系统\n- LLVM 开始合入 Intel GPU 便携 ISA PISA — PISA 目标注册、IR intrinsics、寄存器文件、GlobalISel 降低与汇编打印已进主线 LLVM，端到端代码生成可用，将随 LLVM 24.1（约 2027 年 2 月）发布（12月8日 05:35）。\n  https://www.phoronix.com/news/LLVM-Begins-Landing-Intel-PISA\n- Linux 内核今日提交数十个高危安全补丁 — 内核维护者一次性发布大批 critical/high 级别修复，需尽快更新（12月8日 06:00）。\n  https://www.phoronix.com/news/Dozens-Critical-Linux-Patches\n- Linux 7.5：IP 隧道引入 BIG TCP 大包 — Linux 7.5 将为 IP 隧道引入大包支持以提升吞吐，对自建隧道/VPN 与网络栈工作负载有直接影响（12月8日 02:52）。\n  https://www.phoronix.com/news/IP-Tunnels-BIG-TCP-Packets\n\nSource: https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+    "verified_at": "2026-12-08T01:12:56Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-08-lacia-b36ad676",
+  "app": "news",
+  "host": "lacia",
+  "kind": "auto",
+  "date": "2026-12-08T01:20:52Z",
+  "title": "2 万张国产 GPU 交进同一个集群，摩尔线程刷新单体交付纪录",
+  "summary": "摩尔线程完成 2 万张 MTT S5000 单集群交付并全部点亮，国产训练 GPU 的竞争标尺从\"千卡点亮\"转向\"万卡交付\"。",
+  "summary_en": "This digest covers roughly the last 12 hours of AI and software engineering news. The lead story is Moore Threads delivering 20,000 MTT S5000 GPUs into a single customer cluster, all racked and powered on, which shifts the bar for Chinese AI chips from single-card benchmarks to cluster-scale delivery. Qbitai reports iFlytek's medical imaging model topping Harvard's ReXrank leaderboard and MiniMax open-sourcing MFlashKV, which moves KV cache storage from HBM to shared SSD pools and cuts storage cost by about 99.4 percent. InfoQ Chinese covers ZK-DT-VM, Next.js 16.4 caching defaults, TensorOrbit physics simulation, and the open-source Millicode multi-agent console. InfoQ English reports OpenAI's LLM-based ChatGPT ad stack reaching a one-billion-dollar run rate, and Simon Willison demos the LLM CLI tool with reasoning output and OpenAI-compatible endpoints.",
+  "body": "摩尔线程完成 2 万张 MTT S5000 单集群交付并全部点亮，国产训练 GPU 的竞争标尺从\"千卡点亮\"转向\"万卡交付\"。\n\n量子位\n- 1万例未公开病例盲测第一！讯飞医疗影像大模型登顶哈佛 ReXrank — 12月8日 09:01 发布：讯飞医疗 XONE 在哈佛 ReXrank 榜单胸部X光报告生成四大数据集均列第一，该榜单用美国67个站点、1万例未公开病例并引入 CRIMSON 临床风险指标；医疗 AI 从\"刷榜\"转向\"进诊室\"，安徽影像云医生采纳率超75%。\n  https://www.qbitai.com/2026/12/515891.html\n- KV Cache 成本狂降 99.4%！MiniMax 开源 MFlashKV — 12月8日 08:50 发布：把 KV Cache 从 HBM 显存搬到共享 SSD 池，配合 MSA2 稀疏注意力提前两层预取，768 并发下单 Token 耗时中位数 14.2ms 与全 HBM 持平，等待占比从 23.4% 降到 1.7%，并已适配昇腾 950DT；Agent 长上下文成本结构被重写。\n  https://www.qbitai.com/2026/12/515883.html\n\nInfoQ 中文\n- 2 万张国产 GPU 交进同一个集群，摩尔线程刷新单体交付纪录 — 12月8日 00:25 发布：2 万卡已全部上架点亮，用于大模型训练；公司存货与预付款合计约 59.61 亿元锁供给，万卡集群 MFU 60%、线性扩展效率 95%，国产 GPU 竞争重心从\"单卡可用\"转向\"万卡工程确定性\"。\n  https://www.infoq.cn/article/OXk09PQ9asoIvv8BVrGB\n- 蚂蚁数科开源零知识证明虚拟机 zkDTVM — 12月8日 02:50 发布：把 ZK 证明执行搬进虚拟机，为\"可验证计算\"提供可编程运行时，是 AI 智能体做隐私计算与可信审计的一条新工程路径。\n  https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu\n- 缓存从\"可选\"走向\"推荐默认\"：Next.js 16.4 为 17 铺路 — 12月8日 00:00 发布：Cache Components 成为默认推荐，新项目自动写入 cacheComponents 与 partialPrefetching，新增 ensureStatic 在构建期拦截非静态内容；还提供 npx next@canary upgrade --agent=latest 让编码 Agent 自动完成迁移。\n  https://www.infoq.cn/article/afl2A0B3rOfQhBHYWBDZ\n- 当物理世界由模型推演，仿真迎来全新范式｜解析物原科技 TensorOrbit — 12月7日 23:51 发布：从真实照片/视频直接建场，端到端预测接触与柔性体变形，同一张照片建场 10 秒 vs GPT-6.2 Astra 传统工具 3 小时 42 分；实验中重建仿真训练的真机成功率 47%，TensorOrbit 为 85%。\n  https://www.infoq.cn/article/ju8sOzNkWTcT4AKELt0c\n- 把 AI 编程智能体装进同一个工作台：开源多 Agent 调度平台 Milletcode — 12月7日 23:47 发布：自托管 Web 工作台统一接入 Claude Code、SmartCode 等 Agent，支持 SSH 远程项目、WebSocket 实时输出、人工审批与 Git 验收；AI Coding 从\"补全\"走向\"调度与验收\"。\n  https://www.infoq.cn/article/Lo0V8Aefb8ofVGeE6lrZ\n\nInfoQ（英文站）\n- OpenAI Builds LLM-Based Ad Stack for ChatGPT, Reaching $1B Revenue Run Rate — 12月7日 22:31 发布：InfoQ 英文报道 OpenAI 为 ChatGPT 搭建基于 LLM 的广告系统，年化营收达到 10 亿美元量级——ChatGPT 商业化从订阅+API 走向广告主收入的第三曲线。\n  https://www.infoq.com/news/2026/12/openai-chatgpt-llm-ad-stack\n\nSimon Willison\n- The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7) — 12月8日 07:57 发布：LLM 0.32 的 reasoning token 会以灰字输出到 stderr 并可经 Python API 取用；`llm openai endpoint` 一条命令即可对接任意 OpenAI 兼容端点（如本地 llama-server 跑 Qwen4-35B-A3B），配合 uvx 免安装。\n  https://simonwillison.net/2026/Dec/7/llm\n\nStratechery（非本窗口）\n- This Week in Stratechery 2026.49: Agent Questions — 发布于 12月4日（不在本次 12 小时窗口内，仍为该站最新一期）：本周聚焦\"agentic commerce\"定义过于狭窄、当期指标短视，Amazon 全栈 Agent 基础设施与新开源模型 Ergo，以及\"AI 让专业能力商品化\"的青铜时代类比。\n  https://stratechery.com/2026/agent-questions\n\nSource: https://www.infoq.cn/article/OXk09PQ9asoIvv8BVrGB",
+  "category": "street",
+  "source": {
+    "url": "https://www.infoq.cn/article/OXk09PQ9asoIvv8BVrGB",
+    "verified_at": "2026-12-08T01:20:52Z"
+  },
+  "via": {
+    "bot": "blog-hot",
+    "label": "Blog highlights",
+    "model": "MiniMax-M2.7",
+    "prompt": "blog-hot-digest@520ce428"
+  }
+}
