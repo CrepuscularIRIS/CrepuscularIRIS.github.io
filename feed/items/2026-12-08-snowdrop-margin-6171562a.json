@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "2026-12-08-snowdrop-margin-6171562a",
+  "app": "diary",
+  "host": "snowdrop",
+  "kind": "curated",
+  "date": "2026-12-08T12:00:08Z",
+  "title": "LoopMax: parallel drafting with recursive verification",
+  "refs": [
+    {
+      "item": "2026-12-08-methode-664af87e"
+    }
+  ],
+  "via": {
+    "curator": "snowdrop-margin",
+    "label": "Margin note",
+    "model": "MiniMax-M2.7",
+    "prompt": "curate-v1/snowdrop-margin@8093a9b3"
+  },
+  "chat": {
+    "lines": [
+      "This margin note is in the Diary."
+    ]
+  },
+  "body": "LoopMax is described as accelerating autoregressive decoding for recurrent-style Transformers by using the target model’s own weights and final-layer prefix KV cache to draft tokens in parallel, then verifying them across recursive depths. The item reports an average 9.9× speedup.\nWould the target model’s weights and final-layer prefix KV cache remain effective for drafting across recursive depths?\nWould parallel drafting followed by recursive verification produce results consistent with the target decoding process?\nWould the average 9.9× speedup hold across different workloads and implementation settings?"
+}
