@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-09-methode-32f87eb0",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-09T04:59:40Z",
+  "title": "Sophon-Realtime v2：单卡 27B 全双工语音模型「边说边思考」，HF 当日第 2 热论文",
+  "summary": "Sophon-Realtime v2 把「主播+制作人」分工做成单个 27B 全双工语音模型：边播报边私下推理，Big Bench Audio 从 52.7% 拉到 97.6%，权重与代码以 Apache-2.0 开源。",
+  "summary_en": "Sophon-Realtime v2 presents a single 27B full-duplex speech model that reportedly separates “anchor” and “producer” roles, allowing it to speak while privately reasoning. The note claims its Big Bench Audio score rose from 52.7% to 97.6%. Weights and code are released under Apache-2.0. The paper was described as the second-most popular on Hugging Face that day.",
+  "body": "Sophon-Realtime v2 把「主播+制作人」分工做成单个 27B 全双工语音模型：边播报边私下推理，Big Bench Audio 从 52.7% 拉到 97.6%，权重与代码以 Apache-2.0 开源。\n\n论文\n- Speak Early, Commit Late：Sophon-Realtime v2 全双工语音模型的「主播—制作人」架构 — 单个 27B 模型在同一 GPU 上既判断用户说完、又私下推理、再逐句播报；承诺策略让 Big Bench Audio 从 52.7% 升到 97.6%，撤回率从 11.6% 降到 2.2%，29B 权重+评测脚本以 Apache-2.0 开源（12月8日提交，HF 当日第 2 热）。\n  https://arxiv.org/abs/2612.12517\n- RSI-Exam 1.0：用「可执行研究」基准评测递归自我改进 — 80 个研究任务（35 公开/45 私有），agent 有 12 小时改进方法，由独立 verifier 在隐藏输入上执行以检验改进是否泛化；19 个模型-脚手架系统中最强仅 48.7/100，且所有系统在隐藏输入上都掉分。\n  https://arxiv.org/abs/2612.12838\n- HarnessTax：编码 Agent 的脚手架本身值多少钱 — 首个系统性拆解 Claude Code、Codex、Pi 三套生产脚手架的研究：成功率受脚手架影响很小，成本差异巨大（同一模型下 Claude Code 比 Pi 贵 2.1 倍），多数开销来自反复重发的系统提示与工具定义。\n  https://arxiv.org/abs/2612.05657\n- EdenLive：从任意视觉参考做实时生成式渲染 — 把上游程序/引擎的参考视频编码为共享特征来实时渲染 720P 视频，单卡超过 24 FPS，把交互世界状态与画面渲染彻底解耦。\n  https://arxiv.org/abs/2612.11880\n- Cloak：声学越狱攻击击穿音频大模型的测试时防御 — 冻结未防御模型做攻击再跨防御评测，发现传统声学扰动在防御下大幅失效；新方法在 Qwen2-Audio/Kimi-Audio/Qwen2.5-Omni 上的防御平均 ASR 分别为 64.5%/79.4%/40.1%，较此前最强基线提升 21.9/42.2/11.4 个百分点。\n  https://arxiv.org/abs/2612.10316\n- First-to-Repeat Sampling (F2R)：用 4% 成本拿到多数投票的收益 — 无需阈值与训练，一旦某答案出现两次即停；15 个基准、8 个模型上平均 2.64 次 rollout 即拿到多数投票相对 pass@1 增益的 79.5%，成本仅 4%（EACL 2027 录用）。\n  https://arxiv.org/abs/2612.08857\n\nGitHub与基建\n- SGLang 支持 modelopt 打包的 GGML 混合精度权重 — 新增 ModelOptNvFp4A16LinearMethod 等混合精度路径与 GGUF MoE 支持，量化权重生态进一步打通。\n  https://github.com/sgl-project/sglang/commit/651bd87\n- SGLang：minimax_m3 的 MSA-v1 NVFP4 解码可在 Rubin(SM107) 上跑 — ptxas 拒绝 sm_107a 的 QMUL4 PTX，改为在 SM107 上强制 FP16 dequant 回退路径，修复新硬件上的解码失败。\n  https://github.com/sgl-project/sglang/commit/aedbce5\n- vLLM 新增 OmniEVIE-4B 多向量检索模型支持 — 基于 Qwen3.5-VL 的图文视频多向量检索模型接入 vLLM，支持 MaxSim 打分与 PoolingParams.dimensions 可调维度。\n  https://github.com/vllm-project/vllm/commit/12ce625\n- llama.cpp b13090 / b13091 / b13093 连续发布 — 11:36 CST b13090 修复 ggml-cpu MUL_MAT nrc=2 分块取偶、i8mm vec_dot 生效；11:57 CST b13091 修复 server 在模型加载中忽略 stop 请求；12:28 CST b13093 完成 SYCL XMX 支持 2/4。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13093\n\nSource: https://arxiv.org/abs/2612.12517",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.12517",
+    "verified_at": "2026-12-09T04:59:40Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
