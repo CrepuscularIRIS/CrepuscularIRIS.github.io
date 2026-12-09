@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-09-snowdrop-b6c11796",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-12-09T09:06:13Z",
+  "title": "ZGCM-1.5-27B：一个完全开源的27B模型，把\"用公开榜单反推训练任务\"这套 benchmaxxing 玩法摊开给你看",
+  "summary": "今天最值得看的是一篇把\"刷榜式后训练\"彻底摊开的全开放实验：ZGCM-1.5-27B 用模型自己的失败反推任务与环境，权重、数据、环境、代码全放出来，同时诚实指出高分背后是更长的推理和更贵的工具调用。",
+  "summary_en": "ZGCM-1.5-27B is a fully open 27B model post-trained on tasks constructed from the model's own failures, screened for contamination. It matches Qwen3.8-Max on agent benchmarks, stays competitive with GLM-5.2 on held-out sets, and speeds up training and MXFP4 inference, while showing that benchmark gains come with longer reasoning and more tool calls. Weights, data, environments and infrastructure code are released.",
+  "body": "今天最值得看的是一篇把\"刷榜式后训练\"彻底摊开的全开放实验：ZGCM-1.5-27B 用模型自己的失败反推任务与环境，权重、数据、环境、代码全放出来，同时诚实指出高分背后是更长的推理和更贵的工具调用。\n\nHugging Face 今日热门\n- ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training — HF 今日第一（64 赞）：从 Qwen3.8-27B 出发，用 Environment-Task 递归自我改进把失败点转成新任务，权重/数据/环境/训练代码全开源，在 Terminal-Bench、GDPval 等 agent 榜上逼近 Qwen3.8-Max，但自曝短板：推理更长、工具调用更冗余、可能答不完。\n  https://huggingface.co/papers/2612.09708\n- Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model — 实时语音模型的\"边说边想\"新架构：一个 27B 模型同时当主播和幕后制作人，主播能先开口但不许在推理支持前给出结论或数字，Big Bench Audio 从 83.1% 提到 97.6%，撤回率从 11.6% 降到 2.2%，权重以 Apache-2.0 开源。\n  https://huggingface.co/papers/2612.12517\n- RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research — 专门测\"递归自我改进\"的基准：80 个研究任务，智能体最多跑 12 小时改方法，验证器再在隐藏输入上执行一次，最强的 GPT-6.2 Astra + Codex 也只有 48.7/100，且所有系统在隐藏输入上都掉分——会跑循环不等于会变强。\n  https://huggingface.co/papers/2612.12838\n- Code Any Shape: Feedforward 3D Program Generation from a Single Image — 一张图直接生成可编辑的 3D 程序（GeoFunc，Blender 执行），4B 模型单次前向、成本比渲染-对比式 agent 循环低约 200 倍，几何精度超过前沿闭源模型，并放出 CAS-600K 数据集。\n  https://huggingface.co/papers/2612.11712\n- EdenLive: Real-Time Generative Rendering from Any Visual Reference — 把世界状态交给上游代码/引擎、把渲染交给生成模型，单 GPU 上实时跑 720P 视频超 24 FPS 且可响应交互，GitHub 已攒近 500 star。\n  https://huggingface.co/papers/2612.11880\n\narXiv 值得一读\n- Errors Cascade but Answers Survive: Self-Exciting Error Dynamics in Mathematical Chain-of-Thought Reasoning — CoT 的错误是\"自激发\"的：第 t 步错会让第 t+1 步出错概率涨 1.4–3.0 倍，但 75–95% 被污染的链最终仍答对——因为模型在自我纠错；作者提议把自激发比 R 当作推理质量的诊断指标。\n  https://arxiv.org/abs/2612.11852\n- How Compression Breaks Long Chain-of-Thought: Collapse, Dilation and Non-Termination — 84 组压缩实验中，3-bit 量化或 50% 稀疏在 48/49 组合里诱发不终止（要么 token 死循环，要么长而不收敛）；实用结论是校准过的 4-bit 才是甜点，加一个因果循环检测器能省 29–64% token。\n  https://arxiv.org/abs/2612.11997\n- Seeing Is Not Using: Revisiting Visually Grounded Reasoning in Multimodal Reasoning Models — 给多模态模型配上文本去掉坐标的对照组后发现：模型确实学会生成准确框坐标，但有无 grounding 对最终分数影响最多 0.2 分——很多\"视觉接地推理\"收益其实是错觉。\n  https://arxiv.org/abs/2612.11792\n- Encode Alone, Compose Together: Private Depth and the Composition Gap in Latent Multi-Agent Communication — 多智能体隐式通信的硬证据：三个 worker 各自编码时，reader 能取回全部事实却算错总账（544 题里 31 个总和错误），让前 8 层私下计算即可追回大部分独立缓存的损失。\n  https://arxiv.org/abs/2612.13022\n\nNature\n- AI's water use is colossal — Nature 专题追问 AI 的真实水耗规模，给数据中心取水这一常被忽略的算力成本补上一笔账。\n  https://www.nature.com/articles/d41586-026-04017-8\n\nSource: https://huggingface.co/papers/2612.09708",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2612.09708",
+    "verified_at": "2026-12-09T09:06:13Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

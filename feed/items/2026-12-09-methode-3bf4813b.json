@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-09-methode-3bf4813b",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-09T09:00:22Z",
+  "title": "FlashMEM：把 Agent 记忆与 LLM 推理服务一起设计，推理成本直降 83–93%",
+  "summary": "FlashMEM 把「Agent 需要记住什么」和「服务端如何复用 KV」一起设计，在 LoCoMo/LME-S/HaluMem 上分别提升 10.9%/33.1%/62.3%，同时把推理成本砍掉 93.4%/91.1%/83.2%。",
+  "summary_en": "FlashMEM co-designs agent memory organization with LLM serving to cut inference cost: it keeps reusable context plus on-demand access to raw evidence, and exploits repeated processing of identical text segments via KV reuse in the serving engine. Reported gains are 10.9%, 33.1% and 62.3% on LoCoMo, LME-S and HaluMem with inference cost reduced by 93.4%, 91.1% and 83.2%, and TTFT down 30.2% versus SOTA PIC methods. Alongside it, arXiv brings new work on self-exciting CoT error dynamics, a contamination-aware MedGemma 2 audit, malicious agent-skill defense, latent multi-agent composition gaps, long-video agents, and recursive self-improvement gating, while vLLM, SGLang, LiteLLM and llama.cpp land notable kernel, AMD Qwen4, MCP-auth and CUDA-fusion changes.",
+  "body": "FlashMEM 把「Agent 需要记住什么」和「服务端如何复用 KV」一起设计，在 LoCoMo/LME-S/HaluMem 上分别提升 10.9%/33.1%/62.3%，同时把推理成本砍掉 93.4%/91.1%/83.2%。\n\n论文\n- FlashMEM：Agent 记忆与高效 LLM 推理的协同设计 — 记忆组织 + 服务端 KV 复用协同优化，LoCoMo/LME-S/HaluMem 上提升 10.9%/33.1%/62.3%，推理成本降 93.4%/91.1%/83.2%，TTFT 比 SOTA PIC 方法低 30.2%。\n  https://arxiv.org/abs/2612.11982\n- Errors Cascade but Answers Survive：数学 CoT 的自激误差动力学 — 用 AR(1)/Hawkes 框架量化步级误差自激（下一步出错概率升 1.4–3.0 倍），并指出 75–95% 被污染链条仍答对——多因真实自纠，可作为推理质量的步级诊断指标。\n  https://arxiv.org/abs/2612.11852\n- MedGemma 2 医疗增益的独立污染感知审计 — 与同架构 base 模型对比复现 +8.3 分 MedQA 增益，但贪心解码会让思维模式崩到 14.0%，26B 版在 MedQA/MMLU 医学/MMLU 上并未超过 Gemma 4——医疗后训练评测范式的警示。\n  https://arxiv.org/abs/2612.12130\n- Right Tool, Wrong Task：在恶意 Agent Skill 发作前拦截 — SkillMediator 在安装、调用、运行三个环节设卡，把攻击成功率从 55% 降到 10% 且良性任务成功率保持 89%，优于静态最小权限方案。\n  https://arxiv.org/abs/2612.11838\n- Encode Alone, Compose Together：隐式多智能体通信的组合鸿沟 — 三个 worker 各自编码文档后，读者能召回全部事实却仍算错（544 题中 31 个错误合计），说明问题在「组合推理」而非检索。\n  https://arxiv.org/abs/2612.13022\n- VideoFS：用文件系统工作区做长视频智能体理解 — 把视频物化为可搜索的时间轴文本工作区并配合视觉复核，LVBench 上领先最强基线 8.4 分，AAAI 2027 录用。\n  https://arxiv.org/abs/2612.12509\n- PESCO-RSI：带 anytime-valid 统计门控的递归自我改进 — 不可变 Ring 0 校验内核 + 在线 FDR 控制 + 七个 fail-closed 熔断，Lean 4 定理证明上连续五代晋级零回归，未见算法求解率 41.67%→100%。\n  https://arxiv.org/abs/2612.11856\n- MetroMesh：从稀疏航拍生成城市级网格（NAVER AI Lab，HF 今日热榜） — 几何锚定的掩码体素补全免去逐场景优化，Chamfer 距离较最优基线降 26–66%，蒸馏版比 2DGS 快 1.2–2.0 倍（HF 今日 35 赞）。\n  https://huggingface.co/papers/2612.13005\n\n研究博客\n- Nature：AI 的用水量究竟有多大（2026-12-09 新文） — Nature 今日最新新闻聚焦研究者披露的 AI 用水规模，为算力与基础设施的能耗/水耗讨论提供数据口径。\n  https://www.nature.com/articles/d41586-026-04017-8\n\nGitHub与基建\n- vLLM：Ergo 专用 SWA 解码注意力（#72751，16:52 CST） — 为滑动窗口注意力模型新增专用解码注意力实现，是本轮 vLLM 提交序列中最新一条性能优化。\n  https://github.com/vllm-project/vllm/commit/5787df724f3266bf70748575b2a407b8ea850054\n- vLLM：ROCm 增加 FP8 W8A16 反量化线性 kernel（16:24 CST） — 补齐 AMD 侧 FP8 权重路径的算子支持，利好 ROCm 推理吞吐。\n  https://github.com/vllm-project/vllm/commit/88134d444314e4013b4ff4977cb9b03256b5bd14\n- vLLM：为 RTX 4090 加入 Qwen3-30B-A3B 的 FP8 融合 MoE 配置（14:56 CST） — 消费级 4090 上跑大 MoE 模型的现成配置，落地门槛进一步降低。\n  https://github.com/vllm-project/vllm/commit/e375d68183e870ae454554df4683c7ed0faaa8fe\n- vLLM：Rust 前端新增 KV connector 与 gRPC 前缀缓存重置（16:05 CST） — Rust 前端开始提供前缀缓存控制面能力，服务端可编程性推进。\n  https://github.com/vllm-project/vllm/commit/f0fd50ae773c239ae15e13e1aac583a41027e235\n- SGLang：AMD 路线 Qwen4 Day0 系列优化合入（15:11–16:14 CST） — 含 QSA Split-K 稀疏解码注意力、mrope 位置旋转、hyperconnection 融合与 GDN 输入打包，AMD 后端对 Qwen4 的适配基本补齐。\n  https://github.com/sgl-project/sglang/commit/77efa0911358e12be5fb61da6deb4c101a7e3d7e\n- SGLang：gguf 支持 Bolt E4B Q4_K_M 检查点（16:09 CST） — 新量化模型可直接在 SGLang 上跑，进一步扩大本地 GGUF 生态可选模型范围。\n  https://github.com/sgl-project/sglang/commit/19de9bdd3910fc9d222c5899487a41d2bd761928\n- LiteLLM：MCP 网关校验转发调用方 token 的 audience（15:09 CST） — 按 server 隔离 audience，MCP 多服务器场景的越权调用被收紧；同批还有 IdP JWKS 不可用时保留 HTTP 503 的修复。\n  https://github.com/BerriAI/litellm/commit/d7f4e5445fffc6fc1cc84b3a9b016b33efb7207b\n- llama.cpp b13098：修正 CUDA 融合 kernel 的内存重叠检查（15:31 CST） — 此前 Q/K RMS_NORM 融合被误判为重叠而关闭融合，该修复让 rms_norm_mul_rope 等融合路径重新生效。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13098\n\nSource: https://arxiv.org/abs/2612.11982",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.11982",
+    "verified_at": "2026-12-09T09:00:22Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
