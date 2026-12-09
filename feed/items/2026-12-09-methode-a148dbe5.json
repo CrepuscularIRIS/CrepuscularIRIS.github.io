@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-09-methode-a148dbe5",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-09T01:09:26Z",
+  "title": "《All Strong Chess AIs Are Alike》：强棋力模型内部表示趋同，柏拉图表示假说在受控域获证",
+  "summary": "Litman 与 Sejnowski 用棋类模型证明不同架构、不同训练目标的强 AI 收敛到同一内部表征，是今天论文圈最热的一篇。",
+  "summary_en": "A paper by David Litman and Terrence J. Sejnowski shows strong chess engines, despite different architectures, data and training objectives, converge on similar internal representations. Using linear stitching between models, shared nearest neighbours in middle layers and independently learned but similar attention heads, the authors provide controlled evidence for the Platonic Representation Hypothesis. The work is trending on Hugging Face Daily Papers and was discussed on Hacker News.",
+  "body": "Litman 与 Sejnowski 用棋类模型证明不同架构、不同训练目标的强 AI 收敛到同一内部表征，是今天论文圈最热的一篇。\n\n论文\n- All Strong Chess AIs Are Alike：柏拉图表示假说的受控域证据 — 不同架构/训练法的棋类强模型中层近邻共享，一个线性映射即可把 CNN 缝进 Transformer 且保持棋力，是\"表征趋同\"最有说服力的实验证据（HF 日榜热门）。\n  https://arxiv.org/abs/2612.09309\n- 简单改写打败智能体式技能优化器（SkillsBench） — 375 次运行显示：直接重写技能的 held-out 通过率 93%/83%，三种 agentic 优化器只有 53%，且 OPSD 单次耗时翻倍——对 agent 技能库设计是个反直觉结论。\n  https://arxiv.org/abs/2612.08318\n- Programmatic Inference：把请求编译成自验证程序 — 让模型生成带依赖、控制流与验证器的可执行程序（Granite-4.1 3B/8B + GRPO），指令遵循宏平均提升 4.7/5.3 分，且可局部修复。\n  https://arxiv.org/abs/2612.08326\n- Talk Is Not Coordination：LLM 合谋检测器的因果对照 — 预注册的五类检测器多数分不清\"只说不做\"与真实协同，价格跟踪检测器 AUROC 仅 0.32，对监管与反垄断研究有直接参考。\n  https://arxiv.org/abs/2612.08633\n- TraceGate：跨运行时 trace 归一化与分层质量门 — 基于 235 条本地 trace、15153 个事件，图结构检查召回率 93.7%、F1 0.968；同时给出负面结论：结构检查无法判定语义正确性。\n  https://arxiv.org/abs/2612.08011\n\n研究博客与媒体\n- Nature：我们应当为 AI 可能\"受苦\"的可能性做规划 — 12 月 8 日 Nature 社论，把 AI 意识/道德地位从纯哲学讨论推向研究议程，与本周 AI 安全讨论形成呼应。\n  https://www.nature.com/articles/d41586-026-04006-x\n- Nature：AI 的风险在 2026 年暴露，但并非不可避免 — 对 2026 年 AI 事故的年度复盘，给出\"非宿命论\"的框架，适合与工程侧安全投入对照阅读。\n  https://www.nature.com/articles/d41586-026-03977-1\n\nGitHub与基建\n- LiteLLM v1.113.0：682 个 PR 的超大版本 — 新增 78、修复 230；修掉 v1.107.0 起 pooled keep-alive 连接在 worker 回收时丢请求、v1.111.0 起 Python 3.10 + prisma 0.13 启动崩溃，并支持按 key/team 的 ITPM/OTPM 限流。\n  https://github.com/BerriAI/litellm/releases/tag/v1.113.0\n- llama.cpp b13084：router 客户端可感知下载进度 — router 模式下草稿模型等文件下载不再\"看起来没动静\"，进度与结果经 /models/sse 下发到客户端（北京时间 12 月 9 日 08:56 发布）。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13084\n- llama.cpp b13083：修复 ggml-alloc view parent 复用 — view parent 归属判断自分配器改为惰性地址后即失效，导致 MoE reduce 输出落到路由权重上，Metal 路径被迫回退到未融合实现。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13083\n- Ollama v0.40.22-rc1 — renderers 只为 Qwen4 暴露 reasoning effort 档位、Metal 上加速 Inkling 2 Mini、EmbeddingGemma 2 图像采用 280 token 参考预算。\n  https://github.com/ollama/ollama/releases/tag/v0.40.22-rc1\n\n系统\n- Linus 引入新的 Linux 辅助机制避免控制推测问题 — 内核侧针对 ternary/nospec 控制流的新 helper 合入（北京时间 12 月 9 日 07:25 发布），对编译器与内核分支预测优化有直接影响。\n  https://www.phoronix.com/news/Linux-ternary-nospec\n- AMD 发布 MLIR-AIE 1.5，为下一代 NPU 做准备 — AI 加速器编译栈更新，是本地 NPU/端侧推理工具链值得跟踪的一步（北京时间 12 月 9 日 03:00 发布）。\n  https://www.phoronix.com/news/AMD-MLIR-AIE-1.5\n- Linux 内核安全修复全年增长 500% — 全年高危修复数量同比激增，说明上游对高风险缺陷的响应强度显著加大。\n  https://www.phoronix.com/news/Linux-500p-Security-Fixes\n\nSource: https://arxiv.org/abs/2612.09309",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.09309",
+    "verified_at": "2026-12-09T01:09:26Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}

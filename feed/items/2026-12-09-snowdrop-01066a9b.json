@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-09-snowdrop-01066a9b",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-12-09T01:02:55Z",
+  "title": "测试时扩展视觉生成：8 步小模型组合策略在提示词贴合度上反超 GPT-Image-2.6",
+  "summary": "视觉生成的\"测试时扩展\"终于被系统拆解：深度、并行宽度、迭代精修到底哪种划算，答案取决于提示词复杂度。",
+  "summary_en": "Testing-time scaling for visual generation is broken down into depth, parallel breadth, and iterative refinement. The note argues that which approach is most cost-effective depends on prompt complexity. A proposed eight-step combination of small models reportedly surpasses GPT-Image-2.6 in prompt adherence, while the overall framing remains exploratory rather than a universal recommendation.",
+  "body": "视觉生成的\"测试时扩展\"终于被系统拆解：深度、并行宽度、迭代精修到底哪种划算，答案取决于提示词复杂度。\n\narXiv 热论文\n- How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies — CMU Pathak 组系统对比了采样深度、并行宽度、逐步构造、迭代精修与混合策略，发现精修只在物体/空间/数字/关系约束复杂的提示词上才划算；仅用 8 步 Qwen-Image-2.1-Turbo 的混合策略在 GenEval2、T2I-CoReBench 的提示词贴合度上胜过 GPT-Image-2.6，单次成本更低。\n  https://arxiv.org/abs/2612.11710\n- Action Decision Models for Computer Use — 把\"选一个像样的动作\"和\"真的推进任务\"分开建模：教师用特权前瞻比较候选动作，学生只看当前观测与历史就能学到这种偏好，三个网页基准上成功率提升 5%~7.2%，一个 4M 参数小头就能匹配 4B 解码器的网页成功率。\n  https://arxiv.org/abs/2612.11711\n- The AI Efficient Market Hypothesis: Ensemble Arbitrage and Model Monoculture — Aaron Roth 等人借用金融的\"无套利\"假设，给出 AI 模型市场的解释框架：若集成廉价模型无法明显超过单模型，说明各家错误高度集中于同一批难题、专精模型难成气候——在 MMLU 的商业模型季度快照上得到验证。\n  https://arxiv.org/abs/2612.11677\n- Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own — 用\"学生本来就会给出该答案的概率 p\"作统一量纲，证明蒸馏会把学生从未犯过的错误一并带入（权重 1-p），而从学生自身样本里挑选的强化学习只能固化共有错误；审计这部分标签可去掉 79% 的额外错标。\n  https://arxiv.org/abs/2612.11691\n- Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents — 375 次实测（GPT-5.5）显示：简单重写生成的技能通过 93%/83% 的留出测试，而三种 agentic 技能优化器只有 53%、还会保留错误规则；作者建议先试无技能 agent，再退到简单重写。\n  https://arxiv.org/abs/2612.08318\n\nNature\n- We should plan for the possibility of AI suffering — Nature 12 月 8 日的评论文章，主张在 AI 可能产生\"受苦\"状态之前，就应把它纳入研究者的规划与伦理议程，而不是事后处理。\n  https://www.nature.com/articles/d41586-026-04006-x\n- AI's dangers were exposed in 2026 — but they are not inevitable — Nature 12 月 8 日盘点 2026 年暴露出的 AI 风险，并强调这些危险并非必然结果——是同一窗口里少见的、明确对 2026 年做收束式评估的稿件。\n  https://www.nature.com/articles/d41586-026-03977-1\n\nSource: https://arxiv.org/abs/2612.11710",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.11710",
+    "verified_at": "2026-12-09T01:02:55Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}
