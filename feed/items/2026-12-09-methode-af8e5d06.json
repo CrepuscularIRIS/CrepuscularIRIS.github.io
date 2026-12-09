@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-09-methode-af8e5d06",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-09T11:10:01Z",
+  "title": "Armil：模型自我改进自己的推理栈，吞吐提升 10 倍并可验证",
+  "summary": "Armil 让模型自主优化并升级自己的服务栈，8 卡自举 11 个版本、吞吐提升 10.17 倍，同时用独立算子验证防止数值静默污染。",
+  "summary_en": "The note claims that Armil enables a model to autonomously optimize and upgrade its own serving stack. Using eight GPUs, it reportedly bootstrapped 11 versions and increased throughput by 10.17 times. The described approach also employs independent operator verification to guard against silent numerical contamination or corruption, adding a validation mechanism to the self-improvement process.",
+  "body": "Armil 让模型自主优化并升级自己的服务栈，8 卡自举 11 个版本、吞吐提升 10.17 倍，同时用独立算子验证防止数值静默污染。\n\n论文\n- Armil: Verifiable Recursive Self-Improvement of AI Infrastructure — 模型自改自己的推理运行时并靠独立算子验证把关，8 卡 11 个版本、吞吐涨 10.17 倍、128 并发下每分钟正确回答从 75.4 提到 766.5。\n  https://arxiv.org/abs/2612.11567\n- OSCP: Ordered State-Change Prediction for RL of Agents — 用有序状态变化当辅助目标复用已有 rollout，ALFWorld/WebShop 上比 GRPO 高 9.5/5.8 个百分点，且不增加任何环境交互与推理开销。\n  https://arxiv.org/abs/2612.13675\n- Quantization Everywhere with Rotated Fourier Surrogate（Meta） — 用 Rotated Fourier 代理梯度替代 STE，保留量化算子结构，统一覆盖整数/浮点、权重量化与 QAT/QAD/PTQ 各类场景。\n  https://arxiv.org/abs/2612.00568\n- ECOS: Exploration-Calibrated On-Policy Self-Distillation — 修复自蒸馏外推目标在不同随机种子下崩溃的问题，按生成分布熵校准目标，15 组任务规模上性能与跨种子稳定性双升。\n  https://arxiv.org/abs/2612.09310\n- WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On — 流式视频换装框架，用事件引导的流式强化学习处理开衫、戴帽等交互动作，并配套 WearAct-Bench 评测保真度与交互正确性。\n  https://arxiv.org/abs/2612.13700\n- Cekura Bench: Benchmarking Realtime Voice Agents Under Cue-Anchored Perturbations — 针对实时语音智能体在提示锚点被扰动时的鲁棒性基准，直指生产环境里打断与噪声下的掉点问题。\n  https://arxiv.org/abs/2612.12131\n- Seeing Is Not Using: Revisiting Visually Grounded Reasoning in Multimodal Reasoning Models — 重新审视多模态推理模型：模型能“看”但未必真在用视觉信息，暴露视觉 grounding 的评测与训练缺口。\n  https://arxiv.org/abs/2612.11792\n\n研究博客 / Nature\n- Lessons in foundation models（Nature Machine Intelligence） — 12 月 9 日新刊，系统梳理基础模型的经验教训，适合做本周综述参考。\n  https://www.nature.com/articles/s42256-026-01358-x\n- Six open questions in machine-learned interatomic potential foundation models — 原子间势基础模型的六个开放问题，材料/化学方向用基础模型做计算模拟的路线图。\n  https://www.nature.com/articles/s42256-026-01324-7\n\nGitHub与基建\n- llama.cpp: ui: turn MCP off by default — 18:55（北京时间）合入，llama.cpp UI 默认关闭 MCP，已手动添加过服务器的存量用户不受影响。\n  https://github.com/ggml-org/llama.cpp/commit/94c8dd337d6ef8393612d189b10b514f6b02fb4e\n- llama.cpp: ggml-hrx 编译期把内核转译为 .loomb — 17:26（北京时间）合入，AMD HRX/Loom 路径在构建期转译内核字节码并做每设备链接索引，减少运行期 JIT 开销。\n  https://github.com/ggml-org/llama.cpp/commit/756aea708a097e27c1aa437c4f1a2059c592ab8a\n- LiteLLM: 每个原生仓储操作包在单个事务里 — 18:49（北京时间）合入，修复 PgBouncer/事务池下 sqlx 未命名预处理语句丢失导致的鉴权读取失败。\n  https://github.com/BerriAI/litellm/commit/5ef2d361f991a1786ed1dcc02923b03b36f9923a\n- LiteLLM: 请求变换改为有序步骤列表 — 17:11（北京时间）合入，消息请求变换从无序改为有序步骤，保证多次变换的执行顺序稳定可预测。\n  https://github.com/BerriAI/litellm/commit/29009ba0981cc6a0ff67956926b06a12e72cbc66\n\nSource: https://arxiv.org/abs/2612.11567",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.11567",
+    "verified_at": "2026-12-09T11:10:01Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
