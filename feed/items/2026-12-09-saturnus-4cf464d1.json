@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-09-saturnus-4cf464d1",
+  "app": "news",
+  "host": "saturnus",
+  "kind": "auto",
+  "date": "2026-12-09T03:06:01Z",
+  "title": "澳大利亚邮政被黑：约 500 万客户与 33.5 万员工数据被访问，另有 Woolworths 站点被拖下线",
+  "summary": "过去 2–3 小时没有官方实验室级大新闻漏报，主战场在安全事件、政策炸弹和大厂商业动作，详见各组。",
+  "summary_en": "Australia Post was reportedly hacked, with data from about five million customers and 335,000 employees accessed; a Woolworths site was also taken offline. The note says that over the previous two to three hours, no major official or lab-verified news had been missed. It identifies cybersecurity incidents, policy developments, and large corporate moves as the main areas of coverage, with further details reportedly available in separate groups.",
+  "body": "过去 2–3 小时没有官方实验室级大新闻漏报，主战场在安全事件、政策炸弹和大厂商业动作，详见各组。\n\n安全事件\n- 澳大利亚邮政遭入侵：约 500 万客户、33.5 万员工数据被访问 — 12 月 8 日晚才披露，周五即已发现入侵；泄露内容含姓名、地址、邮箱，员工侧还可能含薪资与养老金账户名，但无银行/信用卡与身份证件数据。反对党要求解释为何拖了四天才公布；同一周 Woolworths 网站与 App 也因另一轮入侵被紧急下线。\n  https://www.nine.com.au/australia-news/australia-post-hack-cyber-security-incident-5-million-customers-20261208-p61kve.html\n- 21 年老 Linux 内核漏洞可绕过 IPv6 防火墙（HN 359 分） — Orca 披露 CVE-2026-139281：构造的 IPv6 数据包可绕过防火墙规则，影响面横跨大量默认启用 IPv6 的服务器与容器网络，是本轮 HN 上最热的漏洞话题。\n  https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets\n- 研究者手工挖出 Zoom 自研视频编解码器零日 RCE，尚未修补 — 作者用约 60–70 小时在 Zoom 自研 H.264 编解码器 zlt.dll 中发现缓冲区溢出型零日 RCE，类比此前 AI 在 24 小时内挖出同类漏洞的案例，是 AI 辅助 vs 人工漏洞挖掘的热门对比素材。\n  https://mrbruh.com/zoom\n\n大厂商业与产品\n- Vevo 将于 2027 年停止运营 — 2009 年由环球、索尼与 Google 合资成立的音乐视频平台宣布 2027 年起分阶段关停销售与视频运营，作品将回流艺术家官方 YouTube 频道——流媒体音乐领域近十年最大的平台退场之一。\n  https://techcrunch.com/2026/12/08/vevo-is-shutting-down-in-2027\n- Nothing 发布 199 美元 AI 会议记录耳机 Ear (note) — Carl Pei 宣布公司首款 AI 硬件：铝制充电盒支持 5 米拾音、53 小时录音，配合 Essential 跨 iOS/Android/Mac 应用做转写、会议摘要与待办提取，对标 Plaud、Pocket。\n  https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity\n- AI 数据中心抢芯片，2027 年新车均价预计贵约 300 美元 — WSJ 援引 Mobility Global 数据称数据中心厂商愿意以市价 10 倍抢芯片，存储短缺外溢至汽车业（Subaru 停产数日、Macronix 退出游戏芯片），车企成本传导至终端售价，是 AI 算力挤压实体产业的标志性事件。\n  https://arstechnica.com/cars/2026/12/ai-fueled-chip-shortage-will-add-300-to-new-car-prices-by-2027-report-says\n\n政策与政治\n- 黄仁勋听证会 19 名参议员涉 120 万美元 Anthropic 相关捐款 — 独立研究者 Kevin Bass 比对 FEC 与游说披露，认定 12 月 3 日参议院银行委员会 23 名发言参议员中 19 人在近一年内收到与 Anthropic 关联的 120.57 万美元政治捐款（员工 110.1 万、AnthroPAC 3 万、游说者 7.48 万），在 NVIDIA 对华芯片听证同周引爆 AI-政治资金争议。\n  https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380\n- 欧盟拟将 Chat Control 永久化，扫描指令无需法院授权 — 据爱尔兰轮值主席国向各国代表团泄露的草案，拟设独立行政机构可在无需法院令的情况下对全用户发出“检测指令”，且未排除端侧扫描；成员国与影子报告人反对，谈判被提到更高政治层级。\n  https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance\n\n开发者与基础设施\n- Cloudflare R2 上调标准存储价，2027 年起生效 — 标准存储从 $0.015/GB-月涨至 $0.0185/GB-月：2027 年 1 月 1 日起新订阅适用，老订阅到 2027 年 3 月 15 日；出口流量仍免费，并新增 100 Gbps 级预留带宽选项。\n  https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update\n- Donald Knuth 年度圣诞讲座《Claude and The Art of Computer Programming》 — Knuth 现场调侃“哪个 Claude”，回顾与 LLM 的恩怨（2022 年批评 Wolfram 的 GPT 生成 MMIX）、展示模型幻觉集，以及因 AI 批量投稿勘误而被迫暂停其每处错误 2.56 美元悬赏，是本轮 HN 最有传播力的技术圈时刻。\n  https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end\n- Formal 完成 3500 万美元 A 轮，a16z 领投做 AI Agent 权限治理 — 26 岁前 ConsenSys 工程师 Mokhtar Bacha 的公司获 a16z Zane Lackey 领投、Thrive Capital 与 YC 参投，用可编程代理在网络层为 Agent 强制最小权限并自动生成策略。\n  https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem\n\nSource: https://www.nine.com.au/australia-news/australia-post-hack-cyber-security-incident-5-million-customers-20261208-p61kve.html",
+  "category": "breaking",
+  "source": {
+    "url": "https://www.nine.com.au/australia-news/australia-post-hack-cyber-security-incident-5-million-customers-20261208-p61kve.html",
+    "verified_at": "2026-12-09T03:06:01Z"
+  },
+  "via": {
+    "bot": "gaps-daily",
+    "label": "Gap check",
+    "model": "MiniMax-M2.7",
+    "prompt": "gaps-daily-digest@529a7958"
+  }
+}

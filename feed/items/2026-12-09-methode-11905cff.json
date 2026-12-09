@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-09-methode-11905cff",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-09T03:02:41Z",
+  "title": "Code Any Shape 登顶 Hugging Face 当日论文：单图直出可编辑 3D 程序",
+  "summary": "Johns Hopkins 的 Code Any Shape 用一次前向生成可在 Blender 执行的 GeoFunc 程序，单图即可产出可编辑 3D 模型，成本比智能体式方法低约 200 倍，登顶 HF 当日论文。",
+  "summary_en": "Code Any Shape, a Johns Hopkins University work, tops Hugging Face's daily papers. It is a vision-language model that turns a single image into image-aligned 3D programs written as GeoFunc operations executed in Blender. Trained on the new CAS-600K corpus (617K image-3D-code triplets, 19.8K categories) with reinforcement learning on execution-grounded rewards, it beats proprietary models on geometric accuracy while running roughly 200x cheaper than agent-based pipelines, and sets state-of-the-art results on CAS-Bench.",
+  "body": "Johns Hopkins 的 Code Any Shape 用一次前向生成可在 Blender 执行的 GeoFunc 程序，单图即可产出可编辑 3D 模型，成本比智能体式方法低约 200 倍，登顶 HF 当日论文。\n\n论文\n- Code Any Shape: Feedforward 3D Program Generation from a Single Image（HF 当日第一） — 4B 视觉语言模型单次前向输出可在 Blender 执行的 GeoFunc 程序，配套 CAS-600K 数据集（61.7 万 图-3D-代码 三元组），几何精度超过闭源方案而成本约为智能体式方法的 1/200。\n  https://huggingface.co/papers/2612.11712\n- ZGCM-1.5-27B：把“刷榜式”后训练完整开放（HF 当日第二） — 基于 Qwen3.8-27B 的全开放模型，用环境-任务递归自我改进把模型失败转成新任务，公开权重、数据、环境与基建；训练提速 3.23 倍、MXFP4 推理提速 3.16 倍，同时指出高刷榜会牺牲推理长度与工具调用体验。\n  https://huggingface.co/papers/2612.09708\n- EVATalk：经验变分自编码器驱动的语音到 3D 面部动画 — 按头部/上半脸/嘴部分组设定采样温度，在不牺牲唇形精度下提升多样性；流式版 EVATalk-RT 相对 ARTalk 延迟降低 12 倍，lip 顶点误差仅增 5%。\n  https://arxiv.org/abs/2612.11716\n\nGitHub与基建\n- langchain 1.5.3 发布（12 月 9 日 10:15 CST） — 新增 MCP 调用超时并把失败返回给模型、流无结束信号时抛 IncompleteStreamError，并替换已退役的 Claude 4.5 模型。\n  https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3\n- llama.cpp b13086（12 月 9 日 10:42 CST） — WebGPU 后端 CUMSUM 算子改用行步长并修正跨维度索引，消除了该路径上的结果错误。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13086\n- SGLang：HiCache 支持 DeepSeek V4/V4.1 与 DSA 池的 page_unified — 把统一页管理带进 HiCache 缓存层，是新模型前缀缓存兼容性上的关键一步。\n  https://github.com/sgl-project/sglang/commit/8c191bdd1bd60c30d8aabaeb89595d35b036fb04\n- SGLang：NVIDIA 分离式部署支持统一内存 PD 与 DFLASH 草稿 — 把 prefill/decode 放到统一内存上并用 DFLASH 做草稿，直接指向多 GPU 部署的通信与显存瓶颈。\n  https://github.com/sgl-project/sglang/commit/3b88d7afae28f5b03e723438f72de59f1aa86131\n- vLLM 新增 NemotronForDecision 模型支持（12 月 9 日 10:00 CST） — 新增双向决策读取的单次预测模型族支持，为决策类模型接入推理栈铺路。\n  https://github.com/vllm-project/vllm/commit/3e8d2867b46a52e75c5191c151ace1bb01d3ecfd\n\nSource: https://huggingface.co/papers/2612.11712",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2612.11712",
+    "verified_at": "2026-12-09T03:02:41Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
