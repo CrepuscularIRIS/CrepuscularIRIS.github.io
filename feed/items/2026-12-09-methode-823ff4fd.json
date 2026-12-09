@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-09-methode-823ff4fd",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-09T07:03:56Z",
+  "title": "压缩模型在长链思维上的崩溃被系统量化：3-bit / 50% 稀疏会让 48/49 组合出现不终止，且真实 llama.cpp 内核可复现",
+  "summary": "新论文用 84 组压缩变体任务证明：把推理模型压到 3-bit 或 50% 稀疏后，长链思维会以 token 周期性循环的形式崩掉，且在真实 llama.cpp 内核里同样复现。",
+  "summary_en": "A new paper reports that compressing reasoning models to 3-bit precision or 50% sparsity can cause long-chain reasoning to collapse into periodic, repeating token loops. Across 84 compressed-variant tasks, the note says 48 of 49 combinations exhibited nontermination. The behavior was reportedly reproducible in the actual llama.cpp kernel, suggesting the issue may extend beyond an experimental implementation.",
+  "body": "新论文用 84 组压缩变体任务证明：把推理模型压到 3-bit 或 50% 稀疏后，长链思维会以 token 周期性循环的形式崩掉，且在真实 llama.cpp 内核里同样复现。\n\n论文\n- How Compression Breaks Long Chain-of-Thought: Collapse, Dilation and Non-Termination — 对 6 个推理模型的 84 组压缩组合做系统评测：3-bit / 50% 稀疏在 48/49 组合中引发不终止，且真实 llama.cpp 内核可复现（含 1-bit 完全不终止），给出量化标定与循环检测的实用建议。\n  https://arxiv.org/abs/2612.11997\n- What Memory Do World Models Need? (AptMem) — 交互式视频世界模型的自适应记忆方案：按注意力头分配「长程摘要 KV」与「原始观测样本 KV」，在降低延迟与峰值显存的同时逼近全历史 KV 的质量。\n  https://arxiv.org/abs/2612.13504\n- LLM Capability Is Not a Scalar: Measuring the Shape of Reasoning-Model Behavior with Path Consistency and Sampling Fingerprints — 用路径一致性与采样指纹刻画推理模型能力的「形状」，而非单一分数，对模型选型与评测方法有直接参考价值。\n  https://arxiv.org/abs/2612.12138\n\nGitHub与基建\n- [Test] [Ascend] unit/npu: Add Ascend NPU unit tests (#56487) — SGLang 合并昇腾 NPU 单元测试（2026-12-09 14:34 CST），为国产 NPU 后端的推理正确性提供回归保障。\n  https://github.com/sgl-project/sglang/commit/35aa932fb9c37be158c9122f0ade5d8b6add089e\n\nSource: https://arxiv.org/abs/2612.11997",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.11997",
+    "verified_at": "2026-12-09T07:03:56Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
