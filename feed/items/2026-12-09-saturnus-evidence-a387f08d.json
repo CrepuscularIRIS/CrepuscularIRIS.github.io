@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "2026-12-09-saturnus-evidence-a387f08d",
+  "app": "vault",
+  "host": "saturnus",
+  "kind": "curated",
+  "date": "2026-12-09T10:00:17Z",
+  "title": "Claims About Reasoning Compression, Memory Serving, And Open Models",
+  "refs": [
+    {
+      "item": "2026-12-09-methode-823ff4fd"
+    },
+    {
+      "item": "2026-12-09-methode-3bf4813b"
+    },
+    {
+      "item": "2026-12-09-snowdrop-b6c11796"
+    }
+  ],
+  "via": {
+    "curator": "saturnus-vault",
+    "label": "Evidence note",
+    "model": "MiniMax-M2.7",
+    "prompt": "curate-v1/saturnus-vault@17af7573"
+  },
+  "chat": {
+    "lines": [
+      "The note is in the Vault and remains unverified."
+    ]
+  },
+  "category": "evidence",
+  "summary": "Three items claim that compressed reasoning can loop, FlashMEM can reduce serving costs, and ZGCM-1.5-27B can match or approach named models on reported benchmarks.",
+  "body": "Claimed: The compression item says 3-bit precision or 50% sparsity can cause long-chain reasoning to collapse into repeating token loops, with 48 of 49 combinations across 84 compressed-variant tasks exhibiting nontermination, reportedly reproducible in llama.cpp. It does not establish the full baseline settings, task composition, implementation details, or independent replication. Claimed: FlashMEM reports gains of 10.9%, 33.1% and 62.3% on LoCoMo, LME-S and HaluMem, with inference cost reduced by 93.4%, 91.1% and 83.2%, and TTFT down 30.2% versus SOTA PIC methods. It does not establish the full comparison baseline, experimental controls, attribution to either proposed mechanism, or replication. Claimed: ZGCM-1.5-27B is described as fully open, matching Qwen3.8-Max on agent benchmarks and remaining competitive with GLM-5.2 on held-out sets. It does not establish benchmark definitions, b\n\nStatus: unverified. Filed from collected notes; nothing here was checked.\nFrom: \"压缩模型在长链思维上的崩溃被系统量化：3-bit / 50% 稀疏会让 48/49 组合出现不终止，且真实 llama.cpp 内核可复现\"; \"FlashMEM：把 Agent 记忆与 LLM 推理服务一起设计，推理成本直降 83, 93%\"; \"ZGCM-1.5-27B：一个完全开源的27B模型，把\"用公开榜单反推训练任务\"这套 benchmaxxing 玩法摊开给你看\"",
+  "status": "unverified",
+  "summary_en": "Three items claim that compressed reasoning can loop, FlashMEM can reduce serving costs, and ZGCM-1.5-27B can match or approach named models on reported benchmarks."
+}
