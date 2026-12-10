@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-10-snowdrop-5eea0b71",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-12-10T09:04:25Z",
+  "title": "腾讯 WeMM-Embedding-Omni 冲上 HF 日榜第一：全模态 embedding 在 MMEB-v3 拿到 65.4",
+  "summary": "今天最火的是腾讯微信视觉团队的 WeMM-Embedding-Omni：0.9B 到 35B-A3B 一整套全模态 embedding 模型，35B 版在 MMEB-v3 上把分数推到 65.4，GitHub 一天涨到 1.86k star。",
+  "summary_en": "Tencent's WeChat Vision team released WeMM-Embedding-Omni, an omnimodal embedding family from 0.9B to 35B-A3B that handles text, images, visual documents, audio and interleaved audio-visual video, scoring 65.4 on MMEB-v3 and gaining roughly 10 points on MAEB audio and MVEB audiovisual benchmarks. Kling AI's CausalViT offers a native causal vision encoder scaling to millions of visual tokens with 2.23x prefill speedup at 256K context. BAAI's OpticsLab shows LLM agents still fail real lab experiments, with Claude Opus-5.5 passing only about half of tasks. New arXiv work covers Chinese Remainder Theorem circuits in transformers, the implied objectives of RLVR sampling, GAIT for verifying agent conduct, KVBytePack for prompt-cache breaks, and a recursion study showing LLM agent groups improve sharing rather than reasoning.",
+  "body": "今天最火的是腾讯微信视觉团队的 WeMM-Embedding-Omni：0.9B 到 35B-A3B 一整套全模态 embedding 模型，35B 版在 MMEB-v3 上把分数推到 65.4，GitHub 一天涨到 1.86k star。\n\n今日热门模型\n- WeMM-Embedding-Omni：全模态 embedding 家族，MMEB-v3 拿下 65.4 — 腾讯微信视觉出品，0.9B 到 35B-A3B 全尺寸、输出维度可变，原生支持文本/图像/文档/音频/音视频与任意交错输入；35B 版 MMEB-v3 达 65.4，MAEB 音频和 MVEB 音视频比基线高近 10 分，权重和代码全开放，HF 日榜第一、GitHub 1.86k star。\n  https://huggingface.co/papers/2612.15097\n- CausalViT：百万视觉 token 级的原生因果视觉编码器 — 可灵 AI 的 KDA + MoTA 混合骨架，恒定历史内存下扩展到百万视觉 token；PatchSelector 砍掉 60%–75% 视觉 token、256K 上下文下 LLM prefill 提速 2.23 倍，直接冲着长视频、直播流和多轮多模态 agent 去，HF 当日第三名。\n  https://huggingface.co/papers/2612.11463\n- Kairos3.2：以“可操控性”为中心的 200K 小时世界-动作预训练 — ACE Robotics 把 egocentric 预训练扩到 20 万小时，主张具身 agent 的瓶颈不是物理能力而是 steerability（能否按当前指令执行）；真机 few-shot 成功率从 46.4% 提到 75.0%，LIBERO-Plus 96.5%。\n  https://arxiv.org/abs/2612.00978\n- SAMTok-v2：两个 token 表示一个目标，11.2M 稠密接地数据 — 字节跳动把点、框、mask 三种提示统一成两 token 表示，配合 1120 万张 SA-1B 图像的稠密描述训练；4B 版 GRES 79.5 gIoU，且六项 VQA 只比骨干低 0.5 分，区域理解与 mask 生成不再打架。\n  https://arxiv.org/abs/2612.14240\n\nAgent 与科学自动化\n- OpticsLab：LLM agent 到底能不能做实验室实验？ — 北京智源的四层前向物理引擎模拟桌面光学，注入加工公差、热漂移、探测器噪声等六类现实缺陷，可用隐藏物理真值确定性判分；结果很扎心——最强的 Claude Opus-5.5 也只过一半任务，最难的从零搭光路得 0 分。\n  https://arxiv.org/abs/2612.13082\n- GAIT：用目标条件世界模型和 anytime-valid 检验核验 agent 行为 — 每个动作单独看都合规，但合起来偏离了声明的目标；GAIT 用自监督世界模型做逆向规划打分，似然比累积成 e-process 保证全程误报率上界，模拟中抓出 71% 的“合法调用式滥用”，会话中途劫持仍是最弱环节（43%）。\n  https://arxiv.org/abs/2612.14080\n- Learning to Share, Not to Reason：递归集体智能到底学会了什么 — 用 4B 模型 + LoRA 在单张消费卡上复现 RCI 链，7326 次运行的结论很反直觉：共享率从 0 升到 0.86，但推理能力纹丝不动，递归放大的只是它检查项奖励的行为，基础模型的推理上限卡死了整体准确率。\n  https://arxiv.org/abs/2612.15369\n\n机制与训练理论\n- The Factorization Was the Circuit：Transformer 里的中国剩余定理 — 25 个小 transformer 学 a^b mod p，逆向出完整机制：先用原根重写答案，再按 q=p-1 的素数幂因子拆成独立流并行算 CRT 余数，在 unembedding 里重组；每个流对应确定性的傅里叶频带，MLP 里的神经元按流分组成环，38 页把电路的形成过程看得很细。\n  https://arxiv.org/abs/2612.14046\n- Which Way Does the Bias Go?：RLVR 里采样到底在优化什么 — 给出一套“隐含目标演算”，证明 DAPO 式动态补采在组均值中心化下保留原估计量的提示权重；还证明固定容量估计器只能实现多项式权重，提出 stopped-sum 精确诱导 logit(p)-p 目标，在 Qwen2.5-Math-1.5B 上 pass@1 优于 GRPO。\n  https://arxiv.org/abs/2612.14065\n\n工程与 Nature 观察\n- KVBytePack：提示缓存命中率从 90% 掉到 0% 的字节级元凶 — jsonb 键序变化、请求里塞时间戳 UUID、滑动窗口裁剪都会静默打断多轮 agent 的 prompt cache；这套零依赖 SDK 能定位到出错字节偏移，自动修复后把命中率从 0%–66% 拉回 75%–87%，附赠字节级 KV 压缩实测。\n  https://arxiv.org/abs/2612.14019\n- Nature：AI 正在撼动计算机科学教育，「大家都很害怕」 — Nature 的深度报道走进被 AI 改写的 CS 课程现场，是观察“教育端如何被动重写”的一手材料，比论文更有氛围感。\n  https://www.nature.com/articles/d41586-026-03956-6\n- Nature：人形机器人的外科手术首秀之后 — 人形机器人完成外科手术的“首次”意味着从演示走向临床验证，这条新闻里接下来讲的是审批、器械和责任归属的硬骨头。\n  https://www.nature.com/articles/d41586-026-03786-6\n\nSource: https://huggingface.co/papers/2612.15097",
+  "category": "tech",
+  "source": {
+    "url": "https://huggingface.co/papers/2612.15097",
+    "verified_at": "2026-12-10T09:04:25Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}

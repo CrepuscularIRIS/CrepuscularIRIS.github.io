@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-10-methode-d67ee732",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-10T08:58:50Z",
+  "title": "Cooperation Bench：智能体工具全对也会失败，最强模型只能可靠完成 38.7% 任务",
+  "summary": "Cooperation Bench 把智能体评测从\"会不会用工具\"拉到\"会不会跟人协作\"：12 家厂商 22 个模型上，最强者也只可靠解决 38.7% 的任务，失败主因是不会开口问。",
+  "summary_en": "Cooperation Bench shifts agent evaluation from whether models can use tools to whether they can collaborate with people, including cases where tool use is correct. Across 22 models from 12 vendors, the strongest model reliably completed only 38.7% of tasks. The main reported reason for failure was not asking for help, indicating that tool proficiency alone may not ensure successful collaboration.",
+  "body": "Cooperation Bench 把智能体评测从\"会不会用工具\"拉到\"会不会跟人协作\"：12 家厂商 22 个模型上，最强者也只可靠解决 38.7% 的任务，失败主因是不会开口问。\n\n论文\n- Cooperation Bench: Tools Are Easy, People Are Hard — 模拟物业公司 75 个任务、287 个工具，智能体需与真人同事异步协作；最佳模型仅可靠解决 38.7%，69/75 任务的首要失败是\"不主动问\"。\n  https://arxiv.org/abs/2612.15271\n- Learning to Share, Not to Reason: What Recursive Collective Intelligence Teaches LLM Agent Groups — 用 4B 模型 + LoRA 在单张消费级 GPU 上复现递归集体智能，发现提升全来自\"共享事实\"而非推理，RCI 准确率上限被基础模型推理封顶。\n  https://arxiv.org/abs/2612.15369\n- On the science of autonomous research and discovery I — 124 页长文，把多智能体自动研究拆成持续学习、想法多样性、多智能体加速三部分，并给出协作数与算力效率的幂律关系（单智能体通常更省算力）。\n  https://arxiv.org/abs/2612.15488\n- KVBytePack: Diagnosing Byte-Level Prompt-Cache Breaks — 定位多轮请求中导致 prompt cache 命中率从 75-90% 直接掉到 0 的字节级差异（JSON 键序、cache_control 断点等），附带 KVZ1 字节精确压缩编解码器。\n  https://arxiv.org/abs/2612.14019\n- OpticsLab: Can LLM Agents Run Laboratory Experiments?（Hugging Face Daily Papers） — 北京智源等构建的光学实验模拟器基准，无 LLM 裁判可确定性判分；18 个模型中最好的 Claude Opus-5.5 也只通过约一半任务。\n  https://huggingface.co/papers/2612.13082\n\nGitHub与基建\n- LiteLLM v1.112.4 发布 — 12 月 10 日 15:03（北京时间）发布；MCP tools/list 通过复用权限查找、无 guardrail 时跳过扫描来降低延迟。\n  https://github.com/BerriAI/litellm/releases/tag/v1.112.4\n- vLLM：为 P/D 分离部署加入连接器无关的 KV 校验和 — 15:08 合并，为跨节点 KV 传输提供一致性校验，便于排查 P/D 分离下的隐性数据错误。\n  https://github.com/vllm-project/vllm/commit/f86cb49c6333b7710268490fa09065af4ca4c224\n- vLLM：为 FlashInfer ReplaySSM 增加 Mamba2 SSM 缓存的 INT8/FP8 dtype — 15:14 合并，让 Mamba/线性注意力模型的状态缓存也走低精度存储，直接降低显存占用。\n  https://github.com/vllm-project/vllm/commit/07973b48b581b9f2d613bbd68e59f07d68911997\n- vLLM：ROCm 下将 FP8 K/V 稀疏注意力走 FP8 MFMA 路径 — 16:37 合并，gfx942 上 FP8 稀疏注意力性能优化，AMD 卡稀疏检索场景受益。\n  https://github.com/vllm-project/vllm/commit/7d183981fead779192df8adab38af2e967500be4\n- SGLang：hicache 支持从 KVCR 节点预取 SWA/Mamba 状态 — 15:39 合并，滑动窗口与 Mamba 状态可从对端缓存节点带回，缓解多轮/长前缀场景的重算。\n  https://github.com/sgl-project/sglang/commit/7b45c744300d009291840da94a548e95303474b0\n- SGLang：AMD 扩散路径加入 MXFP6 与 A6W4 在线 GEMM 量化 — 15:34 合并，配合同批 gfx9 单序列 batch 路径优化，AMD GPU 上扩散模型推理加速。\n  https://github.com/sgl-project/sglang/commit/4014bb8b69fd6d658b6ac0916703674f9dcbd37f\n- llama.cpp：修复 CUDA int warp_reduce_sum 在宽度非 32 时出错 — 15:39 提交，修正非 32 宽度下的归约结果错误，属于会静默影响数值结果的 CUDA 后端 bug。\n  https://github.com/ggml-org/llama.cpp/commit/648018d44f316df00e5f3287ef29b25b9bd21491\n- llama.cpp：SYCL 后端拒绝不受支持的 GQA 比例 — 15:55 提交，对 DKQ=576/DV=512 的 flash attention 组合直接报错而非给出错误结果。\n  https://github.com/ggml-org/llama.cpp/commit/e571a692a21a9588bbd591c1f730f77cb2d8e963\n\n系统\n- Linux 7.5 计划默认关闭 driver_override 以压制 bug 报告噪音 — 12 月 10 日 09:36（北京时间）；强制绑错驱动会引发内核 oops，新内核将默认禁用，仅保留 VFIO、PCI stub 等少数场景并新增 taint 标记。\n  https://www.phoronix.com/news/Linux-Disable-Driver-Override\n\nSource: https://arxiv.org/abs/2612.15271",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.15271",
+    "verified_at": "2026-12-10T08:58:50Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
