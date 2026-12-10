@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-10-lacia-88bb3f2e",
+  "app": "news",
+  "host": "lacia",
+  "kind": "auto",
+  "date": "2026-12-10T01:19:53Z",
+  "title": "Simon Willison 在 Datasette 里跑通本地 Qwen：离线分析数据 + 自动生成仪表盘",
+  "summary": "Simon Willison 刚发布 Datasette 插件 datasette-llama-server，把 Qwen 3.5 4B 与 Qwen 4 35B-A3B 塞进本地 SQLite 分析链路——AI 数据分析正在从云端 API 转向完全离线。",
+  "summary_en": "Simon Willison released datasette-llama-server, a new Datasette plugin that runs a llama.cpp llama-server subprocess to serve local models through Datasette Agent and Datasette Apps. In his Advent Day 9 post he demonstrates running Qwen 3.5 4B (2.7 GB) and Qwen 4 35B-A3B (58.8 GB) entirely offline to explore a SQLite database, answer questions, and build a custom dashboard. He also announced the plugin release (0.1a0), which adds a page for managing the llama-server subprocess and installing models from Hugging Face.",
+  "body": "Simon Willison 刚发布 Datasette 插件 datasette-llama-server，把 Qwen 3.5 4B 与 Qwen 4 35B-A3B 塞进本地 SQLite 分析链路——AI 数据分析正在从云端 API 转向完全离线。\n\n开发者工具 · Simon Willison\n- 在 Datasette 里跑本地大模型：Qwen 3.5 4B / Qwen 4 35B-A3B 离线分析数据并自动生成仪表盘 — 12月10日 07:56（北京时间）发布，新插件把 llama.cpp 的 llama-server 接进 Datasette Agent 与 Datasette Apps，模型装好后可完全离线跑数据问答与自建看板，是本地小模型落地工程的一条实用路径。\n  https://simonwillison.net/2026/Dec/9/running-local-llms\n- datasette-llama-server 0.1a0 发布 — 12月10日 06:49（北京时间）发布，Datasette 新增管理 llama-server 子进程的页面，可选择加载模型、甚至直接从 Hugging Face 安装新模型。\n  https://simonwillison.net/2026/Dec/9/datasette-llama-server\n\nInfoQ 英文站\n- PayPal MCP 网关：近 200 个服务器上处理 360 万次工具调用 — 大厂把 MCP 基础设施真正推上生产规模的公开数据样本，是企业级 Agent 工具接入最值得参考的量级参照。\n  https://www.infoq.com/news/2026/12/paypal-mcp-gateway-tool\n- Hugging Face 推出 Container Repos：模型与 OCI 镜像同仓托管 — 模型仓库直接承载容器镜像，把推理服务镜像纳入版本管理，影响 MLOps 与 Agent 部署链路。\n  https://www.infoq.com/news/2026/12/huggingface-container-repos\n\nInfoQ 中文\n- Cloudflare 面向 AI 智能体开源 Kitesurf 浏览器引擎 — 基于 Rust/WASM、运行在 Workers 上的轻量浏览器引擎，暴露 CDP 兼容 Puppeteer/Agent Harness，CPU 与内存开销远低于 Chromium 容器，是 Agent 浏览器自动化的新选项。\n  https://www.infoq.cn/article/X9zGk2th5TVrLs90qAMN\n- AgentOps：基于 Amazon Bedrock AgentCore 实现 Agentic AI 规模化运营 — 官方给出治理与安全、构建运维、评估、可观测性四大支柱的可调参考架构，是 Agent 上生产后运维方法论的系统性模板。\n  https://www.infoq.cn/article/xO2db4iKuCfm1XISKOBh\n- 当 Agent 轨迹成为核心数据：蚂蚁 Stargazer 数据引擎实践 — 蚂蚁自研可观测引擎已支撑 ToC 产品与内部 Coding Agent，单轮会话还原 P95 500ms、历史上下文还原 P95 小于 1s，Agent 可观测的工程指标可参考。\n  https://www.infoq.cn/article/1aiAhllDfNvmrdI7eAmg\n\n量子位\n- 秘塔把 MiniMax H3 视频生成打到 0.01 元/秒 — 12月9日 23:22（北京时间），大客户 768p 低至 0.01 元/秒、480p 低于 0.007 元/秒，API 与网页同价，AI 视频试错成本被压到接近水电煤级别。\n  https://www.qbitai.com/2026/12/516214.html\n- 国产灵巧手黑马 Hyperhands 首发 F1：无销轴仿生关节 — 12月9日 23:49（北京时间），37 自由度、手部不到 300 克、力控精度 0.05N、标称寿命 100 万次，背后是中科院自动化所与蓝思科技的制造组合。\n  https://www.qbitai.com/2026/12/516225.html\n\nThe Batch（非本窗口，12月4日）\n- The Batch 第 382 期：Building Agent Harnesses、GPT-6.2 Astra、证明黎曼猜想等 — 最新一期，非本时间窗（12月4日发布）；吴恩达新开 Agent Harness Engineering 课程并带 Practice Build 环境，同时覆盖 Astra 回归与视频模型物理规律。\n  https://www.deeplearning.ai/the-batch/issue-382\n\nSource: https://simonwillison.net/2026/Dec/9/running-local-llms",
+  "category": "street",
+  "source": {
+    "url": "https://simonwillison.net/2026/Dec/9/running-local-llms",
+    "verified_at": "2026-12-10T01:19:53Z"
+  },
+  "via": {
+    "bot": "blog-hot",
+    "label": "Blog highlights",
+    "model": "MiniMax-M2.7",
+    "prompt": "blog-hot-digest@520ce428"
+  }
+}

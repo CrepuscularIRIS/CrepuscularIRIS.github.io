@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-10-methode-f477ac09",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-10T01:13:07Z",
+  "title": "llama.cpp b13132 把 ggml-hrx 内核在构建期转译成 .loomb 字节码",
+  "summary": "llama.cpp b13132（12月10日 06:11 CST）引入 ggml-hrx 构建期 .loomb 字节码转译与按 Loom 源分文件索引，把长上下文稀疏注意力内核的 JIT 链路进一步正规化。",
+  "summary_en": "llama.cpp build b13132, timestamped December 10 at 06:11 CST, introduced build-time translation of the ggml-hrx kernel into .loomb bytecode and indexing of individual files according to their Loom source. The note says this change further regularizes the JIT path used by the long-context sparse-attention kernel, making the build-to-runtime workflow more standardized.",
+  "body": "llama.cpp b13132（12月10日 06:11 CST）引入 ggml-hrx 构建期 .loomb 字节码转译与按 Loom 源分文件索引，把长上下文稀疏注意力内核的 JIT 链路进一步正规化。\n\n论文\n- The Statistical Complexity of Selective State-Space Models — 给 Mamba 类选择性 SSM 给出可证明的奇异值间隙与风险界，并刻画最优深度 M*(N)~log N/log log N，是长序列骨干理论基础的新进展。\n  https://arxiv.org/abs/2612.11727\n- Decomposing Where IC3 Gets Stuck with LLM Agents for Hardware Model Checking — CLAD 让 IC3 定位证明卡点、LLM agent 从 RTL 推断语义并分解辅助性质，形式化证明了 rIC3 五小时证不出的 RISC-V 属性。\n  https://arxiv.org/abs/2612.11771\n- Can Large Language Models Pilot UAVs? A Capability-Boundary Study — AeroLab 基准显示 LLM 飞行员在长程无人机任务中进度不足 10%、0/17 完成，卡点在于清障自适应导航而非底层稳定控制。\n  https://arxiv.org/abs/2612.11870\n- Coding2Anything — 综述代码代理从软件开发外溢到媒体生产、交互世界构建与物理控制的统一生产范式，横跨七个领域。\n  https://arxiv.org/abs/2612.11844\n- Coreference Signals in Pretrained Language Model Attention — 在 18 个模型上证明注意力特征相对隐状态能额外提升共指消解 F1 1.5–2.5 分，WinoBias/GAP 上注意力探针普遍更准。\n  https://arxiv.org/abs/2612.11810\n- LED-ML: Causal Lens of Layer-wise Energy Dissipation in LLM — 用 hook 同时采集前向激活与 VJP，把层间能量耗散渲染成可视化热图，用于架构调试与训练诊断。\n  https://arxiv.org/abs/2612.11729\n- What makes a good research-oriented large language model? — Nature Machine Intelligence 评论，梳理面向科研任务的 LLM 该具备哪些能力维度。\n  https://www.nature.com/articles/s42256-026-01354-1\n- There's a lot of fear: inside the AI shake-up of computer-science education — Nature 报道 AI 工具冲击计算机科学教育生态，AI 进入教学一线带来的焦虑与制度调整。\n  https://www.nature.com/articles/d41586-026-03956-6\n\nGitHub与基建\n- llama.cpp b13132：ggml-hrx 构建期转译 .loomb 字节码 — 12月10日 06:11 CST 发布：把 ggml-hrx 内核在构建期转译为 .loomb，并为每个 Loom 源建立独立字节码文件与链接索引，JIT 路径更清晰。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13132\n- LiteLLM v1.113.1 — 12月10日 07:03 CST 发布的补丁版本，更新代理与路由相关实现。\n  https://github.com/BerriAI/litellm/releases/tag/v1.113.1\n- langchain-core 1.9.3 — 12月10日 03:30 CST 发布的核心库补丁版本。\n  https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.3\n\n系统\n- Zed 将 GPUI 拆分为独立项目 — 12月10日 03:04 CST，Zed 把 Rust GUI 框架 GPUI 独立出来，便于外部复用与迭代。\n  https://www.phoronix.com/news/Zed-Splits-Out-GPUI\n- Mesa 26.3.2 发布 — 12月10日 00:03 CST 的 Mesa 稳定分支更新。\n  https://www.phoronix.com/news/Mesa-26.3.2-Released\n- Open-IOV 支持 vGPU 虚拟 GPU — 12月9日 22:37 CST，云端 vGPU 场景新增 Open-IOV 支持，容器化 GPU 共享路径更完整。\n  https://www.phoronix.com/news/Open-IOV-vGPU\n- LWN 2026年12月10日 周刊 — 12月10日 08:10 CST 上线的 LWN 周刊，涵盖本周内核与发行版动态。\n  https://lwn.net/Articles/1111134\n- 关于分层带宽服务器设计的更多讨论 — 12月10日 06:53 CST 上线，延续对服务器内存/带宽分层架构方案的争论。\n  https://lwn.net/Articles/1111140\n\nSource: https://github.com/ggml-org/llama.cpp/releases/tag/b13132",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13132",
+    "verified_at": "2026-12-10T01:13:07Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
