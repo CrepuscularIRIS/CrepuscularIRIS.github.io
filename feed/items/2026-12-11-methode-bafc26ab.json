@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-11-methode-bafc26ab",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-11T08:59:11Z",
+  "title": "Code as Pixels：让语言模型写程序来精确控制扩散模型，训练外刷新开源 SOTA",
+  "summary": "Code as Pixels 把扩散生成的控制权交给「代码」：在中间步解码干净潜变量交给编码智能体改像素再重编码，只重绘改动区域，训练外即在 7 个基准中的 6 个超过 Qwen-Image 与 Nano-Banana-Pro，成为 Hugging Face 今日热榜最热论文。",
+  "summary_en": "According to the note, “Code as Pixels” gives language models code-based control over diffusion generation: at an intermediate step, it decodes clean latents, asks an encoding agent to modify pixels, then re-encodes them and repaints only changed regions. The note reports training-free performance exceeding Qwen-Image and Nano-Banana-Pro on six of seven benchmarks, while calling it Hugging Face’s today’s hottest trending paper.",
+  "body": "Code as Pixels 把扩散生成的控制权交给「代码」：在中间步解码干净潜变量交给编码智能体改像素再重编码，只重绘改动区域，训练外即在 7 个基准中的 6 个超过 Qwen-Image 与 Nano-Banana-Pro，成为 Hugging Face 今日热榜最热论文。\n\n论文\n- Code as Pixels: Language Model Programs for Better Image Diffusion — 训练外框架：在中间步把潜变量解码成像素交给编码智能体改，再只重绘改动区域；单轮文生图 7 个基准中 6 个超 Qwen-Image 与 Nano-Banana-Pro，多轮编辑超过 Nano-Banana-2 与 GPT-Image-2。\n  https://arxiv.org/abs/2612.17346\n- Understanding and Harnessing Latent Knowledge in Large Foundation Models — 系统梳理「潜在知识」：区分提示诱导、探针读出与供体模型供给，给出如何判定模型是否真的在用某条知识的评测框架（HF 12/11 热榜第一）。\n  https://arxiv.org/abs/2612.17246\n- PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent — 开源 27B 机器人操作智能体，用「行级语义标注」替代显式思维链，token 消耗降低 18–45 倍、单轮推理约 1 秒，并在未见过的双臂真机上零样本实时执行。\n  https://arxiv.org/abs/2612.17172\n- Can Coding Agents Build Search Engines?（Search-Engine Bench） — 首个搜索引擎构建评测基准：47 个覆盖检索管线、骨干训练与 RAG 的真实任务，公开数据与工具链，揭示编码智能体在调优与泛化上的短板。\n  https://arxiv.org/abs/2612.16984\n- 3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications — 115 页综述把「3D 生成即写可执行程序」统一成一套分类法，梳理 50 个数据集、71 个基准，并提出检验程序是否保留设计意图的反事实协议。\n  https://arxiv.org/abs/2612.17181\n- Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement — SearchEvo 把搜索智能体拆成 3 个锁定评测层 + 4 个可演化执行层，在测试时自我改进：工具调用最多降 6.9 倍、成本最多降 57%，且能跨任务迁移。\n  https://arxiv.org/abs/2612.15230\n- Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation — 把文本、图像、视频、音频统一为「代码生成」问题：CodeImage/CodeVideo 描述对象与运动，CodeAudio 用改造版 MDCT 编码声音，由 JS 渲染器合成波形。\n  https://arxiv.org/abs/2612.15631\n\nGitHub与基建\n- vLLM: 弃用 LLM(chat_template=...) 改用 ChatTemplate — 接口层破坏性变更预告，聊天模板参数需迁移（12/11 15:09 CST）。\n  https://github.com/vllm-project/vllm/commit/a4050053a9d21a1cc4f53c57da65ed018fb0e600\n- vLLM: Rust 前端支持 function role 对话消息 — Rust 前端与 Python 行为对齐的关键一步（16:23 CST）。\n  https://github.com/vllm-project/vllm/commit/e297852e0a7f1cbd4292ce57e9bcdaf9fae44b29\n- vLLM: Qwen3 DFlash/DSpark 投机解码融合 QK-norm/RoPE/KV — draft 阶段算子融合，降低投机解码开销（14:58 CST）。\n  https://github.com/vllm-project/vllm/commit/a4eb68bdcf3aa39a805835f06c702869d9579d66\n- vLLM: LFM3 启用手动激变量化融合 — 新模型支持落地，激活性量化融合省一次重排（16:43 CST）。\n  https://github.com/vllm-project/vllm/commit/51df69b7fac723e24ddfa5a67bd6f6f33bbe5ec7\n- SGLang: ernie55 接入 NVIDIA megakernel 低延迟解码 — 国产新模型在 NVIDIA megakernel 路径上的低延迟解码绑定（15:55 CST）。\n  https://github.com/sgl-project/sglang/commit/24102da579204872a72e3368795858fab622ee02\n- SGLang: MoE 支持 Mooncake Elastic EP 弹性扩缩容 — MoE 专家并行可随负载动态扩缩，运维弹性显著提升（15:03 CST）。\n  https://github.com/sgl-project/sglang/commit/a26963f96ab33a0d33b66566ed1a86f1c3feb2d0\n- SGLang: AMD 后端 Kimi-K3 A8W4 路由改用计数排序 — 自研计数排序替代比较排序，降低 AMD MI 平台 MoE 路由开销（15:51 CST）。\n  https://github.com/sgl-project/sglang/commit/1658bf8ec618dd073c9abb52fbce662ea198e235\n- llama.cpp: server 新增 /models/unload?wait=1 同步卸载 — 服务端可等待式卸载模型，便于显存回收与热切换（16:29 CST）。\n  https://github.com/ggml-org/llama.cpp/commit/0a78c1a33c0ad28446f8ae33df7dde43aa2d6901\n- llama.cpp: Vulkan 后端 RMS_NORM_MUL_ROPE 允许写回 norm 输入 — 少一次中间张量拷贝，Vulkan 后端推理更省带宽（15:15 CST）。\n  https://github.com/ggml-org/llama.cpp/commit/2fff9e6bad31c9f8aaa1473424705a5ee62fd831\n\n系统\n- Linux 7.5 的 TPM 驱动代码为后量子密码做准备 — TPM CRB 驱动支持分块发送命令，满足 ML-DSA 签名所需的 8KB 命令空间要求，贴合 TCG v185 规范。\n  https://www.phoronix.com/news/Linux-7.5-TPM-Preps-PQC\n- Linux 7.5 将 Intel GPU D 系列 “Crescent Island” 驱动视为稳定 — 面向 2027 年上市、最高 480GB LPDDR5X 的企业级 AI 加速卡，Xe 驱动取消 force_probe 限制默认启用。\n  https://www.phoronix.com/news/Linux-7.5-Intel-CRI-Stable\n\nSource: https://arxiv.org/abs/2612.17346",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.17346",
+    "verified_at": "2026-12-11T08:59:11Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
