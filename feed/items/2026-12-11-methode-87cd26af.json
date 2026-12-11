@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-11-methode-87cd26af",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-11T03:00:01Z",
+  "title": "英伟达 FORM-HOI：43.6 小时无标记 4D 人-物交互数据集登上今日 HF 每日论文",
+  "summary": "英伟达 FORM-HOI 用无标记多视角采集做出 43.6 小时 4D 人-物交互数据并开源，成为今日 Hugging Face 每日论文最热条目；同窗口 vLLM 为 Qwen4Exp 在 SM80/SM86 打开 NVFP4 KV cache。",
+  "summary_en": "NVIDIA’s FORM-HOI reportedly created and open-sourced 43.6 hours of 4D human–object interaction data through unlabeled multi-view capture, becoming the most popular item in that day’s Hugging Face Daily Papers, as described in the supplied note. During the same window, vLLM enabled NVFP4 KV cache support for Qwen4Exp on SM80 and SM86 architectures.",
+  "body": "英伟达 FORM-HOI 用无标记多视角采集做出 43.6 小时 4D 人-物交互数据并开源，成为今日 Hugging Face 每日论文最热条目；同窗口 vLLM 为 Qwen4Exp 在 SM80/SM86 打开 NVFP4 KV cache。\n\n论文\n- FORM-HOI：大规模 4D 人-物交互数据集与无标记流程（NVIDIA） — 43.6 小时多视角立体视频、50 人 × 96 件日用品，自动管线把视觉基础模型预测融合成全身动作与物体 6-DoF 轨迹，标注达厘米级，并可直接迁移到人形机器人 loco-manipulation 策略学习。\n  https://arxiv.org/abs/2612.15683\n- Worlds at Anchor：带 3D 锚点注意力的一致多智能体世界生成 — 用共享 3D 锚点按场景几何对齐不同智能体的视频 token，解决多智能体视频世界模型的跨视角一致性难题，并给出 SharedScene-Bench 基准。\n  https://arxiv.org/abs/2612.09618\n- 4K4World：前馈式 4K 分辨率 3D 高斯泼溅 — 不到 10 张 4K 前向图像、约 2 秒重建 4K 新视角，用非均匀视锥体素网格加渐进式特征融合，把前馈 3DGS 推到 4K 分辨率。\n  https://arxiv.org/abs/2612.01299\n- AuthorityKV：防止 KV 缓存压缩引发“权威反转” — 量化了压缩导致系统指令被低权威文本压过的问题：三种压缩器在 7200 次判断中翻转 2055 次；给出免训练规则，移除 91%–97% 的反转并提升 System-IFEval 合规性。\n  https://arxiv.org/abs/2612.14376\n\nGitHub与基建\n- vLLM：为 Qwen4Exp 在 SM80/SM86 启用 NVFP4 KV cache — 10:53（北京时间）合入，把 4bit KV cache 下探到 A100/3090 一代，让 Qwen4Exp 在老卡上也能省显存。\n  https://github.com/vllm-project/vllm/commit/479741e5b4066245cba005ed9ce7a9f23c7396fc\n- Transformers：为 MLA 模型加入 latent decode 路径 — 10:38 合入，给 DeepSeek 式 MLA 架构补上隐空间解码与更细粒度 padding 规则，配套 vLLM 后端与 FA3 测试。\n  https://github.com/huggingface/transformers/commit/62de98cebec5c711df6a4286c052b12419661d11\n- SGLang：Qwen MTP 的模型感知分片选择 — 10:48 合入，model-loader 现在能按模型结构挑选 checkpoint 分片，缩短 Qwen 多 token 预测模型的加载与分片调度时间。\n  https://github.com/sgl-project/sglang/commit/b98ec870b89dd31432df16f414afca6d7dccf255\n- LiteLLM 1.108.30（LTS）发布 — 09:40（北京时间）发布，修复流式响应不计入部署 tpm 限额、Fireworks 路由花费记为 auto 等问题，并把 proxy extra 依赖换成 meteorjson。\n  https://github.com/BerriAI/litellm/releases/tag/v1.108.30\n\n系统\n- Godot 4.8 发布，开源游戏引擎继续推进 — 12月11日 08:11（北京时间）发布，是当下最主流的开源游戏引擎新版本。\n  https://www.phoronix.com/news/Godot-4.8-Released\n- AMD 开始为 RDNA5 GPU 在 Linux 下启用 NVE 神经视频引擎 — 05:17（北京时间），AMD 把自家 NVE 单元带进 Linux 驱动栈，直接关系到 RDNA5 的本地推理与视频处理能力。\n  https://www.phoronix.com/news/AMDGPU-Linux-Enabling-NVE\n- Linux 7.5 将初步支持 Apple M4 Pro/Max 与 M5 MacBook — 04:43（北京时间），Apple Silicon 设备在新内核中继续推进支持。\n  https://www.phoronix.com/news/Linux-7.5-Apple-DT-M4-M5\n- LWN：高内存的缓慢移除进展 — 12月10日 23:17（北京时间）发布的内核社区深度讨论，涉及高内存页回收路径的清理进度。\n  https://lwn.net/Articles/1111617\n- Red Hat 与 IBM 报告借助 AI 发现超 1000 个新漏洞 — 12月10日 22:14（北京时间），AI 辅助漏洞挖掘规模化的实证案例。\n  https://www.phoronix.com/news/Red-Hat-1K-Plus-Vulnerabilities\n\nSource: https://arxiv.org/abs/2612.15683",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.15683",
+    "verified_at": "2026-12-11T03:00:01Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
