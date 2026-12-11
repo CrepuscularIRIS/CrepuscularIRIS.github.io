@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-11-methode-d6231f7d",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-11T11:02:14Z",
+  "title": "Mini-Frontier-Lab：让智能体从零训出前沿模型，8 个前沿模型最好只有 3.4% 达标",
+  "summary": "伯克利/普林斯顿等团队的 Mini-Frontier-Lab 把“智能体自动化 AI 研究”做成 29 个长程真实训练任务（8 GPU 节点，预训练到 RLHF 全流程），8 个前沿模型 pass@1 最高仅 3.4%，量化了递归自我改进的现实差距。",
+  "summary_en": "Mini-Frontier-Lab, developed by teams from Berkeley, Princeton, and others, tests whether AI agents can autonomously conduct frontier AI research. The benchmark contains 29 long-horizon, realistic training tasks spanning pretraining through RLHF and uses eight GPU nodes. According to the note’s reported results, eight frontier models achieved at most 3.4% pass@1, indicating substantial difficulty with recursive self-improvement and highlighting the gap between automated research ambitions and current capabilities.",
+  "body": "伯克利/普林斯顿等团队的 Mini-Frontier-Lab 把“智能体自动化 AI 研究”做成 29 个长程真实训练任务（8 GPU 节点，预训练到 RLHF 全流程），8 个前沿模型 pass@1 最高仅 3.4%，量化了递归自我改进的现实差距。\n\n论文\n- Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch? — 29 个长程开放式研究任务 + 8 GPU 真实训练栈，含预训练/中期训练/SFT/RL/RLHF 全链路，8 个前沿模型 pass@1 最高仅 3.4%，是衡量递归自我改进最贴近真实的基准。\n  https://arxiv.org/abs/2612.17333\n- Beyond Debate Collapse: Evidential Aggregation in Multi-Agent Debate under Epistemic Uncertainty — 指出多智能体辩论在认知不确定性下会因“辩论塌缩”失效，给出基于证据聚合的替代机制。\n  https://arxiv.org/abs/2612.15896\n- Agentic Skill Attribution via Causal Graph Discovery — 用因果图自动归因智能体究竟调用了哪些技能，可用于智能体训练的可解释性与自动课程设计。\n  https://arxiv.org/abs/2612.15898\n- Typed Plans, Lightweight Judges: Rethinking Representation and Verification in Tool-Calling Agents — 用类型化计划 + 轻量判官替代重规划/重验证，直接冲着工具调用智能体的执行正确性成本下手。\n  https://arxiv.org/abs/2612.17231\n- Are Evaluation Outcomes Artifacts of Design Choices? A Large-Scale Audit Study with 40 Public Benchmarks — 对 40 个公开基准做大规模审计，说明评测分数有多少来自基准设计本身而非模型能力。\n  https://arxiv.org/abs/2612.15599\n- Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles — 把“特权求解器”的解题计划蒸馏为隐式推理，长程视觉谜题上只需一次输出即可作答。\n  https://arxiv.org/abs/2612.15943\n- FM-Pochi-32B: Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning — 完全开放（数据+权重+训练栈）的 32B IMO 银牌级数学模型，用于研究涌现式数学推理。\n  https://arxiv.org/abs/2612.17241\n\nHugging Face 热门论文\n- JoyAI-Retail-VL: E-Commerce Native Multimodal Foundation Models — 京东发布面向电商场景的多模态基座模型，HF Daily 12 月 11 日 30 赞。\n  https://arxiv.org/abs/2612.16321\n- Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval — 索尼等提出用 token 记忆检索做前馈式长序列流式 3DGS，绕开自回归长序列瓶颈。\n  https://arxiv.org/abs/2612.17335\n- KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning — 在异构 MoE 微调中超越简单 offload，做布局感知与调度优化，HF 上近 2 万赞。\n  https://arxiv.org/abs/2612.13730\n- MobileRUA: An Agent Framework for Household Mobile Manipulation — 面向家庭移动操作的智能体框架，把 VLA 与手机/移动设备操作结合。\n  https://arxiv.org/abs/2612.14377\n\nGitHub 与基建\n- vLLM Rust 前端继续推进：接受 --tokenizer-mode hy_v4 作为 HF renderer — vLLM 新增 Rust 前端目录并持续迭代渲染器选择，tokenizer 后端可按 hy_v4 走 HF 渲染路径。\n  https://github.com/vllm-project/vllm/commit/2210315\n- vLLM Rust 前端导出 vllm:kv_offload_dropped_chunks 指标 — KV cache offload 丢块可观测性指标落地，便于定位长上下文推理中的缓存丢弃问题。\n  https://github.com/vllm-project/vllm/commit/4f4a514\n- SGLang 为 Amazon Ergo 加入 core Day-0 支持 — 一次提交 2852 行新增，含模型注册、MoE/量化 kernel、reasoning parser 与 OpenAI/Anthropic 入口，属于发布首日即支持。\n  https://github.com/sgl-project/sglang/commit/2bff9ed\n- LangChain 1.6.0：原生 tool search 模式与 ToolSearchMiddleware — 12 月 11 日 05:20（CST）发布，新增按需/搜索式工具加载、embedding retriever 与 fallback_on，大幅降低工具数量多的场景开销。\n  https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0\n- llama.cpp b13186：修复 opencl q4_K gate/up GLU 融合 — 12 月 11 日 08:51（CST）打标，避免输出覆盖输入时错误融合 GLU 导致数值错误。\n  https://github.com/ggml-org/llama.cpp/releases/tag/b13186\n- LiteLLM v1.113.2：修复 Fireworks 路由的花费日志 — 12 月 11 日 08:01（CST）发布，花费日志不再显示为 auto，而是实际被服务的模型与真实成本。\n  https://github.com/BerriAI/litellm/releases/tag/v1.113.2\n\nSource: https://arxiv.org/abs/2612.17333",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.17333",
+    "verified_at": "2026-12-11T11:02:14Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
