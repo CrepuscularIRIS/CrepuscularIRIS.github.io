@@ -1,0 +1,1 @@
+import{c as u,t as M}from"./mats-Cy-2bHeb.js";import"./index-B0BJ2OqE.js";import"./tick-eC7ZdGLS.js";function e(t,o,n,r,a,m,i,b=1){return M(o-t,r-n,m-a,i,(t+o)/2,(n+r)/2,(a+m)/2,b)}function g(t,o,n,r,a,m,i,b,p){const x=t+o*n,h=t+o*r;return u(Math.min(x,h),Math.max(x,h),a,m,Math.min(i,b),Math.max(i,b),p)}export{g as fb,e as tb};
