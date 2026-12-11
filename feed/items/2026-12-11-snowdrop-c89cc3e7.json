@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-11-snowdrop-c89cc3e7",
+  "app": "news",
+  "host": "snowdrop",
+  "kind": "auto",
+  "date": "2026-12-11T01:06:05Z",
+  "title": "把「AI 自己做科研」拆成可测量科学：MARS 框架首次给出持续学习饱和与多智能体加速的定量规律",
+  "summary": "124 页的第一部「自主科研科学」把多智能体研究系统拆成持续学习、想法多样性、多智能体加速三项可测量指标，并给出反直觉结论：调好的单智能体几乎总比多智能体团队更省算力，而加速收益遵循幂律。",
+  "summary_en": "The 124-page first section presents MARS as a framework for measuring AI-led scientific research through continual learning, idea diversity, and multi-agent acceleration. It reports counterintuitive quantitative patterns: a well-tuned single agent is almost always more compute-efficient than a multi-agent team, while acceleration benefits follow a power law. The summary does not specify parameter ranges, experimental conditions, or uncertainty estimates, so the generality of these claimed laws remains unclear.",
+  "body": "124 页的第一部「自主科研科学」把多智能体研究系统拆成持续学习、想法多样性、多智能体加速三项可测量指标，并给出反直觉结论：调好的单智能体几乎总比多智能体团队更省算力，而加速收益遵循幂律。\n\narXiv 新论文\n- On the science of autonomous research and discovery I（124 页，MARS 框架） — 把「AI 自己做研究」当成一门可测量科学：持续学习会在某个算力/时间尺度后饱和并转为靠新想法驱动，多智能体加速与智能体数量呈幂律缩放，而且调好的单智能体通常比团队更省算力——这对当下堆 agent 的做法是个硬提醒。\n  https://arxiv.org/abs/2612.15488\n- Cooperation Bench: Tools Are Easy, People Are Hard — 75 个模拟物业管理公司任务、287 个工具、真实同事异步回复；22 个模型最好的也只能稳定解出 38.7%，失败模式集中在「不问、不等、不说」，是评测 agent 协作能力的一次现实泼冷水。\n  https://arxiv.org/abs/2612.15271\n- BadCarrier: Exploiting GraphRAG Retrieval Interfaces for Prompt Injection — 指出 GraphRAG 的结构性漏洞：让图结构拿到相关性的是图节点，但真正被投喂给 LLM 的文本可以完全不是它，于是一次文档注入就能拿到图权限，在 Microsoft GraphRAG/HippoRAG 2/PropRAG 上成功率达 52%–93%。\n  https://arxiv.org/abs/2612.14246\n- Can AI Agents Repair Patient World Models? — Claude 和 Codex 直接改权重来修正临床世界模型的胰岛素效应时，被问到的剂量上大多勉强过关，但一停药、一加倍就全面失效——说明「局部修对」不等于模型可信。\n  https://arxiv.org/abs/2612.13763\n- AtFree: Evidence Selection Before Prefill for Long-Context LLM Inference — 不用注意力或 KV cache 信号，在 prefill 之前先做输入侧证据筛选，17 个骨干-数据集组合上保持 95% 分数的同时拿下它观测到的最大端到端 TTFT 加速，长上下文推理的成本结构可能被改写。\n  https://arxiv.org/abs/2612.14279\n- BitExact LLM: Cross-Hardware Bit-Identical BF16 Inference with Cryptographic Execution Receipts — 把 BF16 权重按位拆成整数分片做定点运算，跨 H100/cuBLAS/x86 CPU 达成 0 位 logits 差异，并输出可验证的执行凭证与哈希链账本——为「模型推理可复现」提供了偏工程的解法。\n  https://arxiv.org/abs/2612.14014\n- High-Fertility Languages Reason in Compressed, Load-Bearing Chains — 分词 fertility 高的语言（泰卢固语、泰语）推理链并不更长，反而更短且截断后精度不掉；把这种高 fertility 推理回译成英文做 SFT，能让英文推理链再短约 24%。\n  https://arxiv.org/abs/2612.13913\n\nHugging Face 每日论文\n- Coding2Anything（今日榜第一，162 赞） — 把 coding agent 从写软件扩展到媒体生产、交互式世界构建与物理控制的统一范式综述，横跨七个领域，是今天 HF 日榜最热的一篇，适合当作 agent 落地版图的地图。\n  https://huggingface.co/papers/2612.11844\n\nNature\n- New AlphaFold model maps hidden chemical signals in cells — Nature 12 月 10 日报道的新一代 AlphaFold 模型，目标是读出细胞里此前看不见的化学信号，是蛋白质结构预测之后这条线的下一站。\n  https://www.nature.com/articles/d41586-026-04042-7\n- Multimodal clinical AI needs traceable evidence — 《Nature Nanotechnology》观点文章指出多模态临床 AI 的瓶颈不在模型能力而在证据可追溯性，这是临床落地的真问题。\n  https://www.nature.com/articles/s41551-026-01848-8\n- AI researchers’ big fear: being responsible for a technology they do not control — Nature 专题讨论研究者在无法掌控技术的前提下却被要求担责的伦理困境，是当下 AI 治理讨论里少见的从业者视角。\n  https://www.nature.com/articles/d41586-026-04063-2\n\nSource: https://arxiv.org/abs/2612.15488",
+  "category": "tech",
+  "source": {
+    "url": "https://arxiv.org/abs/2612.15488",
+    "verified_at": "2026-12-11T01:06:05Z"
+  },
+  "via": {
+    "bot": "research-daily",
+    "label": "Research daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "research-daily-digest@afc8552b"
+  }
+}
