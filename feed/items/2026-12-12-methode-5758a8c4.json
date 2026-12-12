@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-12-methode-5758a8c4",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-12T01:05:06Z",
+  "title": "Ollama v0.40.22：MLX 运行时新增对话分页，冷启动不再重算长上下文",
+  "summary": "Ollama v0.40.22（12 月 11 日 23:53 前后落地）为 MLX 运行时加入非活跃会话自动分页到磁盘，回来时从上次检查点续跑，是今天最实用的一条基建更新。",
+  "summary_en": "Ollama v0.40.22, apparently landing around 11:53 p.m. on December 11, adds automatic disk paging for inactive MLX-runtime sessions. When a session returns, it resumes from the previous checkpoint, avoiding recomputation of long context during cold starts. The note calls this the day’s most practical infrastructure update, though the exact landing time is approximate.",
+  "body": "Ollama v0.40.22（12 月 11 日 23:53 前后落地）为 MLX 运行时加入非活跃会话自动分页到磁盘，回来时从上次检查点续跑，是今天最实用的一条基建更新。\n\n论文\n- Object Anchor: Scaling Instance-Centric Generative Video Rendering — HF Daily Papers 当日第 2 热门（86 赞）；用 InstRoPE 给每个实例固定世界坐标锚点，解决生成式渲染中物体跨视角/回访时的一致性，并放出带实例级网格标注的 HyperScene 数据集。\n  https://arxiv.org/abs/2612.14777\n- MiDiVLA: 多尺度解耦隐式动作预训练 VLA — 从互联网无标注视频学隐式动作，缓解遥操作数据瓶颈；SimplerEnv 成功率从 52.1% 提到 64.6%，真实 Franka 任务 38.7%→61.7%。\n  https://arxiv.org/abs/2612.16918\n- StruC: Structured SVG Generation via Contour Latent Flow — 把位图反推成可编辑 SVG 的结构化路线：分层轮廓占据 + 局部片段生成，兼顾结构还原、可编辑性与光栅保真度。\n  https://arxiv.org/abs/2612.15910\n- Healing Unlocks Deep Cross-Layer KV Cache Compression — 每 16 层只存一个紧凑隐向量、推理时按需重建各层 KV，LongBench 上 27x 压缩仍保留 97.7% 得分，突破此前 20x 上限（代价是生成慢 1.6~2.3 倍）。\n  https://arxiv.org/abs/2612.15818\n- Beyond Speedups: Capability, Correctness, Coverage in Agentic Kernel Generation — 来自真实生产部署的反思：speedup 不可靠，应改用「占光速比例」的能力、正确性契约与多 shape 覆盖三个一等指标来评 agent 写的 GPU kernel。\n  https://arxiv.org/abs/2612.15895\n- A List a Model May Read Is Not a Lookup: In-Context Tool Registries — 把完整工具注册表塞进上下文能几乎消除「误拒真实工具」（71%→0%），却对「编造不存在工具」毫无作用（43%→54%）；作者主张用零训练检索门做确定性校验。\n  https://arxiv.org/abs/2612.15508\n- Teach One Model, Read It in Another: Moving Fine-Tuned Facts Between LLMs — 揭示奖励模型/守卫模型只输出一个判定 token 也照样把事实存进了权重：可在名字 token 处触发，并用线性映射把「事实向量」迁移到别的模型中读出。\n  https://arxiv.org/abs/2612.15723\n\n研究与媒体\n- Three maths problems AI is yet to crack（Nature） — Nature 12 月 11 日盘点了 AI 尚未攻下的三类数学问题：孪生素数、多项式问题与「良形」几何，给出难度定位。\n  https://www.nature.com/articles/d41586-026-03914-2\n- New AlphaFold model maps hidden chemical signals in cells（Nature） — 新一代 AlphaFold 模型被用于刻画细胞内此前不可见的化学信号，属于 AI 在生物成像/结构预测方向的新落点。\n  https://www.nature.com/articles/d41586-026-04042-7\n\nGitHub 与基建\n- Ollama v0.40.22：MLX 对话分页 + Inkling 2 mini 性能提升 — 非活跃会话自动落盘（24 小时过期、最多占文件系统 10%），模型卸载或重启后从上次检查点续跑；另修复流式中断被当成完整回复、ollama run 按模型能力设定 thinking 档位等问题。\n  https://github.com/ollama/ollama/releases/tag/v0.40.22\n- Transformers v5.27.1（补丁版） — 12 月 11 日发布的补丁版本，5.27.0 之后的稳定性修复，是升级当前栈的最新稳定落点。\n  https://github.com/huggingface/transformers/releases/tag/v5.27.1\n- LiteLLM v1.114.0-rc.3 — 12 月 12 日 08:40 前后发布的候选版本，网关层跟着上游 provider 变更同步迭代。\n  https://github.com/BerriAI/litellm/releases/tag/v1.114.0-rc.3\n- vLLM：前端支持基于语法与命名空间的自定义工具 — 把 grammar-based / namespaced custom tools 拉进前端，结构化工具调用不再只靠各家模型的私有语法。\n  https://github.com/vllm-project/vllm/commit/68ab797148b3636b65fe487dc6a3f09f09e04a04\n- vLLM：Attention 在 V load 阶段套用因果滑动窗口 — 长上下文/滑窗场景下的注意力性能优化，属于推理性能向的持续小步迭代。\n  https://github.com/vllm-project/vllm/commit/211a61485c7db7d7463f498d87e467feb79ad530\n- SGLang：rust-server 支持检查/编辑 /generate 请求体 — 新 Rust 服务端让包直接检查或修改 /generate 的请求体，贴近 agentic 调试与请求模板化的工作流。\n  https://github.com/sgl-project/sglang/commit/9a04d6d667846f88543cebb60368cab69729ce19\n- SGLang：DFlash 投机解码的 draft graph 尾钩子（megakernel） — 针对 megakernel 路径优化投机解码草案图，进一步压低解码阶段开销。\n  https://github.com/sgl-project/sglang/commit/cc5b4430ec68dda92ca446a04c935ba79067bc76\n\n系统\n- Intel 开源纹理集神经压缩 TSNC — 面向实时渲染的神经纹理压缩，官方称显存占用最多可降到原始纹理的 1/18；含压缩/解压 API、HLSL 接口、CLI 与 GUI 编辑器，MIT 许可托管在 GitHub。\n  https://www.phoronix.com/news/Intel-Texture-Set-Neural-TSNC\n- AI Agent Skills 提交进入 Linux 7.5 — NVIDIA 工程师 Sasha Levin 向 Linus 提交 agents/ 目录：find-fixes、stable-tag、find-siblings、commit-message、writing-kunit-tests 等技能，前四个只做检查与报告、不改文件不发邮件。\n  https://www.phoronix.com/news/AI-Agent-Skills-For-Linux-7.5\n- LWN：Home Assistant 2026.12.2 修复 orjson 关键漏洞 — orjson 漏洞可致远程绕过认证访问系统，未打补丁的站点已被停用 Nabu Casa 远程访问；社区同时质疑上游维护状况。\n  https://lwn.net/Articles/1113166\n\nSource: https://github.com/ollama/ollama/releases/tag/v0.40.22",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
+    "verified_at": "2026-12-12T01:05:06Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
