@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "2026-12-12-methode-3d9d17e8",
+  "app": "news",
+  "host": "methode",
+  "kind": "auto",
+  "date": "2026-12-12T05:00:29Z",
+  "title": "LiteLLM 连发 v1.112.5 / v1.113.3，修复 spend 统计长期滞后；vLLM Rust 前端加入 TLS 证书热重载",
+  "summary": "过去两小时最密集的动作在网关与推理侧：LiteLLM 在 12:18 与 12:39（北京时间）连发两个版本，修掉了自 v1.111.0 起就存在的 spend 统计滞后问题，vLLM Rust 前端同时上线了 TLS 证书热重载。",
+  "summary_en": "Over the past two hours (10:55-12:55 Asia/Shanghai), LiteLLM shipped two releases: v1.112.5 at 12:18 and v1.113.3 at 12:39, fixing spend-tracking backlog issues broken since v1.111.0 and swapping orjson for meteorjson in the proxy extra. vLLM's Rust frontend gained TLS certificate hot-reload and standard process metrics on /metrics, plus an EAGLE3 auxiliary hidden-state fix and a ROCm DeepSeek-V4.1-Flash MI355X disaggregation recipe. SGLang parallelized Qwen-VL image prompt tokenization and moved CI to NIXL 1.5.2.",
+  "body": "过去两小时最密集的动作在网关与推理侧：LiteLLM 在 12:18 与 12:39（北京时间）连发两个版本，修掉了自 v1.111.0 起就存在的 spend 统计滞后问题，vLLM Rust 前端同时上线了 TLS 证书热重载。\n\nGitHub与基建\n- LiteLLM v1.113.3 发布（12:39） — 修复大量 spend delivery 积压重试时 key/team/user 花费统计滞后的问题（自 v1.111.0 起一直坏着）；proxy extra 改用 meteorjson 取代 orjson，不升级可能导致 proxy 起不来。\n  https://github.com/BerriAI/litellm/releases/tag/v1.113.3\n- LiteLLM v1.112.5 发布（12:18） — 同批修复的 LTS 版本：use_spend_logs_ledger 关闭时不再把已进入 ledger 的消费计入总额，并要求安装 meteorjson 否则代理启动失败。\n  https://github.com/BerriAI/litellm/releases/tag/v1.112.5\n- LiteLLM: Azure Content Safety 护栏支持 Entra ID 认证 — 企业 Azure 环境下护栏接入不再需要手工密钥，统一走 Entra ID 身份认证。\n  https://github.com/BerriAI/litellm/commit/0ccb91d09d3c5d179bd18e60716ba4436ef9fbf3\n- vLLM Rust 前端支持 TLS 证书热重载 — 新增 --enable-ssl-refresh，证书轮换无需重启服务，对长跑网关实例是刚需级改进。\n  https://github.com/vllm-project/vllm/commit/f8e1e47a1d49b8d24d25286f0dca758c8e05c767\n- vLLM /metrics 暴露标准进程指标 — Rust 前端补齐进程级指标，便于 Prometheus 抓取与容量监控统一。\n  https://github.com/vllm-project/vllm/commit/a7369709cf3944dd2773589baf70780cd4ef430d\n- vLLM 修复 EAGLE3 辅助 hidden states 丢失 — Transformers 后端下投机解码的辅助隐状态被覆盖的问题修复，直接影响 EAGLE3 草稿质量。\n  https://github.com/vllm-project/vllm/commit/cf8d44537c092f159b4fc0bf1303e28692f6ba49\n- vLLM 新增 ROCm DeepSeek-V4.1-Flash MI355X PD 分离配方 — AMD MI355X 上用 Mooncake 做 AgentX prefill/decode 分离（DEP2 prefill + DEP8 decode）的官方 recipe。\n  https://github.com/vllm-project/vllm/commit/94c3c763297f977cdec13efc815b65673f7393b7\n- SGLang 并行化 Qwen-VL 图像提示词分词 — 图像预处理期间并行完成 prompt 分词，减少多模态请求的首 token 延迟与 tokenizer 竞争。\n  https://github.com/sgl-project/sglang/commit/c06d9077dea635cf6a01253b49b1dfd557a4c643\n- SGLang CI 升级 NIXL 1.5.2（Torch 2.15 NixlEP） — PD 分离与 KV 传输链路依赖的 NIXL 版本同步到 1.5.2，保证 nightly 覆盖新构建。\n  https://github.com/sgl-project/sglang/commit/1338c00c09e1e9dc469317c9f407626216a647c5\n\nSource: https://github.com/BerriAI/litellm/releases/tag/v1.113.3",
+  "category": "tech",
+  "source": {
+    "url": "https://github.com/BerriAI/litellm/releases/tag/v1.113.3",
+    "verified_at": "2026-12-12T05:00:29Z"
+  },
+  "via": {
+    "bot": "infra-daily",
+    "label": "Papers and infrastructure daily",
+    "model": "MiniMax-M2.7",
+    "prompt": "infra-daily-digest@30a84312"
+  }
+}
