@@ -36,15 +36,15 @@
      "ask": "lowtide"
     },
     {
-     "label": "You play games?",
+     "label": "Where can we play?",
      "next": "games"
     }
    ]
   },
   "signals": {
    "say": [
-    "My column is quick reports on what moved in AI, checked before I repeat it. Source or it did not happen.",
-    "The collected ones sit in News, my short signals on the Feed."
+    "The lights on the water. Two shores, two different timings.",
+    "I want a second witness. Start with the tide table."
    ],
    "cards": [
     {
@@ -56,10 +56,8 @@
      "next": "hello"
     },
     {
-     "label": "Open News",
-     "open": {
-      "app": "news"
-     }
+     "label": "Show me a clue",
+     "guide": "survey"
     }
    ]
   },
@@ -79,10 +77,8 @@
      "next": "hello"
     },
     {
-     "label": "Open the Feed",
-     "open": {
-      "app": "feed"
-     }
+     "label": "Teach me magic",
+     "guide": "magic"
     }
    ]
   },
@@ -124,7 +120,7 @@
    ],
    "cards": [
     {
-     "label": "You play games?",
+     "label": "Where can we play?",
      "next": "games"
     },
     {
@@ -135,8 +131,8 @@
   },
   "games": {
    "say": [
-    "Gomoku, chess, freecell. I win most. Try me in Games.",
-    "Fair warning: I keep a scoreboard and Methode is on it."
+    "Try the game table in the arcade. I bet you can make the crossing.",
+    "Open my Field guide and choose Play. I’ll show you what’s nearby."
    ],
    "cards": [
     {
@@ -175,10 +171,8 @@
      "next": "hello"
     },
     {
-     "label": "Open News",
-     "open": {
-      "app": "news"
-     }
+     "label": "Show me a clue",
+     "guide": "survey"
     }
    ]
   },
@@ -224,10 +218,8 @@
      "next": "hello"
     },
     {
-     "label": "Open the Feed",
-     "open": {
-      "app": "feed"
-     }
+     "label": "Where can we play?",
+     "guide": "play"
     }
    ]
   }
