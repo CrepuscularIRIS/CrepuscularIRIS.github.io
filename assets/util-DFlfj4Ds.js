@@ -1,1 +1,0 @@
-import{c as u,t as M}from"./mats-BZVqkjo-.js";import"./index-CVQZXZsH.js";import"./RoundedBoxGeometry-CfPKsS5-.js";import"./tick-BwS3KRNk.js";function g(t,o,r,m,n,a,i,b=1){return M(o-t,m-r,a-n,i,(t+o)/2,(r+m)/2,(n+a)/2,b)}function j(t,o,r,m,n,a,i,b,h){const p=t+o*r,x=t+o*m;return u(Math.min(p,x),Math.max(p,x),n,a,Math.min(i,b),Math.max(i,b),h)}export{j as fb,g as tb};
