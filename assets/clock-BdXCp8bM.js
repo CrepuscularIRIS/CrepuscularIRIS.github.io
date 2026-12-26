@@ -1,0 +1,1 @@
+const e=({stepMode:s=!1}={})=>({now:0,paused:!1,stepMode:s,steps:0}),n=s=>s.paused?s:{...s,paused:!0},t=s=>s.paused?{...s,paused:!1}:s,p=(s,a)=>!(a>0)||s.paused?s:{...s,now:s.now+a},u=s=>s.paused?s:{...s,now:s.now+1,steps:s.steps+1},r=(s,a)=>Math.max(0,s-a.now);export{t as a,p as b,e as m,n as p,r,u as s};

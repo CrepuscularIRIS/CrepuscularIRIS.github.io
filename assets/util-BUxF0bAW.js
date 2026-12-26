@@ -1,0 +1,1 @@
+import{t as e}from"./kit-Dje6DDgO.js";import"./index-CcWIFXiD.js";import"./RoundedBoxGeometry-D8rH_5GY.js";import"./tick-D445P0Xe.js";function b(r,t,o,i,m,n,p,u=1){return e(t-r,i-o,n-m,p,(r+t)/2,(o+i)/2,(m+n)/2,u)}function s(r){let t=r>>>0||1;return()=>(t=Math.imul(t,1664525)+1013904223>>>0)/4294967296}export{s as lcg,b as tb};
